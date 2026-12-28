@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/**
+ * Indian lab record book theme (vision.md):
+ *  - unruled paper for diagrams, ruled paper + red margin for notes
+ *  - blue ink / pencil styling, red-pen margin callouts
+ *  - handwritten font ONLY for headings, stamps, margin notes;
+ *    sans/mono for technical content
+ *  - snappy 150ms transitions
+ */
+@theme {
+  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-desk: #33291f;
+  --color-paper: #faf5e6;
+  --color-paper-edge: #efe6cd;
+  --color-paper-shadow: #d8cba8;
+  --color-ink: #1d3f8f;
+  --color-ink-soft: #35507e;
+  --color-pencil: #55503f;
+  --color-pencil-soft: #8a8272;
+  --color-redpen: #b62b1f;
+  --color-ruled: #9ec3e2;
+  --color-margin-red: #e2605a;
+
+  /* Ruled line pitch — note text uses leading-7 so writing sits on the lines. */
+  --spacing-rule: 1.75rem;
+}
+
+@layer base {
+  body {
+    @apply bg-desk font-sans text-ink antialiased;
+  }
+}
+
+/** Left page of the spread: unruled diagram paper with a faint grain. */
+@utility plain-paper {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(ellipse at 18% 8%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(circle at 1px 1px, rgb(60 50 30 / 0.04) 1px, transparent 1.6px);
+  background-size: auto, 22px 22px;
+}
+
+/** Right page of the spread: ruled lines + the classic red margin line. */
+@utility notes-paper {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 0,
+      transparent 2.6rem,
+      var(--color-margin-red) 2.6rem,
+      var(--color-margin-red) calc(2.6rem + 1.5px),
+      transparent calc(2.6rem + 1.5px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(1.75rem - 1px),
+      var(--color-ruled) calc(1.75rem - 1px),
+      var(--color-ruled) 1.75rem
+    );
+}
+
+/** Hand-drawn wobble border for index boxes and sketch cards. */
+@utility sketch-border {
+  border: 2px solid var(--color-pencil);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+@utility sketch-border-sm {
+  border: 1.5px solid var(--color-pencil);
+  border-radius: 125px 10px 115px 10px / 10px 115px 10px 125px;
+}
+
+/** Red-pen rubber stamp ("Phase 2", "Lab Record", ...). */
+@utility stamp {
+  display: inline-block;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-redpen);
+  background: rgb(182 43 31 / 0.05);
+  border: 2.5px double var(--color-redpen);
+  border-radius: 0.4rem;
+  padding: 0.15rem 0.7rem;
+  transform: rotate(-5deg);
+  opacity: 0.92;
+}
+
+/** 150ms page-switch transition (vision.md: no heavy page-curl lag). */
+@utility animate-page-in {
+  animation: page-in 150ms ease-out both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
