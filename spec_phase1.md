@@ -15,10 +15,15 @@
 
 ## Scope of Phase 1
 
-### 1. Cover Page
-- Unruled cream background — no margins, no ruling lines.
+### 1. Cover Page (front desk + marketing face)
+- Yellowish, realistically aged record paper — no margins, no ruling lines.
 - Centered: **Electrical Machines Lab** / sub-heading **Helper**.
-- Bottom **Flip →** button into the Workbench; subtle top-left back icon in the Workbench header.
+- **Objectives block** (front desk): two tappable cards —
+  *IN THE LAB* (pre-lab prep & exam revision) → deep-links to **Experiments**;
+  *PLACEMENTS* (interview & industrial viva prep) → deep-links to **Machines**.
+- Flip into the Workbench via the **Flip →** button **or a tap anywhere on the page**;
+  subtle top-left back icon in the Workbench header.
+- Objectives content lives in `src/data/cover.ts`.
 
 ### 2. Workbench Shell
 - Pure black UI; sticky header with back-to-cover icon + 3 primary tabs:
@@ -52,8 +57,9 @@ Every instrument renders the exact 3-slot layout:
    Demo: off-axis slip → coaxial seat → locked 1500 RPM.
 5. **Rheostat (Wire-Wound):** fixed ends A/B, wiper C, rating plate. Demo: 2-wire series
    (Vout ≠ 0) vs 3-wire divider (0 → Vsupply, required for OCC).
-6. **Variac (Autotransformer):** input, variable output, knob & dial. Demo: slow ramp,
-   bench caption. Trap: no galvanic isolation.
+6. **Variac (Autotransformer):** heading carries both names (Variac = autotransformer).
+   Input, variable output, knob & dial. Demo: slow ramp, bench caption.
+   Trap: no galvanic isolation.
 7. **Starters:** DC callouts L-F-A, studs, NVC, OLR, 4-pt branch; AC callouts START (star),
    RUN (delta), 6-terminal block. Demo: handle sweep 1 → RUN, Eb rises, Ia capped, NVC latches.
 

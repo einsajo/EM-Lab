@@ -10,8 +10,11 @@ answers the question that matters at the bench: **what do I do, and why**.
 - **Primary device:** smartphones — fast, zero-lag on budget Android devices.
 
 ## Product Shape: Cover → Workbench
-- **Cover:** clean, unruled cream record paper. Centered title *Electrical Machines Lab*,
-  sub-heading *Helper*, and a bottom **Flip →** button into the Workbench.
+- **Cover:** yellowish, realistically aged record paper (unruled). Centered title
+  *Electrical Machines Lab*, sub-heading *Helper*. It is the marketing + front-desk face:
+  an objectives block routes **lab students** (pre-lab prep, exam revision) to the
+  **Experiments** tab and **placement/interview aspirants** (industrial electrical job
+  interviews) to the **Machines** tab. Flip via the **Flip →** button or a tap anywhere.
 - **Workbench:** pure black lab-bench UI. A subtle top-left icon returns to the Cover.
   Snappy transitions (~150–250ms); no page-curl gimmicks.
 
