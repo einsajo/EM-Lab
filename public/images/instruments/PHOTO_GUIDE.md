@@ -92,6 +92,15 @@ teaching labels, not the brand's).
 
 Hotspots (tuned after upload): A ~21%/28% · B ~79%/28% · C ~44%/9% · D ~48%/40% · E ~81%/61%
 
+> **Note (from the first generation):** the AI may follow the sample meter's
+> real labeling — `B1 B2` bridged link, `L`, `M`, `COM`, `125V/250V/500V`
+> taps. That maps cleanly onto our callouts, no regeneration needed:
+> A → beside `L`–`M` (current coil), B → beside `COM` + voltage taps
+> (pressure coil), C → between `M` and `COM` (where the shorting link goes),
+> D → beside the `B1`–`B2` bridge (CC range link), E → on the dial spec line.
+> If the image comes out unmarked, add the tags with an SVG wrapper like
+> `wattmeter.svg` (photo + sticker circles — crisp and editable).
+
 ### 4. `tachometer.jpg` — A rubber cone tip · B optical sensor · C display/hold
 > …handheld digital tachometer standing upright, black plastic body, rubber
 > conical contact tip fitted at the top, a small dark optical sensor window
