@@ -321,8 +321,8 @@ export const INSTRUMENTS: Instrument[] = [
         id: 'dc',
         label: 'DC 3-Pt / 4-Pt',
         photo: {
-        srcs: ['/images/instruments/starters-dc.jpg', '/images/instruments/starters-dc.png', '/images/instruments/starters-dc.webp'],
-        markers: [{ badge: 'A', x: 10, y: 91 }, { badge: 'B', x: 55, y: 68 }, { badge: 'C', x: 81, y: 30 }, { badge: 'D', x: 67, y: 41 }, { badge: 'E', x: 86, y: 55 }],
+        srcs: ['/images/instruments/starters-dc.svg', '/images/instruments/starters-dc.jpg', '/images/instruments/starters-dc.png', '/images/instruments/starters-dc.webp'],
+        markers: [{ badge: 'A', x: 72, y: 83 }, { badge: 'B', x: 55, y: 42 }, { badge: 'C', x: 76, y: 45 }, { badge: 'D', x: 29, y: 70 }, { badge: 'E', x: 76, y: 74 }],
     },
         callouts: [
           {
