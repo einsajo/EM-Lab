@@ -1,38 +1,31 @@
-# Slot A Photo Guide — generating pre-marked instrument images
+# Slot A Photo Guide — generating instrument images
 
-How to generate realistic Slot A photos with **both marking layers baked
-into the image**:
+How to generate realistic Slot A photos and get them marked with the
+A/B/C/D badges.
 
-1. **The instrument's own markings** — the engravings/prints a real lab
-   instrument carries (`COM`, `5A`, `10A`, `M L C V`, `L F A`, …). Our
-   callout text references these, so the photo MUST show them.
-2. **Our badge letter tags** — small circular white stickers with bold
-   black letters (A, B, C, D…) placed next to the parts they name. The
-   app lays invisible tap hotspots over these letters (tap letter or
-   callout row → both highlight; selection shows a thin accent ring).
+## The model: clean photo → SVG wrapper adds the badges
 
-## Getting the text right (important)
+**Generate CLEAN photos — no letters needed anywhere.** Image models
+garble small text, so we no longer ask for any. Badges are baked
+afterwards with an **SVG wrapper** (`wattmeter.svg` is the reference):
+the photo embedded in an SVG plus white sticker circles with bold black
+letters, placed at the badge positions below. Crisp at any zoom, fully
+editable, zero dependence on AI text rendering.
 
-Image models often garble small text. In order of preference:
-
-1. **Quote every marking exactly** in the prompt (as done below) — quoted
-   short strings ("COM", "5A", "10A") come out right far more often.
-2. **Use a text-strong model** (Ideogram, Flux, recent DALL·E/Midjourney)
-   and regenerate until markings + letters are all legible.
-3. **Editor fallback (most accurate):** generate the same photo *without
-   any text* (drop the MARKINGS and TAGS sentences), then add engravings
-   and letter stickers yourself in Markup / Snapseed / Canva.
-4. Last resort: a totally unmarked image — tell us and we soften the
-   callout wording to match (do NOT ship this by default).
+- Terminal engravings (`COM`, `5A`, …) are a nice-to-have if the model
+  renders them cleanly — keep them when they come out, but do not fight
+  for them; the callout list names every part anyway.
+- The app lays **invisible tap hotspots** over each badge (tap badge or
+  callout row → both highlight; selection shows a thin accent ring).
+  Hotspot positions are tuned per photo in `src/data/instruments.ts` →
+  `photo.markers`.
 
 ## Specs
 
-- 3:2 landscape, 1200×800 px or larger, `.jpg` preferred, < 400 KB
+- 3:2 landscape, ~1200×800 px or larger, `.jpg` preferred, < 400 KB
 - File names: `ammeter.jpg`, `voltmeter.jpg`, `wattmeter.jpg`,
   `tachometer.jpg`, `rheostat.jpg`, `variac.jpg`, `starters-dc.jpg`,
   `starters-ac.jpg` → this folder
-- Tag style: small circular white sticker, bold black letter, placed next
-  to (never covering) the part
 - Unbranded instruments (no real manufacturer logos)
 
 ## Universal style block (paste at the start of every prompt)
@@ -43,38 +36,33 @@ Image models often garble small text. In order of preference:
 > instrument centered with breathing room on all sides, sharp focus on the
 > front panel and terminals, no people, no watermark, 3:2 landscape.
 
-## Per-instrument prompts + marker map
+Compose each shot so the target parts land roughly at the badge positions
+listed per instrument — that keeps the wrapper placement quick.
+
+## Per-instrument prompts + badge map
 
 ### 1. `ammeter.jpg` — A COM · B 5A/10A pins · C scale & pointer · D dial symbol
 > …analog bench ammeter in a black rectangular bakelite case, white dial
 > with black needle and a 0–5 ampere scale, three brass terminal sockets
 > along the bottom front edge, small moving-coil symbol printed at the
-> dial center. MARKINGS printed clearly: the three sockets labelled "COM",
-> "5A", "10A" from left to right. TAGS: small circular white stickers with
-> bold black letters — "A" beside the "COM" socket, "B" beside the "10A"
-> socket, "C" at the upper right of the dial, "D" beside the dial-center
-> symbol.
+> dial center.
 
-Hotspots: A ~25%/84% · B ~75%/84% · C ~74%/25% · D ~61%/50%
+Badges: A beside COM socket ~25%/84% · B beside 10A socket ~75%/84% ·
+C upper right of dial ~74%/25% · D beside dial symbol ~61%/50%
 
 ### 2. `voltmeter.jpg` — A COM · B 150V/300V pins · C scale · D zero-adjust screw
 > …analog bench voltmeter, black bakelite case, white 0–300 volt dial with
 > needle, three brass terminal sockets along the bottom front edge, a small
-> slotted zero-adjust screw on the lower-left of the dial face. MARKINGS:
-> sockets labelled "COM", "150V", "300V" from left to right. TAGS: "A"
-> beside "COM", "B" beside "300V", "C" upper right of the dial, "D" beside
-> the zero-adjust screw.
+> slotted zero-adjust screw on the lower-left of the dial face.
 
-Hotspots: A ~25%/84% · B ~75%/84% · C ~74%/25% · D ~19%/66%
+Badges: A beside COM ~25%/84% · B beside 300V ~75%/84% · C upper right of
+dial ~74%/25% · D beside zero screw ~19%/66%
 
 ### 3. `wattmeter.jpg` — A M&L (CC) · B C&V (PC) · C M–C link · D CC range links · E nameplate
 
 **Front view for this one** — replace the style block's camera line with
 *"photographed straight-on from the front at eye level, terminal panel
-flat to camera"* so the coil links and all M-L-C-V connections are fully
-visible. Visual reference: classic Indian JAYSEE-type meters — bakelite
-body, brass hardware, terminal panel above the dial (keep our M-L-C-V
-teaching labels, not the brand's).
+flat to camera"* so the coil links and every connection read clearly.
 
 > …analog dynamometer wattmeter standing upright on a matte dark
 > workbench, black rectangular bakelite case. Upper terminal panel: four
@@ -83,14 +71,16 @@ teaching labels, not the brand's).
 > link pads with two removable metal link bars showing the current-coil
 > series and parallel arrangements, all screws and links in sharp focus.
 > Glass-covered white dial with black needle below the panel, small
-> maker's nameplate on the lower right. MARKINGS printed clearly: the
-> four terminals labelled "M", "L", "C", "V" from left to right; the link
-> pads marked "5A" and "10A"; the dial reads "WATT"; the nameplate reads
-> "LPF cos φ 0.2". TAGS: small circular white stickers with bold black
-> letters — "A" beside the "M"–"L" pair, "B" beside the "C"–"V" pair, "C"
-> above the U-link, "D" beside the link pads, "E" beside the nameplate.
+> maker's nameplate on the lower right.
 
-Hotspots (tuned after upload): A ~21%/28% · B ~79%/28% · C ~44%/9% · D ~48%/40% · E ~81%/61%
+Badges: A beside the M–L pair ~21%/28% · B beside the C–V pair ~79%/28% ·
+C above the U-link ~44%/9% · D beside the link pads ~48%/40% ·
+E beside the nameplate ~81%/61%
+
+> Real meters label differently (`B1 B2` link, `L`, `M`, `COM`, voltage
+> taps) — that is fine, no regeneration needed. Badge mapping then:
+> A → beside `L`–`M`, B → beside `COM` + taps, C → between `M` and `COM`,
+> D → beside the `B1`–`B2` bridge, E → on the dial spec line.
 
 > **Note (from the first generation):** the AI may follow the sample meter's
 > real labeling — `B1 B2` bridged link, `L`, `M`, `COM`, `125V/250V/500V`
@@ -105,36 +95,28 @@ Hotspots (tuned after upload): A ~21%/28% · B ~79%/28% · C ~44%/9% · D ~48%/4
 > …handheld digital tachometer standing upright, black plastic body, rubber
 > conical contact tip fitted at the top, a small dark optical sensor window
 > on the upper front face, small LCD screen and a single button below it,
-> small motor shaft stub visible beside it on the bench. MARKINGS: the
-> screen bezel reads "RPM" and the button reads "HOLD". TAGS: "A" beside
-> the rubber cone tip, "B" beside the sensor window, "C" beside the LCD.
+> small motor shaft stub visible beside it on the bench.
 
-Hotspots: A ~36%/23% · B ~72%/29% · C ~72%/47%
+Badges: A beside the cone tip ~36%/23% · B beside the sensor window
+~72%/29% · C beside the LCD ~72%/47%
 
 ### 5. `rheostat.jpg` — A left end · B right end · C wiper · D rating plate
 > …tubular wire-wound rheostat, long white ceramic tube with exposed
 > resistance-wire winding, a horizontal metal slider bar above the tube
 > carrying a sliding contact block, one terminal post at each end of the
-> tube, small metal rating plate on the base, side view slightly from
-> above. MARKINGS: left post engraved "A", right post engraved "B", slider
-> block marked "C", rating plate with ohm and ampere figures. TAGS: "A" at
-> the left post, "B" at the right post, "C" on the sliding block, "D"
-> beside the rating plate.
+> tube, small metal rating plate on the base, side view slightly from above.
 
-Note: the engravings "A"/"B"/"C" intentionally match badges A/B/C — the
-tag reinforces the engraving. Badge D is the only standalone tag.
-
-Hotspots: A ~5%/53% · B ~95%/53% · C ~47%/30% · D ~92%/79%
+Badges: A at the left post ~5%/53% · B at the right post ~95%/53% ·
+C on the sliding block ~47%/30% · D beside the rating plate ~92%/79%
 
 ### 6. `variac.jpg` — A input terminals · B output terminals · C knob & dial
 > …single-phase variac autotransformer, cylindrical black toroidal coil
 > body with an exposed copper winding track on its top face, large rotary
 > knob in the center with a 0–270 voltage scale printed around it, terminal
-> strips on the front base at left and right. MARKINGS: left strip labelled
-> "INPUT 230V", right strip labelled "OUTPUT 0–270V". TAGS: "A" beside the
-> input strip, "B" beside the output strip, "C" on the knob.
+> strips on the front base at left and right.
 
-Hotspots: A ~18%/87% · B ~85%/87% · C ~40%/32%
+Badges: A beside the input strip ~18%/87% · B beside the output strip
+~85%/87% · C on the knob ~40%/32%
 
 ### 7. `starters-dc.jpg` — A L-F-A terminals · B studs · C NVC · D OLR · E handle
 > …vintage DC motor starter panel, black slate base plate on the bench, an
@@ -142,27 +124,25 @@ Hotspots: A ~18%/87% · B ~85%/87% · C ~40%/32%
 > starter handle pivoting at the bottom center resting on the first stud, a
 > small cylindrical no-volt-coil electromagnet on the right side, a small
 > rectangular overload-release box on the left, three heavy terminals along
-> the bottom edge. MARKINGS: the three terminals labelled "L", "F", "A"
-> from left to right; the electromagnet marked "NVC"; the release box
-> marked "OLR". TAGS: "A" beside the bottom terminals, "B" at the stud arc,
-> "C" beside the "NVC" coil, "D" beside the "OLR" box, "E" on the handle.
+> the bottom edge.
 
-Hotspots: A ~10%/91% · B ~55%/68% · C ~81%/30% · D ~67%/41% · E ~86%/55%
+Badges: A beside the bottom terminals ~10%/91% · B at the stud arc
+~55%/68% · C beside the NVC coil ~81%/30% · D beside the OLR box
+~67%/41% · E on the handle ~86%/55%
 
 ### 8. `starters-ac.jpg` — A START (star) · B RUN (delta) · C 6-terminal block
 > …star-delta motor starter, grey-green metal wall-mount enclosure with the
 > cover open, a large three-position changeover switch in the center, a
 > six-terminal brass connection block on the right side, conduit entries at
-> the bottom. MARKINGS: switch positions labelled "START" and "RUN"; the
-> block terminals labelled "U1", "V1", "W1", "W2", "V2", "U2". TAGS: "A"
-> beside "START", "B" beside "RUN", "C" beside the terminal block.
+> the bottom.
 
-Hotspots: A ~8%/21% · B ~54%/44% · C ~94%/19%
+Badges: A beside the START position ~8%/21% · B beside the RUN position
+~54%/44% · C beside the terminal block ~94%/19%
 
 ## Workflow
 
-1. Generate **ammeter first only** — check that "COM", "5A", "10A" and the
-   four letter tags are all legible — upload it here and ask for a hotspot
-   tune. The look gets locked with one screenshot pass.
-2. Then batch the remaining 7 with the same style block; all hotspots get
-   tuned in one pass.
+1. Generate a clean photo with the style block + one instrument prompt.
+2. Upload it here (`public/images/instruments/`).
+3. Ask for a **badge wrap**: an SVG wrapper is created with the letters at
+   the positions above (tuned to the actual photo), and the hotspots get
+   matched in the data layer. One screenshot pass confirms the result.
