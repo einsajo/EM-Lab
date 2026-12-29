@@ -22,12 +22,18 @@ export function InstrumentsPanel() {
         active={instId}
         onSelect={setInstId}
       />
-      <InstrumentView key={instrument.id} instrument={instrument} />
+      <InstrumentView key={instrument.id} instrument={instrument} onNavigate={setInstId} />
     </div>
   )
 }
 
-function InstrumentView({ instrument }: { instrument: Instrument }) {
+function InstrumentView({
+  instrument,
+  onNavigate,
+}: {
+  instrument: Instrument
+  onNavigate: (id: string) => void
+}) {
   const [variantId, setVariantId] = useState(instrument.variants?.[0]?.id)
   const [activeBadge, setActiveBadge] = useState<string | null>(null)
 
@@ -116,6 +122,50 @@ function InstrumentView({ instrument }: { instrument: Instrument }) {
           <FlashcardDeck cards={instrument.flashcards} />
         </section>
       </div>
+
+      {/* prev / next instrument */}
+      <InstrumentPager instrument={instrument} onNavigate={onNavigate} />
+    </div>
+  )
+}
+
+function InstrumentPager({
+  instrument,
+  onNavigate,
+}: {
+  instrument: Instrument
+  onNavigate: (id: string) => void
+}) {
+  const idx = INSTRUMENTS.findIndex((i) => i.id === instrument.id)
+  const prev = INSTRUMENTS[idx - 1]
+  const next = INSTRUMENTS[idx + 1]
+  return (
+    <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
+      {prev ? (
+        <button
+          type="button"
+          onClick={() => onNavigate(prev.id)}
+          className="cursor-pointer rounded-md border border-line px-3 py-1.5 font-mono text-xs text-neutral-400 transition-colors duration-150 hover:border-accent hover:text-accent"
+        >
+          ‹ {prev.name}
+        </button>
+      ) : (
+        <span />
+      )}
+      <span className="font-mono text-[10px] tracking-[0.2em] text-neutral-600">
+        {idx + 1} / {INSTRUMENTS.length}
+      </span>
+      {next ? (
+        <button
+          type="button"
+          onClick={() => onNavigate(next.id)}
+          className="cursor-pointer rounded-md border border-line px-3 py-1.5 font-mono text-xs text-neutral-400 transition-colors duration-150 hover:border-accent hover:text-accent"
+        >
+          {next.name} ›
+        </button>
+      ) : (
+        <span />
+      )}
     </div>
   )
 }
