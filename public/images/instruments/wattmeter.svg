@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2155" height="1437" viewBox="0 0 2155 1437">
+  <image href="wattmeter.jpg" xlink:href="wattmeter.jpg" width="2155" height="1437"/>
+  <!-- Badge stickers: white circle, bold black letter (editor-style tags) -->
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="54" text-anchor="middle">
+    <!-- A — M & L current coil terminals -->
+    <circle cx="1015" cy="205" r="48" fill="#ffffff" fill-opacity="0.95" stroke="#111111" stroke-width="2"/>
+    <text x="1015" y="224" fill="#111111">A</text>
+    <!-- B — COM + voltage taps (pressure coil) -->
+    <circle cx="1595" cy="205" r="48" fill="#ffffff" fill-opacity="0.95" stroke="#111111" stroke-width="2"/>
+    <text x="1595" y="224" fill="#111111">B</text>
+    <!-- C — where the M-C shorting link goes (between M and COM) -->
+    <circle cx="1405" cy="205" r="48" fill="#ffffff" fill-opacity="0.95" stroke="#111111" stroke-width="2"/>
+    <text x="1405" y="224" fill="#111111">C</text>
+    <!-- D — B1-B2 bridge: the CC series/parallel range link -->
+    <circle cx="575" cy="205" r="48" fill="#ffffff" fill-opacity="0.95" stroke="#111111" stroke-width="2"/>
+    <text x="575" y="224" fill="#111111">D</text>
+    <!-- E — dial spec line (nameplate ratings) -->
+    <circle cx="720" cy="1000" r="48" fill="#ffffff" fill-opacity="0.95" stroke="#111111" stroke-width="2"/>
+    <text x="720" y="1019" fill="#111111">E</text>
+  </g>
+</svg>

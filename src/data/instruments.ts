@@ -122,8 +122,8 @@ export const INSTRUMENTS: Instrument[] = [
     demoId: 'wattmeter',
     demoCaptions: ['Series link: Irange = 5 A, MF = (300×5×0.2)/150 = 2 → 40 × 2 = 80 W.', 'Parallel link: Irange = 10 A, MF = 4 → same needle at 40 reads 160 W.'],
     photo: {
-      srcs: ['/images/instruments/wattmeter.jpg', '/images/instruments/wattmeter.png', '/images/instruments/wattmeter.webp'],
-      markers: [{ badge: 'A', x: 21, y: 28 }, { badge: 'B', x: 79, y: 28 }, { badge: 'C', x: 44, y: 9 }, { badge: 'D', x: 48, y: 40 }, { badge: 'E', x: 81, y: 61 }],
+      srcs: ['/images/instruments/wattmeter.svg', '/images/instruments/wattmeter.jpg', '/images/instruments/wattmeter.png', '/images/instruments/wattmeter.webp'],
+      markers: [{ badge: 'A', x: 47, y: 14 }, { badge: 'B', x: 74, y: 14 }, { badge: 'C', x: 65, y: 14 }, { badge: 'D', x: 27, y: 14 }, { badge: 'E', x: 33, y: 70 }],
     },
     demoTitle: 'MF & CC RANGE LINKS',
     callouts: [
