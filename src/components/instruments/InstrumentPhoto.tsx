@@ -11,10 +11,11 @@ interface InstrumentPhotoProps {
 }
 
 /**
- * Slot A realistic view: a photo of the actual bench instrument with
- * lettered badge markers on top. Drop the photo into
- * public/images/instruments/ (see README there) and it replaces the
- * line schematic automatically — markers are %-positioned for retuning.
+ * Slot A realistic view: a pre-marked photo of the actual bench
+ * instrument (the A/B/C/D letters are baked into the image — see
+ * PHOTO_GUIDE.md). The app adds invisible tap hotspots over each letter
+ * so the badge ↔ callout highlight still works; the selected letter gets
+ * a thin accent ring.
  */
 export function InstrumentPhoto({ photo, active, onBadge, fallback, instrumentId }: InstrumentPhotoProps) {
   const [srcIndex, setSrcIndex] = useState(0)
@@ -41,14 +42,16 @@ export function InstrumentPhoto({ photo, active, onBadge, fallback, instrumentId
                 aria-pressed={isActive}
                 onClick={() => onBadge(m.badge)}
                 style={{ left: `${m.x}%`, top: `${m.y}%` }}
-                className={[
-                  'absolute grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full border font-mono text-[11px] shadow-[0_1px_6px_rgb(0_0_0/0.55)] transition-colors duration-150',
-                  isActive
-                    ? 'border-accent bg-accent font-semibold text-bench'
-                    : 'border-white/70 bg-black/60 text-white hover:border-accent hover:text-accent',
-                ].join(' ')}
+                className="absolute h-7 w-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full"
               >
-                {m.badge}
+                {/* visible only while selected: thin accent ring over the baked letter */}
+                <span
+                  className={`block h-full w-full rounded-full border-2 transition-all duration-150 ${
+                    isActive
+                      ? 'border-accent shadow-[0_0_10px_rgb(233_216_166/0.7)]'
+                      : 'border-transparent hover:border-accent/50'
+                  }`}
+                />
               </button>
             )
           })}

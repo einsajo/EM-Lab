@@ -52,8 +52,10 @@ export interface InstrumentVariant {
 }
 
 /**
- * Badge position on a realistic instrument photo, in percent of the
- * image box (0–100). Tuned per uploaded photo (public/images/instruments/).
+ * Position of a baked-in letter on a pre-marked instrument photo, in
+ * percent of the image box (0–100). The app places an invisible tap
+ * hotspot there (selection shows a thin accent ring). Tuned per
+ * uploaded photo (public/images/instruments/).
  */
 export interface PhotoMarker {
   badge: string
