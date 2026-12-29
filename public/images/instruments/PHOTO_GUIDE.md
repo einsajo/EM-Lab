@@ -146,3 +146,10 @@ Badges: A beside the START position ~8%/21% · B beside the RUN position
 3. Ask for a **badge wrap**: an SVG wrapper is created with the letters at
    the positions above (tuned to the actual photo), and the hotspots get
    matched in the data layer. One screenshot pass confirms the result.
+
+## Status
+
+- **Photos (4):** ammeter, voltmeter, wattmeter, starters-dc — done.
+- **Vector drawings (4):** tachometer, rheostat, variac, starters-ac —
+  final Slot A is the upgraded line schematic; no photo planned. The
+  prompts above stay for reference if photos are ever wanted.
