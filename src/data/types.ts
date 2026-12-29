@@ -68,6 +68,12 @@ export interface InstrumentPhoto {
   /** Candidate files under public/images/instruments/ (tried in order). */
   srcs: string[]
   markers: PhotoMarker[]
+  /**
+   * True → the photo has NO baked letters; the component draws badge
+   * sticker tags from `markers` onto the inline render.
+   * False/absent → letters are already baked into the photo itself.
+   */
+  tags?: boolean
 }
 
 /** A bench instrument (Instruments module). */

@@ -125,7 +125,8 @@ export const INSTRUMENTS: Instrument[] = [
     demoId: 'wattmeter',
     demoCaptions: ['Series link: Irange = 5 A, MF = (300×5×0.2)/150 = 2 → 40 × 2 = 80 W.', 'Parallel link: Irange = 10 A, MF = 4 → same needle at 40 reads 160 W.'],
     photo: {
-      srcs: ['/images/instruments/wattmeter.svg', '/images/instruments/wattmeter.jpg', '/images/instruments/wattmeter.png', '/images/instruments/wattmeter.webp'],
+      srcs: ['/images/instruments/wattmeter.jpg', '/images/instruments/wattmeter.png', '/images/instruments/wattmeter.webp'],
+      tags: true,
       markers: [{ badge: 'A', x: 47, y: 14 }, { badge: 'B', x: 74, y: 14 }, { badge: 'C', x: 65, y: 14 }, { badge: 'D', x: 27, y: 14 }, { badge: 'E', x: 33, y: 70 }],
     },
     demoTitle: 'MF & CC RANGE LINKS',
@@ -316,7 +317,8 @@ export const INSTRUMENTS: Instrument[] = [
         id: 'dc',
         label: 'DC 3-Pt / 4-Pt',
         photo: {
-        srcs: ['/images/instruments/starters-dc.svg', '/images/instruments/starters-dc.jpg', '/images/instruments/starters-dc.png', '/images/instruments/starters-dc.webp'],
+        srcs: ['/images/instruments/starters-dc.jpg', '/images/instruments/starters-dc.png', '/images/instruments/starters-dc.webp'],
+        tags: true,
         markers: [{ badge: 'A', x: 72, y: 83 }, { badge: 'B', x: 55, y: 42 }, { badge: 'C', x: 76, y: 45 }, { badge: 'D', x: 29, y: 70 }, { badge: 'E', x: 76, y: 74 }],
     },
         callouts: [
