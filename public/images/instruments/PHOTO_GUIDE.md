@@ -68,17 +68,29 @@ Hotspots: A ~25%/84% · B ~75%/84% · C ~74%/25% · D ~61%/50%
 Hotspots: A ~25%/84% · B ~75%/84% · C ~74%/25% · D ~19%/66%
 
 ### 3. `wattmeter.jpg` — A M&L (CC) · B C&V (PC) · C M–C link · D CC range links · E nameplate
-> …analog dynamometer wattmeter in a wide black bench case, four brass
-> terminals in a row along the top edge, a U-shaped metal shorting link
-> joining the first and third terminals, two small removable metal links on
-> the front-left panel, glass-covered white dial, small maker's nameplate
-> on the lower right. MARKINGS: the four terminals labelled "M", "L", "C",
-> "V" from left to right; the link positions marked "5A" and "10A"; the
-> nameplate reading "LPF cos φ 0.2". TAGS: "A" beside the "M"–"L" pair,
-> "B" beside the "C"–"V" pair, "C" above the shorting link, "D" beside the
-> removable links, "E" beside the nameplate.
 
-Hotspots: A ~21%/28% · B ~79%/28% · C ~44%/9% · D ~48%/40% · E ~81%/61%
+**Front view for this one** — replace the style block's camera line with
+*"photographed straight-on from the front at eye level, terminal panel
+flat to camera"* so the coil links and all M-L-C-V connections are fully
+visible. Visual reference: classic Indian JAYSEE-type meters — bakelite
+body, brass hardware, terminal panel above the dial (keep our M-L-C-V
+teaching labels, not the brand's).
+
+> …analog dynamometer wattmeter standing upright on a matte dark
+> workbench, black rectangular bakelite case. Upper terminal panel: four
+> large brass terminals in a row, a removable U-shaped metal link visibly
+> bridging the first and third terminals, and below them a row of small
+> link pads with two removable metal link bars showing the current-coil
+> series and parallel arrangements, all screws and links in sharp focus.
+> Glass-covered white dial with black needle below the panel, small
+> maker's nameplate on the lower right. MARKINGS printed clearly: the
+> four terminals labelled "M", "L", "C", "V" from left to right; the link
+> pads marked "5A" and "10A"; the dial reads "WATT"; the nameplate reads
+> "LPF cos φ 0.2". TAGS: small circular white stickers with bold black
+> letters — "A" beside the "M"–"L" pair, "B" beside the "C"–"V" pair, "C"
+> above the U-link, "D" beside the link pads, "E" beside the nameplate.
+
+Hotspots (tuned after upload): A ~21%/28% · B ~79%/28% · C ~44%/9% · D ~48%/40% · E ~81%/61%
 
 ### 4. `tachometer.jpg` — A rubber cone tip · B optical sensor · C display/hold
 > …handheld digital tachometer standing upright, black plastic body, rubber
