@@ -32,13 +32,6 @@ export function VariacDemo() {
         <Needle cx={220} cy={128} len={33} animation="d-vmeter 12s ease-in-out 1 forwards" />
       </g>
       <text x="220" y="172" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">OUTPUT V</text>
-
-      <text x="160" y="166" textAnchor="middle" className="fill-neutral-400 font-mono text-[8px]">
-        rotate slowly while observing ammeter &amp; voltmeter —
-      </text>
-      <text x="160" y="176" textAnchor="middle" className="fill-neutral-400 font-mono text-[8px]">
-        readings can jump suddenly
-      </text>
     </svg>
   )
 }
