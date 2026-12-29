@@ -8,16 +8,6 @@ import { DEMOS } from '../components/svg/demos'
 import { INSTRUMENTS } from '../data/instruments'
 import type { Instrument } from '../data/types'
 
-const DEMO_TITLES: Record<string, string> = {
-  ammeter: 'DUAL-RANGE MULTIPLYING FACTOR',
-  voltmeter: 'RANGE SELECTION',
-  wattmeter: 'MF & CC RANGE LINKS',
-  tachometer: 'COAXIAL CONTACT PICKUP',
-  rheostat: 'SERIES vs POTENTIAL DIVIDER',
-  variac: 'SOFT VOLTAGE RAMP',
-  'starter-dc': 'DC 3-POINT START SEQUENCE',
-}
-
 /** Instruments tab: 7 sub-tabs, exact A/B/C slot layout per instrument. */
 export function InstrumentsPanel() {
   const [instId, setInstId] = useState(INSTRUMENTS[0].id)
@@ -53,7 +43,7 @@ function InstrumentView({ instrument }: { instrument: Instrument }) {
     <div className="animate-view-in mt-4">
       <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h2 className="text-lg font-semibold text-neutral-100">{instrument.name}</h2>
-        <span className="font-mono text-[11px] text-neutral-500">{instrument.sub}</span>
+        <span className="font-mono text-xs text-neutral-400">{instrument.sub}</span>
         {instrument.variants && (
           <div className="ml-auto flex gap-1.5">
             {instrument.variants.map((v) => (
@@ -100,7 +90,7 @@ function InstrumentView({ instrument }: { instrument: Instrument }) {
 
         {/* Slot B — bench demo */}
         <div className="lg:col-span-5">
-          <DemoFrame title={DEMO_TITLES[instrument.demoId] ?? 'BENCH DEMO'}>
+          <DemoFrame title={instrument.demoTitle}>
             <Demo />
           </DemoFrame>
         </div>

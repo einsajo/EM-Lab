@@ -25,6 +25,26 @@
   }
 }
 
+/**
+ * Cover paper: yellowish, realistically aged record paper —
+ * warm base, sun-faded top, darker aged corners, faint fiber grain.
+ * No ruling, no margins.
+ */
+@utility cover-paper {
+  background-color: #f1e7cb;
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgb(255 250 232 / 0.8), transparent 55%),
+    radial-gradient(ellipse at 88% 95%, rgb(178 142 90 / 0.18), transparent 52%),
+    radial-gradient(ellipse at 6% 88%, rgb(178 142 90 / 0.14), transparent 46%),
+    radial-gradient(circle at 1.5px 1.5px, rgb(120 95 60 / 0.055) 1px, transparent 1.5px);
+  background-size: auto, auto, auto, 26px 26px;
+}
+
+/** Soft edge vignette over the cover paper — gentle aged-paper shadow. */
+@utility cover-vignette {
+  box-shadow: inset 0 0 120px rgb(120 90 50 / 0.16);
+}
+
 /** Snappy view transition for Cover ⇄ Workbench and panel swaps. */
 @utility animate-view-in {
   animation: view-in 180ms ease-out both;

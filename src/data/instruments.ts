@@ -11,6 +11,7 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Ammeter',
     sub: 'MC & MI',
     demoId: 'ammeter',
+    demoTitle: 'DUAL-RANGE MULTIPLYING FACTOR',
     callouts: [
       {
         badge: 'A',
@@ -60,6 +61,7 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Voltmeter',
     sub: 'MC & MI',
     demoId: 'voltmeter',
+    demoTitle: 'RANGE SELECTION',
     callouts: [
       {
         badge: 'A',
@@ -108,6 +110,7 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Wattmeter',
     sub: 'UPF/HPF & LPF',
     demoId: 'wattmeter',
+    demoTitle: 'MF & CC RANGE LINKS',
     callouts: [
       {
         badge: 'A',
@@ -165,6 +168,7 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Tachometer',
     sub: 'Contact & Optical',
     demoId: 'tachometer',
+    demoTitle: 'COAXIAL CONTACT PICKUP',
     callouts: [
       {
         badge: 'A',
@@ -199,6 +203,7 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Rheostat',
     sub: 'Tubular Wire-Wound',
     demoId: 'rheostat',
+    demoTitle: 'SERIES vs POTENTIAL DIVIDER',
     callouts: [
       {
         badge: 'A',
@@ -241,8 +246,9 @@ export const INSTRUMENTS: Instrument[] = [
   {
     id: 'variac',
     name: 'Variac',
-    sub: 'Autotransformer',
+    sub: 'Autotransformer — variable AC supply',
     demoId: 'variac',
+    demoTitle: 'SOFT VOLTAGE RAMP',
     callouts: [
       {
         badge: 'A',
@@ -277,6 +283,7 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Starters',
     sub: 'DC 3-Pt/4-Pt · AC Star-Delta',
     demoId: 'starter-dc',
+    demoTitle: 'DC 3-POINT START SEQUENCE',
     callouts: [],
     variants: [
       {

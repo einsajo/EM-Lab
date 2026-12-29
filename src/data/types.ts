@@ -13,6 +13,9 @@ export type MachineGroupId =
   | 'induction-machines'
   | 'synchronous-machines'
 
+/** The three workbench sections (primary tabs). */
+export type SectionId = 'experiments' | 'instruments' | 'machines'
+
 /**
  * One lettered callout on an instrument schematic (Slot A).
  * `badge` matches the letter rendered on the SVG diagram; tapping the
@@ -55,6 +58,8 @@ export interface Instrument {
   sub: string
   /** Key into the Slot B demo registry (src/components/svg/demos). */
   demoId: string
+  /** Mono header of the Slot B demo panel, e.g. "RANGE SELECTION". */
+  demoTitle: string
   /** Slot A callouts (badge letters must match the schematic SVG). */
   callouts: Callout[]
   /** Sub-toggle for instruments with two bench variants (Starters). */

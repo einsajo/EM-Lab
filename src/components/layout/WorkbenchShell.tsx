@@ -1,16 +1,15 @@
 import type { ReactNode } from 'react'
+import type { SectionId } from '../../data/types'
 
-export type PrimaryTab = 'experiments' | 'instruments' | 'machines'
-
-const PRIMARY_TABS: Array<{ id: PrimaryTab; label: string }> = [
+const PRIMARY_TABS: Array<{ id: SectionId; label: string }> = [
   { id: 'experiments', label: 'Experiments' },
   { id: 'instruments', label: 'Instruments' },
   { id: 'machines', label: 'Machines' },
 ]
 
 interface WorkbenchShellProps {
-  tab: PrimaryTab
-  onTab: (tab: PrimaryTab) => void
+  tab: SectionId
+  onTab: (tab: SectionId) => void
   onBack: () => void
   children: ReactNode
 }
