@@ -14,7 +14,7 @@ export const INSTRUMENTS: Instrument[] = [
     demoCaptions: ['Lead on the 5A pin — the 0–5 scale reads direct: 3.2 A.', 'Same pointer on the 10A pin — scale reads half: 3.2 × (10 ÷ 5) = 6.4 A.'],
     photo: {
       srcs: ['/images/instruments/ammeter.jpg', '/images/instruments/ammeter.png', '/images/instruments/ammeter.webp'],
-      markers: [{ badge: 'A', x: 25, y: 84 }, { badge: 'B', x: 75, y: 84 }, { badge: 'C', x: 74, y: 25 }, { badge: 'D', x: 61, y: 50 }],
+      markers: [{ badge: 'A', x: 22, y: 60 }, { badge: 'B', x: 63, y: 74 }, { badge: 'C', x: 69, y: 31 }, { badge: 'D', x: 54, y: 51 }],
     },
     demoTitle: 'DUAL-RANGE MULTIPLYING FACTOR',
     callouts: [
@@ -69,7 +69,7 @@ export const INSTRUMENTS: Instrument[] = [
     demoCaptions: ['230 V on the 150V pin — the needle slams past full scale.', 'Same supply on the 300V pin — settles clean at 230 V.'],
     photo: {
       srcs: ['/images/instruments/voltmeter.jpg', '/images/instruments/voltmeter.png', '/images/instruments/voltmeter.webp'],
-      markers: [{ badge: 'A', x: 25, y: 84 }, { badge: 'B', x: 75, y: 84 }, { badge: 'C', x: 74, y: 25 }, { badge: 'D', x: 19, y: 66 }],
+      markers: [{ badge: 'A', x: 39, y: 79 }, { badge: 'B', x: 76, y: 61 }, { badge: 'C', x: 61, y: 15 }, { badge: 'D', x: 43, y: 56 }],
     },
     demoTitle: 'RANGE SELECTION',
     callouts: [
