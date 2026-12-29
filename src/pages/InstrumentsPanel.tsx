@@ -52,6 +52,7 @@ function InstrumentView({
       <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h2 className="text-lg font-semibold text-neutral-100">{instrument.name}</h2>
         <span className="font-mono text-xs text-neutral-400">{instrument.sub}</span>
+        <p className="w-full text-[13px] text-neutral-400">{instrument.purpose}</p>
         {instrument.variants && (
           <div className="ml-auto flex gap-1.5">
             {instrument.variants.map((v) => (

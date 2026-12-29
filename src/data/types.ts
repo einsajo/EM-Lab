@@ -77,6 +77,8 @@ export interface Instrument {
   name: string
   /** Movement/type qualifier, e.g. "MC & MI". */
   sub: string
+  /** One-line purpose in plain words for first-year users. */
+  purpose: string
   /** Key into the Slot B demo registry (src/components/svg/demos). */
   demoId: string
   /** Mono header of the Slot B demo panel, e.g. "RANGE SELECTION". */
