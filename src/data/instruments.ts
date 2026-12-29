@@ -11,6 +11,11 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Ammeter',
     sub: 'MC & MI',
     demoId: 'ammeter',
+    demoCaptions: ['Lead on the 5A pin — the 0–5 scale reads direct: 3.2 A.', 'Same pointer on the 10A pin — scale reads half: 3.2 × (10 ÷ 5) = 6.4 A.'],
+    photo: {
+      srcs: ['/images/instruments/ammeter.jpg', '/images/instruments/ammeter.png', '/images/instruments/ammeter.webp'],
+      markers: [{ badge: 'A', x: 25, y: 84 }, { badge: 'B', x: 75, y: 84 }, { badge: 'C', x: 74, y: 25 }, { badge: 'D', x: 61, y: 50 }],
+    },
     demoTitle: 'DUAL-RANGE MULTIPLYING FACTOR',
     callouts: [
       {
@@ -61,6 +66,11 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Voltmeter',
     sub: 'MC & MI',
     demoId: 'voltmeter',
+    demoCaptions: ['230 V on the 150V pin — the needle slams past full scale.', 'Same supply on the 300V pin — settles clean at 230 V.'],
+    photo: {
+      srcs: ['/images/instruments/voltmeter.jpg', '/images/instruments/voltmeter.png', '/images/instruments/voltmeter.webp'],
+      markers: [{ badge: 'A', x: 25, y: 84 }, { badge: 'B', x: 75, y: 84 }, { badge: 'C', x: 74, y: 25 }, { badge: 'D', x: 19, y: 66 }],
+    },
     demoTitle: 'RANGE SELECTION',
     callouts: [
       {
@@ -110,6 +120,11 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Wattmeter',
     sub: 'UPF/HPF & LPF',
     demoId: 'wattmeter',
+    demoCaptions: ['Series link: Irange = 5 A, MF = (300×5×0.2)/150 = 2 → 40 × 2 = 80 W.', 'Parallel link: Irange = 10 A, MF = 4 → same needle at 40 reads 160 W.'],
+    photo: {
+      srcs: ['/images/instruments/wattmeter.jpg', '/images/instruments/wattmeter.png', '/images/instruments/wattmeter.webp'],
+      markers: [{ badge: 'A', x: 21, y: 28 }, { badge: 'B', x: 79, y: 28 }, { badge: 'C', x: 44, y: 9 }, { badge: 'D', x: 48, y: 40 }, { badge: 'E', x: 81, y: 61 }],
+    },
     demoTitle: 'MF & CC RANGE LINKS',
     callouts: [
       {
@@ -168,6 +183,11 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Tachometer',
     sub: 'Contact & Optical',
     demoId: 'tachometer',
+    demoCaptions: ['Tip off-axis — it slips, the reading is erratic.', 'Seated coaxially in the centre dimple — locked at 1500 RPM.'],
+    photo: {
+      srcs: ['/images/instruments/tachometer.jpg', '/images/instruments/tachometer.png', '/images/instruments/tachometer.webp'],
+      markers: [{ badge: 'A', x: 36, y: 23 }, { badge: 'B', x: 72, y: 29 }, { badge: 'C', x: 72, y: 47 }],
+    },
     demoTitle: 'COAXIAL CONTACT PICKUP',
     callouts: [
       {
@@ -203,6 +223,11 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Rheostat',
     sub: 'Tubular Wire-Wound',
     demoId: 'rheostat',
+    demoCaptions: ['2-wire series (A+C): the output can never reach 0 V.', '3-wire divider (A–B supply, A–C out): sweeps 0 → Vsupply — required for OCC.'],
+    photo: {
+      srcs: ['/images/instruments/rheostat.jpg', '/images/instruments/rheostat.png', '/images/instruments/rheostat.webp'],
+      markers: [{ badge: 'A', x: 5, y: 53 }, { badge: 'B', x: 95, y: 53 }, { badge: 'C', x: 47, y: 30 }, { badge: 'D', x: 92, y: 79 }],
+    },
     demoTitle: 'SERIES vs POTENTIAL DIVIDER',
     callouts: [
       {
@@ -248,6 +273,11 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Variac',
     sub: 'Autotransformer — variable AC supply',
     demoId: 'variac',
+    demoCaptions: ['Rotate slowly while watching the ammeter & voltmeter.', 'Output follows the knob — readings can jump suddenly.'],
+    photo: {
+      srcs: ['/images/instruments/variac.jpg', '/images/instruments/variac.png', '/images/instruments/variac.webp'],
+      markers: [{ badge: 'A', x: 18, y: 87 }, { badge: 'B', x: 85, y: 87 }, { badge: 'C', x: 40, y: 32 }],
+    },
     demoTitle: 'SOFT VOLTAGE RAMP',
     callouts: [
       {
@@ -283,12 +313,17 @@ export const INSTRUMENTS: Instrument[] = [
     name: 'Starters',
     sub: 'DC 3-Pt/4-Pt · AC Star-Delta',
     demoId: 'starter-dc',
+    demoCaptions: ['Handle sweeps 1 → RUN: Eb builds, Ia stays capped.', 'At RUN the NVC latches — supply fail drops the handle to OFF.'],
     demoTitle: 'DC 3-POINT START SEQUENCE',
     callouts: [],
     variants: [
       {
         id: 'dc',
         label: 'DC 3-Pt / 4-Pt',
+        photo: {
+        srcs: ['/images/instruments/starters-dc.jpg', '/images/instruments/starters-dc.png', '/images/instruments/starters-dc.webp'],
+        markers: [{ badge: 'A', x: 10, y: 91 }, { badge: 'B', x: 55, y: 68 }, { badge: 'C', x: 81, y: 30 }, { badge: 'D', x: 67, y: 41 }, { badge: 'E', x: 86, y: 55 }],
+    },
         callouts: [
           {
             badge: 'A',
@@ -320,6 +355,10 @@ export const INSTRUMENTS: Instrument[] = [
       {
         id: 'ac',
         label: 'AC Star-Delta',
+        photo: {
+        srcs: ['/images/instruments/starters-ac.jpg', '/images/instruments/starters-ac.png', '/images/instruments/starters-ac.webp'],
+        markers: [{ badge: 'A', x: 8, y: 21 }, { badge: 'B', x: 54, y: 44 }, { badge: 'C', x: 94, y: 19 }],
+    },
         callouts: [
           {
             badge: 'A',

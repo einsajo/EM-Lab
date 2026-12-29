@@ -22,6 +22,8 @@ answers the question that matters at the bench: **what do I do, and why**.
 - **Background:** pure black `#000000`; **borders:** 1px `#262626`.
 - **Fonts:** Inter (content) + JetBrains Mono (labels, formulas, terminals).
 - **Schematics:** crisp white-line SVGs, lettered callout badges (A, B, C…).
+- **Continuity:** the Workbench carries the cover's aged-paper tone as a thin outer
+  frame — cover and bench read as one product, not two themes.
 - **Cyan `#22d3ee`:** active selection — tabs, callout highlights, readouts.
 - **Amber `#f59e0b`:** lab traps — [TRAP] flashcards, overrange warnings, limit lines.
 - **Primary tabs:** Experiments (default) · Instruments · Machines.
@@ -34,12 +36,13 @@ answers the question that matters at the bench: **what do I do, and why**.
 
 ## Module Pattern (Instruments, later Machines)
 Every instrument follows the same 3-slot layout:
-- **Slot A — Schematic + Callouts:** crisp schematic SVG with lettered badges; all part
-  descriptions listed underneath. Tapping a badge or its row highlights both in cyan.
+- **Slot A — Bench View + Callouts:** realistic instrument photo with lettered badge
+  markers (the white-line schematic renders until the photo is uploaded); all part
+  descriptions listed underneath; badge ↔ row highlight in cyan.
 - **Slot B — Bench Demo:** compact auto-playing, replayable SVG animation of the one
-  bench skill that matters (range selection, MF calculation, coaxial seating, ...).
-- **Slot C — Flip Flashcards:** question front, 1–2 line answer + formula on the back;
-  amber-bordered [TRAP] cards for the classic lab accidents.
+  bench skill that matters, with synced subtitles and a loop progress bar.
+- **Slot C — Flashcard Deck:** a stacked deck — tap flips, arrows/swipe navigate; the
+  amber-bordered [TRAP] card waits at the bottom.
 
 ## Non-Goals (Strict Constraints)
 - No ruled/margin record-book pages, no handwriting fonts, no decorative stamps.

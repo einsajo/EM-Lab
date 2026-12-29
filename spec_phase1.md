@@ -37,13 +37,16 @@
 Scrollable sub-tab rail: **Ammeter, Voltmeter, Wattmeter, Tachometer, Rheostat, Variac, Starters**.
 Every instrument renders the exact 3-slot layout:
 
-- **Slot A — Schematic + Callouts:** crisp schematic SVG (white lines, lettered badges
-  A/B/C/…) with all descriptions listed underneath. Tapping a badge or its row highlights
-  both in cyan. Starters carries a sub-toggle (**DC 3-Pt/4-Pt | AC Star-Delta**) switching
-  schematic + callouts.
-- **Slot B — Bench Demo:** compact auto-play SVG animation with a REPLAY control.
-- **Slot C — Flip Flashcards:** tappable cards; question front, 1–2 line answer + formula
-  on the back; amber border on [TRAP] cards.
+- **Slot A — Bench View + Callouts:** realistic photo of the actual instrument with
+  lettered badge markers (drop photos into `public/images/instruments/` — see README there;
+  until a photo exists the white-line schematic SVG renders in its place). All part
+  descriptions listed underneath; tapping a badge or its row highlights both in cyan.
+  Starters carries a sub-toggle (**DC 3-Pt/4-Pt | AC Star-Delta**) switching view + callouts.
+- **Slot B — Bench Demo:** compact auto-play SVG animation with synced subtitles
+  (`demoCaptions` in data), a loop progress bar, and a REPLAY control.
+- **Slot C — Flashcard Deck:** cards stacked, not queued — tap flips, side arrows / arrow
+  keys / swipe go next/prev; the [TRAP] card (amber border only, no label) sits at the
+  bottom of the deck. Faces use a black gradient for a floating look.
 
 #### Instrument content
 1. **Ammeter (MC & MI):** COM, 5A/10A pins (Rsh), scale law (MC θ ∝ I, MI θ ∝ I²), dial

@@ -3,14 +3,17 @@ import type { ReactNode } from 'react'
 
 interface DemoFrameProps {
   title: string
+  /** Subtitles synced to the 8s demo loop: [phase 1, phase 2]. */
+  captions: [string, string]
   children: ReactNode
 }
 
 /**
- * Slot B panel: auto-playing bench demo with a replay control.
- * Replay remounts the SVG, restarting every CSS animation.
+ * Slot B panel: auto-playing bench demo with subtitles, a loop progress
+ * bar, and a replay control. Replay remounts the SVG, restarting all
+ * CSS animations (captions included).
  */
-export function DemoFrame({ title, children }: DemoFrameProps) {
+export function DemoFrame({ title, captions, children }: DemoFrameProps) {
   const [runId, setRunId] = useState(0)
   return (
     <section className="overflow-hidden rounded-lg border border-line bg-panel">
@@ -26,8 +29,32 @@ export function DemoFrame({ title, children }: DemoFrameProps) {
           REPLAY
         </button>
       </div>
-      <div key={runId} className="p-3">
-        {children}
+      <div key={runId}>
+        <div className="p-3 pb-1">{children}</div>
+        {/* subtitles — synced to the demo loop phases */}
+        <div className="relative mx-3 mb-2 h-9">
+          <p
+            className="absolute inset-x-0 top-0 font-mono text-[10px] leading-snug text-neutral-300"
+            style={{ animation: 'd-cap-a 8s linear infinite' }}
+          >
+            <span className="mr-1.5 text-accent">»</span>
+            {captions[0]}
+          </p>
+          <p
+            className="absolute inset-x-0 top-0 font-mono text-[10px] leading-snug text-neutral-300 opacity-0"
+            style={{ animation: 'd-cap-b 8s linear infinite' }}
+          >
+            <span className="mr-1.5 text-accent">»</span>
+            {captions[1]}
+          </p>
+        </div>
+        {/* loop progress */}
+        <div className="h-0.5 w-full bg-line/60">
+          <div
+            className="h-full w-full origin-left bg-accent/60"
+            style={{ animation: 'd-progress 8s linear infinite' }}
+          />
+        </div>
       </div>
     </section>
   )
