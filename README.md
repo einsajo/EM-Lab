@@ -1,25 +1,23 @@
-# EM-Lab — Electrical Machines Lab, Practical Companion
+# EM-Lab — Electrical Machines Lab Helper
 
-A fast, mobile-first web app for Indian B.Tech EE/EEE/ECE students: **60% lab & viva helper,
-40% practical engineering intuition**, styled as an Indian lab record book — unruled paper for
-diagrams, ruled paper for notes, blue-ink/pencil styling, and red-pen margin callouts for the
-critical lab traps.
+A fast, mobile-first bench companion for Indian B.Tech EE/EEE/ECE electrical machines labs.
+Cream **Cover** page → **Flip →** into a pure-black **Workbench**: white schematic SVGs,
+cyan highlights, amber lab traps, terse B.Tech-level copy.
 
-See [`vision.md`](vision.md) for the product vision and [`spec_phase1.md`](spec_phase1.md) for
-the Phase 1 scope.
+See [`vision.md`](vision.md) and [`spec_phase1.md`](spec_phase1.md).
 
 ## Tech Stack
 
 - **Vite + React + TypeScript**
-- **Tailwind CSS v4** — custom paper/ruled-line utilities in `src/index.css`
-- **Custom interactive React SVG components** (pencil-sketch aesthetic, no raster images)
-- **Data-driven architecture** — all engineering content lives in `src/data/`, decoupled from UI
+- **Tailwind CSS v4** — workbench tokens + demo keyframes in `src/index.css`
+- **Hand-built interactive SVGs** — schematics, bench demos (no raster images)
+- **Data-driven** — all engineering content in `src/data/`
 
 ## Getting Started
 
 ```bash
 npm install
-npm run dev      # start the dev server
+npm run dev      # dev server
 npm run build    # type-check + production build
 ```
 
@@ -27,22 +25,26 @@ npm run build    # type-check + production build
 
 ```
 src/
-  data/                  # all engineering content (data-driven, no UI imports)
-    types.ts             #   TypeScript interfaces: Instrument, Machine, Terminal, LabTrap, Experiment
-    groups.ts            #   the four machine families
-    instruments.ts       #   7 bench instruments (rules + red-pen traps + terminals)
-    machines.ts          #   4 machine groups with panel terminal data
-    experiments.ts       #   13 syllabus experiments grouped by machine type (Phase 2 placeholders)
+  data/                     # all engineering content (no UI imports)
+    types.ts                #   Callout, Flashcard, Instrument, Experiment, Machine...
+    groups.ts               #   the four machine families
+    instruments.ts          #   7 instruments: callouts + flashcards (+ starter variants)
+    experiments.ts          #   13 syllabus experiments grouped by machine type
+    machines.ts             #   machine panel data (consumed by PR #3)
   components/
-    layout/              #   RecordBookShell, Spread, IndexTabs, ExperimentIndex
-    svg/                 #   pencil-sketch SVG components (interactive panels land here in Phase 1)
-  pages/                 #   Intro / Instruments / Machines / Experiments spreads
+    layout/                 #   WorkbenchShell, SubTabRail
+    instruments/            #   CalloutList, DemoFrame, Flashcards
+    svg/
+      instruments/          #   lettered schematic SVGs + Badge + registry
+      demos/                #   Slot B bench-demo animations + registry
+  pages/                    #   CoverPage, ExperimentsPanel, InstrumentsPanel, MachinesPanel
 ```
 
 ## Status
 
-- [x] **Phase 1 (start):** Record book shell (responsive 2-page spread → single column),
-  side index tabs, Intro page with clickable index boxes, data layer + interfaces,
-  13 experiment placeholders stamped "Phase 2"
-- [ ] **Phase 1 (next):** Interactive SVG modules for the 7 instruments and 4 machine groups
-- [ ] **Phase 2:** Full experiment spreads (aim, circuit diagram, procedure, tables, viva traps)
+- [x] **PR #1:** Project scaffold + data layer
+- [x] **PR #2:** Cover + Workbench dark UI; full Instruments module (schematics,
+  bench demos, flip flashcards); Experiments panel (Phase 2 placeholders);
+  Machines panel placeholders
+- [ ] **PR #3:** Machines module (interactive terminal boards + wiring traps)
+- [ ] **Phase 2:** Full experiment spreads

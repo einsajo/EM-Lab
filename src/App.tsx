@@ -1,20 +1,33 @@
 import { useState } from 'react'
-import { RecordBookShell } from './components/layout/RecordBookShell'
-import type { TabId } from './components/layout/IndexTabs'
-import { IntroPage } from './pages/IntroPage'
-import { InstrumentsPage } from './pages/InstrumentsPage'
-import { MachinesPage } from './pages/MachinesPage'
-import { ExperimentsPage } from './pages/ExperimentsPage'
+import { CoverPage } from './pages/CoverPage'
+import { WorkbenchShell } from './components/layout/WorkbenchShell'
+import type { PrimaryTab } from './components/layout/WorkbenchShell'
+import { ExperimentsPanel } from './pages/ExperimentsPanel'
+import { InstrumentsPanel } from './pages/InstrumentsPanel'
+import { MachinesPanel } from './pages/MachinesPanel'
+
+type View = 'cover' | 'workbench'
 
 export default function App() {
-  const [tab, setTab] = useState<TabId>('intro')
+  const [view, setView] = useState<View>('cover')
+  const [tab, setTab] = useState<PrimaryTab>('experiments')
+
+  if (view === 'cover') {
+    return <CoverPage key="cover" onFlip={() => setView('workbench')} />
+  }
 
   return (
-    <RecordBookShell activeTab={tab} onTabChange={setTab}>
-      {tab === 'intro' && <IntroPage onNavigate={setTab} />}
-      {tab === 'instruments' && <InstrumentsPage />}
-      {tab === 'machines' && <MachinesPage />}
-      {tab === 'experiments' && <ExperimentsPage />}
-    </RecordBookShell>
+    <WorkbenchShell
+      key="workbench"
+      tab={tab}
+      onTab={setTab}
+      onBack={() => setView('cover')}
+    >
+      <div key={tab} className="animate-view-in">
+        {tab === 'experiments' && <ExperimentsPanel />}
+        {tab === 'instruments' && <InstrumentsPanel />}
+        {tab === 'machines' && <MachinesPanel />}
+      </div>
+    </WorkbenchShell>
   )
 }

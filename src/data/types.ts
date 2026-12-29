@@ -1,12 +1,12 @@
 /**
- * Content model for EM-Lab.
+ * Content model for EM-Lab (Cover + Workbench architecture, see vision.md).
  *
- * Per spec_phase1, the app is data-driven: every piece of engineering
- * content (instruments, machines, experiments) lives in src/data/ as typed
- * records, fully decoupled from the UI components that render them.
+ * The app is data-driven: all engineering content lives in src/data/ as
+ * typed records, decoupled from the UI components that render it.
+ * Copy rules: B.Tech engineering level, terse bullets, no paragraphs.
  */
 
-/** The four machine families on the lab bench (spec_phase1 §4). */
+/** The four machine families on the lab bench. */
 export type MachineGroupId =
   | 'dc-machines'
   | 'transformer-1ph'
@@ -14,66 +14,89 @@ export type MachineGroupId =
   | 'synchronous-machines'
 
 /**
- * A clickable terminal/pin on an interactive panel SVG.
- * `id` matches the panel marking a student sees on the bench
- * (e.g. "A1", "F1", "M", "U1"). SVG components position terminals
- * themselves; the data layer stays geometry-free.
+ * One lettered callout on an instrument schematic (Slot A).
+ * `badge` matches the letter rendered on the SVG diagram; tapping the
+ * badge or this row highlights both in cyan.
  */
-export interface Terminal {
-  /** Panel marking, e.g. "A1", "Y1", "M". */
-  id: string
-  /** What the terminal belongs to, e.g. "Armature", "Shunt field". */
-  winding: string
-  /** Bench explanation shown when the terminal is tapped. */
-  note: string
-}
-
-/** Red-pen margin callout: the practical "Why?" / lab trap. */
-export interface LabTrap {
-  /** Short margin-note heading. */
+export interface Callout {
+  /** Badge letter on the schematic: "A", "B", "C", ... */
+  badge: string
+  /** Part name, e.g. "COM", "M–C Shorting Link". */
   title: string
-  /** The trap and the reasoning behind it. */
+  /** 1–2 line functional note at B.Tech level. */
   detail: string
 }
 
-/** A bench instrument (spec_phase1 §3). */
+/** A flip flashcard (Slot C). `trap` cards get the amber border. */
+export interface Flashcard {
+  /** Front of card — a bench/viva question. */
+  q: string
+  /** Back of card — 1–2 line answer. */
+  a: string
+  /** Key formula in plain engineering notation, e.g. "Ia = (V − Eb)/Ra". */
+  formula?: string
+  /** Amber [TRAP] card when true. */
+  trap?: boolean
+}
+
+/** Alternate callout set, e.g. Starters: DC 3-Pt/4-Pt vs AC Star-Delta. */
+export interface InstrumentVariant {
+  id: string
+  label: string
+  callouts: Callout[]
+}
+
+/** A bench instrument (Instruments module). */
 export interface Instrument {
   id: string
+  /** Sub-tab label, e.g. "Ammeter". */
   name: string
-  /** One-line bench summary shown in lists. */
-  tagline: string
-  /** Quick bench rules — scannable bullets, no paragraphs. */
-  benchRules: string[]
-  /** Red-pen "Why?" / lab trap card. */
-  labTrap: LabTrap
-  /** Clickable pins on the pencil SVG ([] where the instrument has none). */
-  terminals: Terminal[]
+  /** Movement/type qualifier, e.g. "MC & MI". */
+  sub: string
+  /** Key into the Slot B demo registry (src/components/svg/demos). */
+  demoId: string
+  /** Slot A callouts (badge letters must match the schematic SVG). */
+  callouts: Callout[]
+  /** Sub-toggle for instruments with two bench variants (Starters). */
+  variants?: InstrumentVariant[]
+  /** Slot C flip flashcards. */
+  flashcards: Flashcard[]
 }
 
-/** One machine inside a machine group (spec_phase1 §4). */
-export interface Machine {
-  id: string
-  name: string
-  /** Panel terminal board; terminals explain winding + bench hookup. */
-  terminals: Terminal[]
-  /** The critical lab trap for this machine. */
-  labTrap: LabTrap
-}
-
-/** A family of machines sharing a bench panel style. */
-export interface MachineGroup {
-  id: MachineGroupId
-  title: string
-  machines: Machine[]
-}
-
-/** A syllabus experiment. Phase 1 ships placeholders only. */
+/** A syllabus experiment. Ships as a Phase 2 placeholder. */
 export interface Experiment {
   /** Record-book serial number (1–13). */
   sNo: number
   id: string
   title: string
   machineGroup: MachineGroupId
-  /** Every experiment is a Phase 2 build; kept as data so the index is real. */
   status: 'phase-2'
+}
+
+/* ---- Machines module (PR #3 data, kept from the Phase 1 scaffold) ---- */
+
+/** A terminal on a machine panel board (Machines module, PR #3). */
+export interface Terminal {
+  id: string
+  winding: string
+  note: string
+}
+
+/** Amber lab-trap note attached to a machine. */
+export interface LabTrap {
+  title: string
+  detail: string
+}
+
+export interface Machine {
+  id: string
+  name: string
+  terminals: Terminal[]
+  labTrap: LabTrap
+}
+
+export interface MachineGroup {
+  id: MachineGroupId
+  title: string
+  machines: Machine[]
 }
