@@ -1,39 +1,65 @@
-# Phase 1 Specification: Record Shell, Instruments & Machines
+# Phase 1 Specification: Cover, Workbench Shell & Instruments Module
 
 ## Tech Stack
 - **Framework:** Vite + React + TypeScript
-- **Styling:** Tailwind CSS (custom paper/ruled-line utilities)
-- **Graphics:** Custom interactive React SVG components (sketchy pencil aesthetic)
-- **Architecture:** Data-driven. All engineering content lives in `src/data/` (`instruments.ts`, `machines.ts`, `experiments.ts`), completely decoupled from UI components.
+- **Styling:** Tailwind CSS v4 (workbench tokens in `src/index.css`)
+- **Graphics:** Custom interactive React SVG components (white schematic lines on black)
+- **Architecture:** Data-driven. All engineering content lives in `src/data/`
+  (`instruments.ts`, `machines.ts`, `experiments.ts`, `groups.ts`), decoupled from UI.
+
+## Design Tokens
+- Background `#000000`, borders 1px `#262626`, panels `#0a0a0a`
+- Active/selected `#22d3ee` (cyan), lab traps `#f59e0b` (amber)
+- Cover paper: unruled cream `#f6f1e5`, ink `#1c1917`
+- Fonts: Inter + JetBrains Mono. Transitions ~150–250ms.
 
 ## Scope of Phase 1
 
-### 1. Record Book Shell & Navigation
-- Responsive layout switching cleanly between Desktop 2-page spread and Mobile single-column view.
-- Sticky side index tabs: `Intro`, `Instruments`, `Machines`, `Experiments`.
+### 1. Cover Page
+- Unruled cream background — no margins, no ruling lines.
+- Centered: **Electrical Machines Lab** / sub-heading **Helper**.
+- Bottom **Flip →** button into the Workbench; subtle top-left back icon in the Workbench header.
 
-### 2. Intro / Index Page
-- Styled as Page 1 of an Indian lab record book.
-- **Heading:** Electrical Machines Lab
-- **Aim:** To practically understand electrical machines, bench instruments, and lab experiments.
-- **Clickable Index Boxes:**
-  1. Instruments & Bench Gear (links to Instruments module)
-  2. Machines Required (links to Machines module)
-  3. Experiments (lists the 13 core syllabus experiments grouped by machine type; clickable placeholders marked "Phase 2" for now).
+### 2. Workbench Shell
+- Pure black UI; sticky header with back-to-cover icon + 3 primary tabs:
+  **Experiments (default) · Instruments · Machines**.
+- **Experiments tab:** 4 category sub-tabs (DC Machines, Transformers, Induction Machines,
+  Synchronous Machines). Selecting a category opens a clean list of its syllabus experiments
+  from `src/data/experiments.ts`, each labeled `PHASE 2`.
+- **Machines tab:** the same 4 category sub-tabs as clean dark placeholders (PR #3).
 
-### 3. Instruments & Bench Gear Module (7 Items)
-Each item uses a 3-part layout: **Interactive Pencil SVG** (clickable terminals/pins), **Quick Bench Rules** (bullets), and a **Red-Pen "Why?" / Lab Trap** card.
-1. **Ammeter (MC & MI):** Series connection, low internal resistance, dual-range multiplying factor example (e.g., 5A/10A pin scaling).
-2. **Voltmeter (MC & MI):** Parallel connection, high internal resistance, range selection.
-3. **Wattmeter (UPF vs. LPF):** `M-L-C-V` terminal wiring, why `M-C` are shorted, why LPF is used for no-load/OC tests, how to fix reverse deflection.
-4. **Tachometer:** Contact vs. non-contact usage, safe shaft alignment.
-5. **Rheostat:** Current/ohm rating check, series resistor vs. potential divider hookup.
-6. **Variac (Autotransformer):** Why it must be at zero before energizing the MCB.
-7. **Starters (3-Point, 4-Point, Star-Delta):** `L-F-A` terminal breakdown and why starters are needed to limit starting armature current.
+### 3. Instruments Module (7 sub-tabs)
+Scrollable sub-tab rail: **Ammeter, Voltmeter, Wattmeter, Tachometer, Rheostat, Variac, Starters**.
+Every instrument renders the exact 3-slot layout:
 
-### 4. Machines Required Module (4 Groups)
-Each machine shows a realistic **Interactive Lab Panel Terminal Board SVG** (clicking terminals explains winding type and bench hookup) + **Critical Lab Trap**.
-1. **DC Machines:** Shunt & Series motors/generators (`A1-A2`, `F1-F2`, `Y1-Y2` panel hookup; trap: never start series motor on no-load, never open shunt field while running).
-2. **1-Phase Transformer:** LV vs. HV winding terminals, polarity markings.
-3. **Induction Machines:** 3-Phase Squirrel Cage, 3-Phase Slip Ring, and 1-Phase IM terminal boards.
-4. **Synchronous Machines:** 3-Phase Alternator armature (`R-Y-B` / `U-V-W`) and DC field excitation terminals.
+- **Slot A — Schematic + Callouts:** crisp schematic SVG (white lines, lettered badges
+  A/B/C/…) with all descriptions listed underneath. Tapping a badge or its row highlights
+  both in cyan. Starters carries a sub-toggle (**DC 3-Pt/4-Pt | AC Star-Delta**) switching
+  schematic + callouts.
+- **Slot B — Bench Demo:** compact auto-play SVG animation with a REPLAY control.
+- **Slot C — Flip Flashcards:** tappable cards; question front, 1–2 line answer + formula
+  on the back; amber border on [TRAP] cards.
+
+#### Instrument content
+1. **Ammeter (MC & MI):** COM, 5A/10A pins (Rsh), scale law (MC θ ∝ I, MI θ ∝ I²), dial
+   symbol. Demo: 5A pin reads 3.2 A; 10A pin reads 3.2 × 2 = 6.4 A.
+2. **Voltmeter (MC & MI):** COM, 150V/300V pins (Rse), scale law, zero-adjust screw.
+   Demo: 230 V on 150V pin → amber OVERRANGE; on 300V pin → settles 230 V.
+3. **Wattmeter (UPF/HPF & LPF):** M & L (CC), C & V (PC), M–C link, CC range links
+   (series 5A / parallel 10A), nameplate PF. Demo: MF = (Vrange × Irange × cos φ)/FSD;
+   300 V, LPF 0.2, FSD 150 W → 80 W (5A) vs 160 W (10A).
+4. **Tachometer (Contact & Optical):** cone tip, optical sensor, display/hold.
+   Demo: off-axis slip → coaxial seat → locked 1500 RPM.
+5. **Rheostat (Wire-Wound):** fixed ends A/B, wiper C, rating plate. Demo: 2-wire series
+   (Vout ≠ 0) vs 3-wire divider (0 → Vsupply, required for OCC).
+6. **Variac (Autotransformer):** input, variable output, knob & dial. Demo: slow ramp,
+   bench caption. Trap: no galvanic isolation.
+7. **Starters:** DC callouts L-F-A, studs, NVC, OLR, 4-pt branch; AC callouts START (star),
+   RUN (delta), 6-terminal block. Demo: handle sweep 1 → RUN, Eb rises, Ia capped, NVC latches.
+
+## Out of Scope
+- **PR #3:** Machines module (panel terminal boards + wiring traps).
+- **Phase 2:** Full experiment spreads for the 13 syllabus experiments.
+
+## Verification
+- `tsc -b` clean; renders verified at 390px (mobile) and 1280px (desktop).

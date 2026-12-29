@@ -1,109 +1,232 @@
 @import "tailwindcss";
 
 /**
- * Indian lab record book theme (vision.md):
- *  - unruled paper for diagrams, ruled paper + red margin for notes
- *  - blue ink / pencil styling, red-pen margin callouts
- *  - handwritten font ONLY for headings, stamps, margin notes;
- *    sans/mono for technical content
- *  - snappy 150ms transitions
+ * EM-Lab design system — Cover + Workbench (see vision.md).
+ * Cover: clean unruled cream record paper.
+ * Workbench: pure black lab bench, white schematic lines,
+ * cyan active highlights, amber lab traps. Inter + JetBrains Mono.
  */
 @theme {
-  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-desk: #33291f;
-  --color-paper: #faf5e6;
-  --color-paper-edge: #efe6cd;
-  --color-paper-shadow: #d8cba8;
-  --color-ink: #1d3f8f;
-  --color-ink-soft: #35507e;
-  --color-pencil: #55503f;
-  --color-pencil-soft: #8a8272;
-  --color-redpen: #b62b1f;
-  --color-ruled: #9ec3e2;
-  --color-margin-red: #e2605a;
-
-  /* Ruled line pitch — note text uses leading-7 so writing sits on the lines. */
-  --spacing-rule: 1.75rem;
+  --color-bench: #000000;
+  --color-panel: #0a0a0a;
+  --color-line: #262626;
+  --color-accent: #22d3ee;
+  --color-trap: #f59e0b;
+  --color-cream: #f6f1e5;
+  --color-cream-ink: #1c1917;
 }
 
 @layer base {
   body {
-    @apply bg-desk font-sans text-ink antialiased;
+    @apply bg-bench font-sans text-neutral-200 antialiased;
   }
 }
 
-/** Left page of the spread: unruled diagram paper with a faint grain. */
-@utility plain-paper {
-  background-color: var(--color-paper);
-  background-image:
-    radial-gradient(ellipse at 18% 8%, rgb(255 255 255 / 0.5), transparent 60%),
-    radial-gradient(circle at 1px 1px, rgb(60 50 30 / 0.04) 1px, transparent 1.6px);
-  background-size: auto, 22px 22px;
+/** Snappy view transition for Cover ⇄ Workbench and panel swaps. */
+@utility animate-view-in {
+  animation: view-in 180ms ease-out both;
 }
 
-/** Right page of the spread: ruled lines + the classic red margin line. */
-@utility notes-paper {
-  background-color: var(--color-paper);
-  background-image:
-    linear-gradient(
-      to right,
-      transparent 0,
-      transparent 2.6rem,
-      var(--color-margin-red) 2.6rem,
-      var(--color-margin-red) calc(2.6rem + 1.5px),
-      transparent calc(2.6rem + 1.5px)
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent calc(1.75rem - 1px),
-      var(--color-ruled) calc(1.75rem - 1px),
-      var(--color-ruled) 1.75rem
-    );
-}
-
-/** Hand-drawn wobble border for index boxes and sketch cards. */
-@utility sketch-border {
-  border: 2px solid var(--color-pencil);
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-}
-
-@utility sketch-border-sm {
-  border: 1.5px solid var(--color-pencil);
-  border-radius: 125px 10px 115px 10px / 10px 115px 10px 125px;
-}
-
-/** Red-pen rubber stamp ("Phase 2", "Lab Record", ...). */
-@utility stamp {
-  display: inline-block;
-  font-family: var(--font-hand);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-redpen);
-  background: rgb(182 43 31 / 0.05);
-  border: 2.5px double var(--color-redpen);
-  border-radius: 0.4rem;
-  padding: 0.15rem 0.7rem;
-  transform: rotate(-5deg);
-  opacity: 0.92;
-}
-
-/** 150ms page-switch transition (vision.md: no heavy page-curl lag). */
-@utility animate-page-in {
-  animation: page-in 150ms ease-out both;
-}
-
-@keyframes page-in {
+@keyframes view-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(8px) scale(0.998);
   }
   to {
     opacity: 1;
     transform: none;
   }
+}
+
+/** Hide scrollbars on sub-tab rails while keeping scroll. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/** CSS transforms on SVG nodes need fill-box origin. */
+@utility svg-t {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---------------- Flashcard flip ---------------- */
+
+@utility flip-scene {
+  perspective: 900px;
+}
+
+@utility flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@utility flip-inner-flipped {
+  transform: rotateY(180deg);
+}
+
+@utility flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@utility flip-back {
+  transform: rotateY(180deg);
+}
+
+/* ---------------- Bench demo keyframes (Slot B) ----------------
+   All demos loop; each cycle ends with an idle hold so the loop
+   reads as auto-play rather than a strobe. */
+
+/* Ammeter: lead jumps 5A pin → 10A pin */
+@keyframes d-lead-amm {
+  0%, 30%   { transform: translateX(0); }
+  38%, 100% { transform: translateX(52px); }
+}
+@keyframes d-needle-amm {
+  0%        { transform: rotate(-52deg); }
+  12%, 100% { transform: rotate(17deg); }
+}
+@keyframes d-read-a {
+  0%, 14%   { opacity: 0; }
+  20%, 44%  { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes d-read-b {
+  0%, 44%   { opacity: 0; }
+  52%, 82%  { opacity: 1; }
+  90%, 100% { opacity: 0; }
+}
+
+/* Voltmeter: slam past FSD on 150V pin, settle at 230 on 300V pin */
+@keyframes d-lead-volt {
+  0%, 34%   { transform: translateX(0); }
+  42%, 100% { transform: translateX(52px); }
+}
+@keyframes d-needle-volt {
+  0%        { transform: rotate(-52deg); }
+  8%, 34%   { transform: rotate(64deg); }
+  50%, 92%  { transform: rotate(30deg); }
+  100%      { transform: rotate(-52deg); }
+}
+@keyframes d-flash-amber {
+  0%, 10%   { opacity: 0; }
+  14%, 30%  { opacity: 1; }
+  34%, 100% { opacity: 0; }
+}
+
+/* Wattmeter: CC link toggles series 5A → parallel 10A */
+@keyframes d-link-series {
+  0%, 36%   { opacity: 1; }
+  44%, 100% { opacity: 0; }
+}
+@keyframes d-link-parallel {
+  0%, 36%   { opacity: 0; }
+  44%, 100% { opacity: 1; }
+}
+@keyframes d-read-c {
+  0%, 50%   { opacity: 0; }
+  58%, 84%  { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+
+/* Tachometer: off-axis wobble → coaxial lock at 1500 RPM */
+@keyframes d-tacho-wobble {
+  0%, 30%   { transform: translate(0, 0) rotate(-9deg); }
+  38%, 100% { transform: translate(14px, -7px) rotate(0deg); }
+}
+@keyframes d-rpm-erratic {
+  0%, 34%   { opacity: 1; }
+  42%, 100% { opacity: 0; }
+}
+@keyframes d-rpm-steady {
+  0%, 44%   { opacity: 0; }
+  52%, 100% { opacity: 1; }
+}
+@keyframes d-flicker {
+  0%, 100%  { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+/* Rheostat: wiper sweeps; series bar ≠ 0 start, divider bar 0 → Vs */
+@keyframes d-wiper {
+  0%, 100%  { transform: translateX(0); }
+  45%, 55%  { transform: translateX(120px); }
+}
+@keyframes d-bar-series {
+  0%, 100%  { transform: scaleX(0.42); }
+  45%, 55%  { transform: scaleX(1); }
+}
+@keyframes d-bar-divider {
+  0%, 100%  { transform: scaleX(0); }
+  45%, 55%  { transform: scaleX(1); }
+}
+@keyframes d-mode-series {
+  0%, 46%   { opacity: 1; }
+  54%, 100% { opacity: 0; }
+}
+@keyframes d-mode-divider {
+  0%, 46%   { opacity: 0; }
+  54%, 100% { opacity: 1; }
+}
+
+/* Variac: knob rotates slowly (the whole point of the demo) */
+@keyframes d-knob {
+  0%        { transform: rotate(-120deg); }
+  60%, 80%  { transform: rotate(115deg); }
+  100%      { transform: rotate(-120deg); }
+}
+@keyframes d-vmeter {
+  0%        { transform: rotate(-46deg); }
+  60%, 80%  { transform: rotate(42deg); }
+  100%      { transform: rotate(-46deg); }
+}
+
+/* DC starter: handle sweeps studs 1 → RUN, Eb rises, Ia capped, NVC latches */
+@keyframes d-handle {
+  0%        { transform: rotate(-46deg); }
+  14%       { transform: rotate(-23deg); }
+  26%       { transform: rotate(0deg); }
+  38%       { transform: rotate(23deg); }
+  50%, 82%  { transform: rotate(46deg); }
+  100%      { transform: rotate(-46deg); }
+}
+@keyframes d-bar-eb {
+  0%        { transform: scaleY(0.05); }
+  50%, 82%  { transform: scaleY(1); }
+  100%      { transform: scaleY(0.05); }
+}
+@keyframes d-bar-ia {
+  0%        { transform: scaleY(1); }
+  14%       { transform: scaleY(0.72); }
+  26%       { transform: scaleY(0.5); }
+  38%       { transform: scaleY(0.32); }
+  50%, 82%  { transform: scaleY(0.22); }
+  100%      { transform: scaleY(1); }
+}
+@keyframes d-nvc-glow {
+  0%, 52%   { opacity: 0; }
+  60%, 84%  { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+
+/* Generic demo timings */
+@utility demo-slow {
+  animation-duration: 9s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@utility demo-loop {
+  animation-duration: 8s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
 }

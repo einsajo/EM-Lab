@@ -1,217 +1,356 @@
 import type { Instrument } from './types'
 
 /**
- * The 7 bench instruments of spec_phase1 §3.
- * Every rule answers the practical "why?" at the bench — no textbook walls.
+ * The 7 bench instruments — full module content.
+ * Callout badge letters must match the schematic SVGs in
+ * src/components/svg/instruments/. Copy is terse, B.Tech level.
  */
 export const INSTRUMENTS: Instrument[] = [
   {
     id: 'ammeter',
-    name: 'Ammeter (MC & MI)',
-    tagline: 'Goes in series — it must carry the exact current you want to know.',
-    benchRules: [
-      'Always connect in SERIES with the load, never across it.',
-      'Internal resistance is near zero — across the supply it is a short circuit.',
-      'MC (moving coil) reads DC only; MI (moving iron) reads AC or DC.',
-      'Dual range 5A/10A: on the 10A pin a 0–5 scale reads half — multiply by 2.',
-      'Check the pin before energizing: multiplying factor = range used / scale marking.',
+    name: 'Ammeter',
+    sub: 'MC & MI',
+    demoId: 'ammeter',
+    callouts: [
+      {
+        badge: 'A',
+        title: 'COM',
+        detail: 'Common terminal. Negative / load side on MC movements — observe DC polarity.',
+      },
+      {
+        badge: 'B',
+        title: '5A / 10A Pins',
+        detail: 'Dual shunt ranges. Higher range → lower Rsh in parallel with the movement.',
+      },
+      {
+        badge: 'C',
+        title: 'Scale & Pointer',
+        detail: 'MC: linear scale — θ tracks I directly. MI: cramped near zero — square law (I²).',
+      },
+      {
+        badge: 'D',
+        title: 'Dial Symbol',
+        detail: 'Movement ID at a glance: — (MC) reads DC average; ~ (MI) reads AC/DC RMS.',
+      },
     ],
-    labTrap: {
-      title: 'Parallel = burnt coil',
-      detail:
-        'An ammeter across the supply is a near short through a hair-thin shunt. The fuse or the coil goes first, in under a second. Wire in series, then re-check the range pin before the MCB goes ON.',
-    },
-    terminals: [
+    flashcards: [
       {
-        id: 'COM (−)',
-        winding: 'Common return',
-        note: 'Return lead to the load. On MC meters this is the negative terminal — mind DC polarity.',
+        q: 'Why is an ammeter wired in series?',
+        a: 'Series connection carries the exact load current. Ra ≈ 0 keeps the insertion drop negligible.',
+        formula: 'Ra ≈ 0 Ω',
       },
       {
-        id: '5A',
-        winding: 'Low-range pin',
-        note: 'Use for currents up to 5A. The 0–5 scale reads directly (multiplying factor 1).',
+        q: 'MC meter connected on AC — what happens?',
+        a: 'Average torque over a cycle is zero: the pointer vibrates about 0 and the coil overheats. MC is DC-only.',
       },
       {
-        id: '10A',
-        winding: 'High-range pin',
-        note: 'Same movement, bigger shunt. On a 0–5 marked scale every reading doubles — MF = 2.',
+        q: 'Lead on the 10A pin, scale marked 0–5 A. Reading?',
+        a: 'The scale reads half the true value. Multiply the pointer reading by the multiplying factor.',
+        formula: 'MF = 10/5 = 2',
+      },
+      {
+        q: 'Pointer kicks backwards on DC.',
+        a: 'Reversed polarity. Swap COM and the range lead — do not rewire the branch.',
+        trap: true,
       },
     ],
   },
   {
     id: 'voltmeter',
-    name: 'Voltmeter (MC & MI)',
-    tagline: 'Goes in parallel — it must feel the voltage without drinking current.',
-    benchRules: [
-      'Always connect in PARALLEL across the points whose voltage you want.',
-      'Internal resistance is very high — it draws almost no current.',
-      'Start on the highest range, then step down for a healthy deflection.',
-      'MC for DC circuits (watch polarity), MI for AC/DC.',
-      'Range first, connect second: a 150V meter on a 230V bus pegs instantly.',
+    name: 'Voltmeter',
+    sub: 'MC & MI',
+    demoId: 'voltmeter',
+    callouts: [
+      {
+        badge: 'A',
+        title: 'COM',
+        detail: 'Common terminal. Negative side for MC movements on DC.',
+      },
+      {
+        badge: 'B',
+        title: '150V / 300V Pins',
+        detail: 'Range taps. Higher range → larger series multiplier Rse.',
+      },
+      {
+        badge: 'C',
+        title: 'Scale & Pointer',
+        detail: 'MC: linear in V. MI: square-law crowding near zero.',
+      },
+      {
+        badge: 'D',
+        title: 'Zero-Adjust Screw',
+        detail: 'Mechanical zero set. Confirm the pointer sits at 0 before connecting.',
+      },
     ],
-    labTrap: {
-      title: 'Why high resistance?',
-      detail:
-        'A voltmeter in parallel forms a divider with your circuit. Low resistance would drag the node down and the meter would read its own lie. High resistance keeps the circuit honest — that is also why a series-connected voltmeter nearly kills the circuit current.',
-    },
-    terminals: [
+    flashcards: [
       {
-        id: 'COM (−)',
-        winding: 'Common',
-        note: 'Reference side of the measurement. Negative terminal on DC (MC) meters.',
+        q: 'Why is voltmeter resistance kept very high?',
+        a: 'The meter parallels the circuit and forms a divider. High Rv draws ~0 current and prevents loading error.',
+        formula: 'Rv → ∞ (ideal)',
       },
       {
-        id: '150V',
-        winding: 'Low range',
-        note: 'For readings up to 150V — best deflection accuracy in the top two-thirds of scale.',
+        q: 'Voltmeter accidentally in series with a motor?',
+        a: 'Its high Rv chokes the branch current — the motor stalls and the meter reads nearly full supply voltage.',
       },
       {
-        id: '300V',
-        winding: 'High range',
-        note: 'Start here when in doubt. Read on the 0–300 scale, or 0–150 scale with MF = 2.',
+        q: 'Unknown voltage to measure?',
+        a: 'Start on the highest range; step down until the deflection sits in the upper third of the scale.',
+      },
+      {
+        q: '415 V three-phase line on a 300 V meter.',
+        a: 'Overrange pegs the movement. Use a 600 V MI meter for line voltages.',
+        trap: true,
       },
     ],
   },
   {
     id: 'wattmeter',
-    name: 'Wattmeter (UPF vs LPF)',
-    tagline: 'Reads V × I × cos φ — real power, with the phase angle built in.',
-    benchRules: [
-      'M–L is the current coil: wire it in series with the load.',
-      'C–V is the pressure coil: wire it across the supply.',
-      'Short M to C — both coils then sit at the same potential.',
-      'Reverse kick at switch-ON? Reverse the CURRENT coil (M↔L), never the pressure coil.',
-      'UPF for loads near unity PF; LPF for no-load / OC tests (PF ≈ 0.2).',
+    name: 'Wattmeter',
+    sub: 'UPF/HPF & LPF',
+    demoId: 'wattmeter',
+    callouts: [
+      {
+        badge: 'A',
+        title: 'M & L — Current Coil',
+        detail: 'Thick-wire CC, wired in series with the load; carries full load current.',
+      },
+      {
+        badge: 'B',
+        title: 'C & V — Pressure Coil',
+        detail: 'Thin-wire PC across the supply; 150/300/600 V taps on the selector.',
+      },
+      {
+        badge: 'C',
+        title: 'M–C Shorting Link',
+        detail: 'Ties the PC to CC potential — removes electrostatic torque error between the coils.',
+      },
+      {
+        badge: 'D',
+        title: 'CC Range Links',
+        detail: 'Coil sections in series = 5 A, in parallel = 10 A. Sets Irange for the MF.',
+      },
+      {
+        badge: 'E',
+        title: 'Nameplate PF Rating',
+        detail: 'UPF/HPF: cos φ = 1.0. LPF: cos φ = 0.2 — built for OC / no-load tests.',
+      },
     ],
-    labTrap: {
-      title: 'No-load tests need LPF',
-      detail:
-        'On open-circuit and no-load tests the current lags voltage by 80–90°, so cos φ is tiny. A UPF wattmeter barely deflects and its error swamps the reading. An LPF wattmeter is compensated for low PF, so iron-loss watts read true. Also: M–C shorted keeps the pressure coil at current-coil potential — without it, electrostatic torque between the coils adds a phantom error.',
-    },
-    terminals: [
+    flashcards: [
       {
-        id: 'M',
-        winding: 'Current coil — mains side',
-        note: 'Supply side of the current coil. Short M to C before energizing.',
+        q: 'LPF vs UPF — which test uses which?',
+        a: 'LPF for OC / no-load tests (cos φ ≈ 0.2). UPF for load, SC and blocked-rotor tests (cos φ near 1).',
       },
       {
-        id: 'L',
-        winding: 'Current coil — load side',
-        note: 'Carries full load current to the machine. Swap M↔L if the needle kicks backward.',
+        q: 'Why does a UPF wattmeter fail on an OC test?',
+        a: 'No-load current lags V by ~85°. Deflection follows cos φ: it collapses to a fraction of FSD and error dominates the reading.',
       },
       {
-        id: 'C',
-        winding: 'Pressure coil — common',
-        note: 'Common point of the voltage circuit. Short to M so both coils share a potential.',
+        q: 'MF from the nameplate?',
+        a: 'Compute the multiplying factor from the selected ranges; reading = pointer × MF.',
+        formula: 'MF = (Vrange × Irange × cos φmeter) / FSD',
       },
       {
-        id: 'V',
-        winding: 'Pressure coil — range',
-        note: 'Goes to the other supply line through the voltage range selector. Sets the V-scale.',
+        q: 'Why short M–C and not L–C?',
+        a: 'M–C puts the PC at CC supply-side potential: the PC sees true load voltage and the coils share a potential. L–C adds the CC drop into the measurement.',
+      },
+      {
+        q: 'Backwards deflection.',
+        a: 'Swap M–L (or C–V), never both. In the 2-wattmeter method with cos φ < 0.5 that meter reads negative — record it as such.',
+        trap: true,
       },
     ],
   },
   {
     id: 'tachometer',
     name: 'Tachometer',
-    tagline: 'Speed is a measurement, not a guess — take it off the shaft properly.',
-    benchRules: [
-      'Contact type: rubber tip pressed on the shaft centre, kept perfectly axial.',
-      'Non-contact (photo) type: reflective tape on the shaft, aim from a few cm away.',
-      'Read only after the speed settles — not while the machine is still swinging.',
-      'Hold firm but gentle; side pressure makes the tip slip and read low.',
+    sub: 'Contact & Optical',
+    demoId: 'tachometer',
+    callouts: [
+      {
+        badge: 'A',
+        title: 'Rubber Cone Tip',
+        detail: 'Contact pickup. Seats into the shaft-centre dimple; must stay coaxial with the shaft.',
+      },
+      {
+        badge: 'B',
+        title: 'Optical IR/Laser Sensor',
+        detail: 'Non-contact pickup. Counts reflective-tape marks per revolution from a few cm away.',
+      },
+      {
+        badge: 'C',
+        title: 'Display / Hold Button',
+        detail: 'Digital readout in RPM. HOLD freezes the last stable value.',
+      },
     ],
-    labTrap: {
-      title: 'Sleeves vs spinning shafts',
-      detail:
-        'A tilted contact tip slips, reads low, and wears out. Worse, side load on a rotating shaft can grab cloth or hair. Stand square to the machine, tip on the centre-punch mark, elbow braced, sleeves rolled.',
-    },
-    terminals: [],
+    flashcards: [
+      {
+        q: 'Why is optical preferred on small motors?',
+        a: 'A contact tip applies frictional braking torque — a measurable speed drop on small machines. Optical pickup adds zero load.',
+      },
+      {
+        q: 'Off-axis or rusty shaft under the cone tip.',
+        a: 'The tip slips and kicks back. Clean the shaft, seat the tip in the centre dimple, stay coaxial.',
+        trap: true,
+      },
+    ],
   },
   {
     id: 'rheostat',
     name: 'Rheostat',
-    tagline: 'A variable resistor with TWO nameplate ratings — ohms and amps.',
-    benchRules: [
-      'Check both ratings: total resistance AND max current (wire thickness).',
-      'Series hookup (one fixed end + slider): current control, e.g. motor field rheostat.',
-      'Potential-divider hookup (all 3 terminals): variable voltage output.',
-      'Field rheostats are high-Ω low-A; armature rheostats are low-Ω high-A.',
-      'Set the starting position the experiment demands before energizing.',
+    sub: 'Tubular Wire-Wound',
+    demoId: 'rheostat',
+    callouts: [
+      {
+        badge: 'A',
+        title: 'Fixed End — A',
+        detail: 'Element end. Divider hookup ties A–B across the supply; series hookup uses one end + wiper.',
+      },
+      {
+        badge: 'B',
+        title: 'Fixed End — B',
+        detail: 'Element end. A–B measures the full nameplate Rmax.',
+      },
+      {
+        badge: 'C',
+        title: 'Variable Wiper — C',
+        detail: 'Sliding contact on the top bar. A–C (or B–C) is the variable arm.',
+      },
+      {
+        badge: 'D',
+        title: 'Rating Plate',
+        detail: 'Ω and A limits. The current rating holds for any engaged length of the element.',
+      },
     ],
-    labTrap: {
-      title: 'Wrong rheostat = heater',
-      detail:
-        'Put a thin-wire field rheostat in an armature circuit and armature amps turn it into a room heater, then an open circuit. The ohms may match your calculation; the current rating is what saves the wire. Read the full nameplate before lifting it off the rack.',
-    },
-    terminals: [
+    flashcards: [
       {
-        id: 'A',
-        winding: 'Fixed end 1',
-        note: 'One end of the resistive element. Series hookup uses A (or B) plus the slider.',
+        q: 'Why a potential divider for the OCC test?',
+        a: 'Field voltage must sweep from 0 upward. A 2-terminal series rheostat cannot reach 0 V; the 3-terminal divider sweeps 0 → Vsupply.',
       },
       {
-        id: 'B',
-        winding: 'Fixed end 2',
-        note: 'Other fixed end. A–B always shows the full nameplate resistance.',
+        q: 'DC shunt motor start — field rheostat position?',
+        a: 'Minimum resistance → maximum field flux → maximum starting torque at minimum starting speed.',
+        formula: "T = k·φ·Ia ; N = k'/φ",
       },
       {
-        id: 'C (slider)',
-        winding: 'Wiper',
-        note: 'Moving contact. A–C or B–C gives the variable portion; all three make a potential divider.',
+        q: 'Small engaged length — safe to exceed the current rating?',
+        a: 'No. I²R heating limits every turn of the element regardless of wiper position. Exceeding the ampere rating burns the wire.',
+        trap: true,
       },
     ],
   },
   {
     id: 'variac',
-    name: 'Variac (Autotransformer)',
-    tagline: 'Smooth 0–270V from the 230V mains — if you respect the zero.',
-    benchRules: [
-      'Knob at ZERO before the MCB goes ON. No exceptions.',
-      'Raise the voltage slowly while watching the ammeter needle.',
-      'Back to ZERO before switching OFF at the end of the experiment.',
-      'It is an autotransformer: output is NOT isolated from the mains.',
-      'Three-phase variacs: all three brushes move together on one shaft.',
+    name: 'Variac',
+    sub: 'Autotransformer',
+    demoId: 'variac',
+    callouts: [
+      {
+        badge: 'A',
+        title: 'Input Terminals',
+        detail: '230 V, 50 Hz mains in. The common terminal is shared with the output.',
+      },
+      {
+        badge: 'B',
+        title: 'Variable Output',
+        detail: 'Carbon-brush tap on the exposed track; 0 → ~270 V continuous.',
+      },
+      {
+        badge: 'C',
+        title: 'Rotary Knob & Dial',
+        detail: 'Drives the brush over the winding. The dial is indicative — always meter the output.',
+      },
     ],
-    labTrap: {
-      title: 'The zero-check habit',
-      detail:
-        'Energizing with the knob at 50% slams the machine with sudden over-voltage and inrush current — pegged needles, blown fuses, a transformer core driven into saturation on an OC test. Two seconds of zero-check before every MCB-ON saves the panel and the experiment.',
-    },
-    terminals: [],
+    flashcards: [
+      {
+        q: 'Why must the variac be at 0 V before the MCB goes ON?',
+        a: 'Energizing at a random tap applies sudden voltage and inrush — pegged meters, blown fuses, a saturated core on OC tests.',
+      },
+      {
+        q: 'Is the variac output isolated from the mains?',
+        a: 'No galvanic isolation — input and output share the common winding. Treat the output as live mains at every knob position.',
+        trap: true,
+      },
+    ],
   },
   {
     id: 'starters',
-    name: 'Starters (3-Point, 4-Point, Star-Delta)',
-    tagline: 'At start, back-EMF is zero — the starter eats the current instead of the armature.',
-    benchRules: [
-      '3-point terminals: L (line), F (field), A (armature) — for DC shunt motors.',
-      'NVC (no-volt coil) holds the handle ON; supply fail or field open springs it back to OFF.',
-      '4-point: NVC wired straight across the supply — used when the field is weakened for speed.',
-      'Star-delta: a 3-phase IM starts in star (1/3 starting current), runs in delta.',
-      'Why starters at all: Ia = V/Ra at start — with Ra under an ohm, that is hundreds of amps.',
+    name: 'Starters',
+    sub: 'DC 3-Pt/4-Pt · AC Star-Delta',
+    demoId: 'starter-dc',
+    callouts: [],
+    variants: [
+      {
+        id: 'dc',
+        label: 'DC 3-Pt / 4-Pt',
+        callouts: [
+          {
+            badge: 'A',
+            title: 'L–F–A Terminals',
+            detail: 'Line, Field, Armature. Swapping F and A puts the starting resistance in the field circuit — trace against the panel diagram first.',
+          },
+          {
+            badge: 'B',
+            title: 'Resistance Studs',
+            detail: 'Graded starting resistance, cut out step by step as Eb builds.',
+          },
+          {
+            badge: 'C',
+            title: 'No-Volt Coil (NVC)',
+            detail: 'Holds the handle at RUN. Supply failure or field open → handle springs back to OFF.',
+          },
+          {
+            badge: 'D',
+            title: 'Overload Release (OLR)',
+            detail: 'Series trip coil. Overcurrent pulls in the armature and shorts the NVC, releasing the handle.',
+          },
+          {
+            badge: 'E',
+            title: '4-Point NVC Branch',
+            detail: '4-point: NVC wired straight across the supply, independent of If — required for field-weakening speed control.',
+          },
+        ],
+      },
+      {
+        id: 'ac',
+        label: 'AC Star-Delta',
+        callouts: [
+          {
+            badge: 'A',
+            title: 'START — Star',
+            detail: 'Windings in Y: Vph = VL/√3 → starting current ≈ 1/3 of DOL.',
+            },
+          {
+            badge: 'B',
+            title: 'RUN — Delta',
+            detail: 'Windings in Δ: full line voltage per phase, full torque.',
+          },
+          {
+            badge: 'C',
+            title: '6-Terminal Stator Block',
+            detail: 'U1-U2, V1-V2, W1-W2 brought out for the Y/Δ changeover.',
+          },
+        ],
+      },
     ],
-    labTrap: {
-      title: 'Swap F and A, burn the armature',
-      detail:
-        'Interchange F and A on a 3-point starter and the starting resistance lands in the FIELD circuit while the armature gets full voltage at standstill. Trace L–F–A against the panel diagram before the MCB goes ON — not after the smell.',
-    },
-    terminals: [
+    flashcards: [
       {
-        id: 'L',
-        winding: 'Line',
-        note: 'Supply input to the starter. The handle moves from OFF toward ON through the starting studs.',
+        q: 'Why is a starter needed at all?',
+        a: 'At standstill Eb = 0, so armature current is limited only by Ra (< 1 Ω). The starter inserts resistance until Eb builds.',
+        formula: 'Ia = (V − Eb)/Ra',
       },
       {
-        id: 'F',
-        winding: 'Shunt field',
-        note: 'Feeds the field winding via the NVC, so a field failure drops the handle back to OFF.',
+        q: '4-Point vs 3-Point starter?',
+        a: '3-Pt: NVC in series with the field — field weakening drops the holding force and trips the handle. 4-Pt: NVC across the supply, independent of If — suits flux speed control.',
       },
       {
-        id: 'A',
-        winding: 'Armature',
-        note: 'Feeds the armature through the starting resistance, which cuts out stud by stud as speed builds.',
+        q: 'Why does star-delta cut starting current to 1/3?',
+        a: 'In star, Vph = VL/√3 so phase current falls by 1/√3; the line current drawn from the supply falls by another 1/√3 — net 1/3 of DOL.',
+        formula: 'Istart = (1/3)·IDOL',
+      },
+      {
+        q: 'Yanking the handle back to OFF, or parking it mid-studs.',
+        a: 'Interrupting armature current at the studs arcs the contacts — kill the main MCB instead. Holding halfway cooks the short-time-rated resistors.',
+        trap: true,
       },
     ],
   },
