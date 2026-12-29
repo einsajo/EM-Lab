@@ -17,7 +17,7 @@ shows a thin accent ring on it. Hotspot positions live in
 | `voltmeter.jpg` | Voltmeter (MC & MI) | ✅ marked + tuned (compressed 98 KB) |
 | `wattmeter.jpg` + `wattmeter.svg` | Wattmeter (UPF/LPF) | ✅ wrapped + tuned (compressed 89 KB) |
 | `starters-dc.jpg` + `starters-dc.svg` | DC 3-point / 4-point starter | ✅ wrapped + tuned (compressed 82 KB) |
-| `tachometer.jpg` | Tachometer | pending |
-| `rheostat.jpg` | Rheostat | pending |
-| `variac.jpg` | Variac / autotransformer | pending |
-| `starters-ac.jpg` | AC star-delta starter | pending |
+| — | Tachometer | vector drawing (final) |
+| — | Rheostat | vector drawing (final) |
+| — | Variac / autotransformer | vector drawing (final) |
+| — | AC star-delta starter | vector drawing (final) |
