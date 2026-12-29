@@ -5,6 +5,10 @@ import type { SectionId } from '../data/types'
 interface CoverPageProps {
   /** Flip into the Workbench — optionally deep-linking a section. */
   onFlip: (section?: SectionId) => void
+  /** True while the cover plays its flip-out animation. */
+  leaving: boolean
+  /** Fires when the flip-out animation completes. */
+  onFlipOutEnd: (e: React.AnimationEvent) => void
 }
 
 const ACCENTS: Record<CoverObjective['accent'], { tag: string; border: string; hover: string; dot: string }> = {
@@ -28,7 +32,7 @@ const ACCENTS: Record<CoverObjective['accent'], { tag: string; border: string; h
  * Experiments and placement-interview prep to Machines.
  * A tap anywhere enters the Workbench.
  */
-export function CoverPage({ onFlip }: CoverPageProps) {
+export function CoverPage({ onFlip, leaving, onFlipOutEnd }: CoverPageProps) {
   return (
     <div
       role="button"
@@ -38,7 +42,10 @@ export function CoverPage({ onFlip }: CoverPageProps) {
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') onFlip()
       }}
-      className="animate-view-in cover-paper relative flex min-h-screen cursor-pointer flex-col items-center justify-center px-6 py-16 text-cream-ink focus:outline-none"
+      onAnimationEnd={onFlipOutEnd}
+      className={`cover-paper relative flex min-h-screen cursor-pointer flex-col items-center justify-center px-6 py-16 text-cream-ink focus:outline-none ${
+        leaving ? 'animate-flip-out' : 'animate-flip-in'
+      }`}
     >
       <div className="cover-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
 

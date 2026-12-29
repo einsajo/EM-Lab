@@ -15,7 +15,7 @@ export function WattmeterDemo() {
       </text>
 
       {/* CC link configurations */}
-      <g style={{ animation: 'd-link-series 8s linear infinite' }}>
+      <g style={{ animation: 'd-link-series 12s linear 1 forwards' }}>
         <g fill="none" stroke="currentColor" strokeWidth="1.5">
           <rect x="30" y="56" width="10" height="6" />
           <rect x="48" y="56" width="10" height="6" />
@@ -26,7 +26,7 @@ export function WattmeterDemo() {
         <text x="62" y="80" textAnchor="middle" className="fill-accent font-mono text-[9px]">SERIES 5A</text>
         <text x="62" y="94" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">MF = 2</text>
       </g>
-      <g style={{ animation: 'd-link-parallel 8s linear infinite' }} opacity="0">
+      <g style={{ animation: 'd-link-parallel 12s linear 1 forwards' }} opacity="0">
         <g fill="none" stroke="currentColor" strokeWidth="1.5">
           <rect x="30" y="56" width="10" height="6" />
           <rect x="48" y="56" width="10" height="6" />
@@ -48,10 +48,10 @@ export function WattmeterDemo() {
       </g>
       <text x="230" y="172" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">needle: 40 W</text>
 
-      <text x="42" y="128" className="fill-accent font-mono text-[12px]" style={{ animation: 'd-read-a 8s linear infinite' }}>
+      <text x="42" y="128" className="fill-accent font-mono text-[12px]" style={{ animation: 'd-read-a 12s linear 1 forwards' }}>
         40 × 2 = 80 W
       </text>
-      <text x="42" y="128" className="fill-accent font-mono text-[12px]" style={{ animation: 'd-read-c 8s linear infinite' }} opacity="0">
+      <text x="42" y="128" className="fill-accent font-mono text-[12px]" style={{ animation: 'd-read-c 12s linear 1 forwards' }} opacity="0">
         40 × 4 = 160 W
       </text>
     </svg>

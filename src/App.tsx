@@ -8,32 +8,46 @@ import type { SectionId } from './data/types'
 
 type View = 'cover' | 'workbench'
 
+/**
+ * Cover ⇄ Workbench as a 3D page flip (flashcard-style).
+ * The mounted view plays flip-out when `leaving`; its animation-end
+ * swaps the view and the next one flip-ins on mount.
+ */
 export default function App() {
   const [view, setView] = useState<View>('cover')
   const [tab, setTab] = useState<SectionId>('experiments')
+  const [leaving, setLeaving] = useState(false)
 
-  /** Flip into the Workbench — deep-linking a section when the cover asks for one. */
   const flipTo = (section?: SectionId) => {
     if (section) setTab(section)
-    setView('workbench')
+    setLeaving(true)
+  }
+
+  const swap = () => {
+    setLeaving(false)
+    setView((v) => (v === 'cover' ? 'workbench' : 'cover'))
+  }
+
+  const onOutEnd = (e: React.AnimationEvent) => {
+    if (leaving && e.animationName === 'flip-out') swap()
   }
 
   if (view === 'cover') {
-    return <CoverPage key="cover" onFlip={flipTo} />
+    return <CoverPage onFlip={flipTo} leaving={leaving} onFlipOutEnd={onOutEnd} />
   }
 
   return (
-    <WorkbenchShell
-      key="workbench"
-      tab={tab}
-      onTab={setTab}
-      onBack={() => setView('cover')}
+    <div
+      className={leaving ? 'animate-flip-out' : 'animate-flip-in'}
+      onAnimationEnd={onOutEnd}
     >
-      <div key={tab} className="animate-view-in">
-        {tab === 'experiments' && <ExperimentsPanel />}
-        {tab === 'instruments' && <InstrumentsPanel />}
-        {tab === 'machines' && <MachinesPanel />}
-      </div>
-    </WorkbenchShell>
+      <WorkbenchShell tab={tab} onTab={setTab} onBack={() => setLeaving(true)}>
+        <div key={tab} className="animate-view-in">
+          {tab === 'experiments' && <ExperimentsPanel />}
+          {tab === 'instruments' && <InstrumentsPanel />}
+          {tab === 'machines' && <MachinesPanel />}
+        </div>
+      </WorkbenchShell>
+    </div>
   )
 }

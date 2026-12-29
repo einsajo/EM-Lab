@@ -14,7 +14,7 @@ export function TachometerDemo() {
         style={{
           transformBox: 'view-box',
           transformOrigin: '70px 60px',
-          animation: 'd-tacho-wobble 8s ease-in-out infinite',
+          animation: 'd-tacho-wobble 12s ease-in-out 1 forwards',
         }}
       >
         <path d="M 70 60 L 110 46 L 110 74 Z" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -24,13 +24,13 @@ export function TachometerDemo() {
       </g>
 
       {/* readouts */}
-      <text x="92" y="130" className="fill-trap font-mono text-[10px]" style={{ animation: 'd-rpm-erratic 8s linear infinite' }}>
+      <text x="92" y="130" className="fill-trap font-mono text-[10px]" style={{ animation: 'd-rpm-erratic 12s linear 1 forwards' }}>
         <tspan style={{ animation: 'd-flicker 0.7s linear infinite' }}>1280…1535…ERR</tspan>
       </text>
-      <text x="92" y="130" className="fill-accent font-mono text-[14px]" style={{ animation: 'd-rpm-steady 8s linear infinite' }} opacity="0">
+      <text x="92" y="130" className="fill-accent font-mono text-[14px]" style={{ animation: 'd-rpm-steady 12s linear 1 forwards' }} opacity="0">
         1500 RPM
       </text>
-      <text x="196" y="130" className="fill-accent font-mono text-[8px]" style={{ animation: 'd-rpm-steady 8s linear infinite' }} opacity="0">
+      <text x="196" y="130" className="fill-accent font-mono text-[8px]" style={{ animation: 'd-rpm-steady 12s linear 1 forwards' }} opacity="0">
         COAXIAL · LOCKED
       </text>
       <text x="10" y="168" className="fill-neutral-500 font-mono text-[8px]">

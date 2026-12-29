@@ -21,7 +21,7 @@ export function StarterDemo() {
         style={{
           transformBox: 'view-box',
           transformOrigin: `${PX}px ${PY}px`,
-          animation: 'd-handle 8s ease-in-out infinite',
+          animation: 'd-handle 12s ease-in-out 1 forwards',
         }}
       >
         <line x1={PX} y1={PY} x2={PX} y2={PY - R} stroke="currentColor" strokeWidth="2.5" />
@@ -35,7 +35,7 @@ export function StarterDemo() {
       <rect
         x="170" y="36" width="16" height="104"
         className="fill-accent"
-        style={{ transformBox: 'fill-box', transformOrigin: 'bottom', animation: 'd-bar-eb 8s ease-in-out infinite' }}
+        style={{ transformBox: 'fill-box', transformOrigin: 'bottom', animation: 'd-bar-eb 12s ease-in-out 1 forwards' }}
       />
       <text x="178" y="156" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">Eb</text>
 
@@ -44,7 +44,7 @@ export function StarterDemo() {
       <rect
         x="214" y="36" width="16" height="104"
         className="fill-trap"
-        style={{ transformBox: 'fill-box', transformOrigin: 'bottom', animation: 'd-bar-ia 8s ease-in-out infinite' }}
+        style={{ transformBox: 'fill-box', transformOrigin: 'bottom', animation: 'd-bar-ia 12s ease-in-out 1 forwards' }}
       />
       <line x1="206" y1="67" x2="238" y2="67" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" className="text-trap" />
       <text x="222" y="156" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">Ia</text>
@@ -55,13 +55,13 @@ export function StarterDemo() {
       <circle
         cx="278" cy="52" r="16" fill="none" strokeWidth="1.5"
         className="stroke-accent"
-        style={{ animation: 'd-nvc-glow 8s linear infinite' }}
+        style={{ animation: 'd-nvc-glow 12s linear 1 forwards' }}
         opacity="0"
       />
       <text x="278" y="80" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">NVC</text>
       <text
         x="278" y="104" textAnchor="middle" className="fill-accent font-mono text-[8px]"
-        style={{ animation: 'd-nvc-glow 8s linear infinite' }} opacity="0"
+        style={{ animation: 'd-nvc-glow 12s linear 1 forwards' }} opacity="0"
       >
         LATCHED
       </text>
