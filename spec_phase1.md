@@ -37,10 +37,11 @@
 Scrollable sub-tab rail: **Ammeter, Voltmeter, Wattmeter, Tachometer, Rheostat, Variac, Starters**.
 Every instrument renders the exact 3-slot layout:
 
-- **Slot A — Bench View + Callouts:** realistic photo of the actual instrument with
-  lettered badge markers (drop photos into `public/images/instruments/` — see README there;
-  until a photo exists the white-line schematic SVG renders in its place). All part
-  descriptions listed underneath; tapping a badge or its row highlights both in cyan.
+- **Slot A — Bench View + Callouts:** realistic **pre-marked** photo of the actual
+  instrument — the A/B/C/D letters are baked into the image (see
+  `public/images/instruments/PHOTO_GUIDE.md`). The app lays invisible tap hotspots over
+  each letter; tapping a letter or its callout row highlights both (thin accent ring on
+  the letter). Until a photo exists, the white-line schematic SVG renders in its place.
   Starters carries a sub-toggle (**DC 3-Pt/4-Pt | AC Star-Delta**) switching view + callouts.
 - **Slot B — Bench Demo:** compact auto-play SVG animation with synced subtitles
   (`demoCaptions` in data), a loop progress bar, and a REPLAY control.
