@@ -6,10 +6,10 @@ export function RheostatDemo() {
   return (
     <svg viewBox="0 0 320 180" className="w-full text-neutral-300" role="img" aria-label="Rheostat series vs divider demo">
       {/* mode labels */}
-      <text x="40" y="24" className="fill-accent font-mono text-[10px]" style={{ animation: 'd-mode-series 8s linear infinite' }}>
+      <text x="40" y="24" className="fill-accent font-mono text-[10px]" style={{ animation: 'd-mode-series 12s linear 1 forwards' }}>
         2-WIRE SERIES (A + C)
       </text>
-      <text x="40" y="24" className="fill-accent font-mono text-[10px]" style={{ animation: 'd-mode-divider 8s linear infinite' }} opacity="0">
+      <text x="40" y="24" className="fill-accent font-mono text-[10px]" style={{ animation: 'd-mode-divider 12s linear 1 forwards' }} opacity="0">
         3-WIRE DIVIDER (A–B SUPPLY, A–C OUT)
       </text>
 
@@ -19,7 +19,7 @@ export function RheostatDemo() {
       <circle cx="280" cy="60" r="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <text x="40" y="80" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">A</text>
       <text x="280" y="80" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">B</text>
-      <g style={{ animation: 'd-wiper 8s ease-in-out infinite' }}>
+      <g style={{ animation: 'd-wiper 12s ease-in-out 1 forwards' }}>
         <line x1="60" y1="40" x2="60" y2="72" stroke="currentColor" strokeWidth="2" />
         <circle cx="60" cy="60" r="4" className="fill-accent" stroke="none" />
         <text x="60" y="34" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">C</text>
@@ -28,19 +28,19 @@ export function RheostatDemo() {
       {/* output bars */}
       <text x="40" y="106" className="fill-neutral-500 font-mono text-[8px]">Vout</text>
       <rect x="40" y="112" width="240" height="10" fill="none" stroke="currentColor" strokeWidth="1" />
-      <g style={{ animation: 'd-mode-series 8s linear infinite' }}>
+      <g style={{ animation: 'd-mode-series 12s linear 1 forwards' }}>
         <rect
           x="40" y="112" width="240" height="10"
           className="fill-accent"
-          style={{ transformBox: 'fill-box', transformOrigin: 'left', animation: 'd-bar-series 8s ease-in-out infinite' }}
+          style={{ transformBox: 'fill-box', transformOrigin: 'left', animation: 'd-bar-series 12s ease-in-out 1 forwards' }}
         />
         <text x="292" y="121" className="fill-trap font-mono text-[8px]">Vout ≠ 0</text>
       </g>
-      <g style={{ animation: 'd-mode-divider 8s linear infinite' }} opacity="0">
+      <g style={{ animation: 'd-mode-divider 12s linear 1 forwards' }} opacity="0">
         <rect
           x="40" y="112" width="240" height="10"
           className="fill-accent"
-          style={{ transformBox: 'fill-box', transformOrigin: 'left', animation: 'd-bar-divider 8s ease-in-out infinite' }}
+          style={{ transformBox: 'fill-box', transformOrigin: 'left', animation: 'd-bar-divider 12s ease-in-out 1 forwards' }}
         />
         <text x="292" y="121" className="fill-accent font-mono text-[8px]">0 → Vs</text>
       </g>

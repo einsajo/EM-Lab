@@ -30,19 +30,25 @@ export function DemoFrame({ title, captions, children }: DemoFrameProps) {
         </button>
       </div>
       <div key={runId}>
-        <div className="p-3 pb-1">{children}</div>
+        <div
+          onClick={() => setRunId((k) => k + 1)}
+          title="Click to replay"
+          className="cursor-pointer p-3 pb-1"
+        >
+          {children}
+        </div>
         {/* subtitles — synced to the demo loop phases */}
         <div className="relative mx-3 mb-2 h-9">
           <p
             className="absolute inset-x-0 top-0 font-mono text-[10px] leading-snug text-neutral-300"
-            style={{ animation: 'd-cap-a 8s linear infinite' }}
+            style={{ animation: 'd-cap-a 12s linear 1 forwards' }}
           >
             <span className="mr-1.5 text-accent">»</span>
             {captions[0]}
           </p>
           <p
             className="absolute inset-x-0 top-0 font-mono text-[10px] leading-snug text-neutral-300 opacity-0"
-            style={{ animation: 'd-cap-b 8s linear infinite' }}
+            style={{ animation: 'd-cap-b 12s linear 1 forwards' }}
           >
             <span className="mr-1.5 text-accent">»</span>
             {captions[1]}
@@ -52,7 +58,7 @@ export function DemoFrame({ title, captions, children }: DemoFrameProps) {
         <div className="h-0.5 w-full bg-line/60">
           <div
             className="h-full w-full origin-left bg-accent/60"
-            style={{ animation: 'd-progress 8s linear infinite' }}
+            style={{ animation: 'd-progress 12s linear 1 forwards' }}
           />
         </div>
       </div>
