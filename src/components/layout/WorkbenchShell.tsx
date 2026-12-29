@@ -21,6 +21,11 @@ interface WorkbenchShellProps {
 export function WorkbenchShell({ tab, onTab, onBack, children }: WorkbenchShellProps) {
   return (
     <div className="animate-view-in min-h-screen bg-bench">
+      {/* aged-paper frame — ties the black bench to the cream cover */}
+      <div
+        className="pointer-events-none fixed inset-0 z-50 border-[5px] border-paper-edge"
+        aria-hidden="true"
+      />
       <header className="sticky top-0 z-30 border-b border-line bg-bench/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center gap-1 px-2 sm:px-4">
           <button

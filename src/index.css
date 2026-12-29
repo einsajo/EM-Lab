@@ -17,6 +17,8 @@
   --color-trap: #f59e0b;
   --color-cream: #f6f1e5;
   --color-cream-ink: #1c1917;
+  /* Aged-paper frame tying the black Workbench to the Cover. */
+  --color-paper-edge: #d8c9a4;
 }
 
 @layer base {
@@ -238,15 +240,18 @@
   92%, 100% { opacity: 0; }
 }
 
-/* Generic demo timings */
-@utility demo-slow {
-  animation-duration: 9s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
+/* Demo subtitles (phase 1 → phase 2) + loop progress bar */
+@keyframes d-cap-a {
+  0%        { opacity: 0; }
+  4%, 44%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
-
-@utility demo-loop {
-  animation-duration: 8s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
+@keyframes d-cap-b {
+  0%, 48%   { opacity: 0; }
+  54%, 86%  { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+@keyframes d-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
 }

@@ -47,6 +47,25 @@ export interface InstrumentVariant {
   id: string
   label: string
   callouts: Callout[]
+  /** Realistic photo for this variant (optional until uploaded). */
+  photo?: InstrumentPhoto
+}
+
+/**
+ * Badge position on a realistic instrument photo, in percent of the
+ * image box (0–100). Tuned per uploaded photo (public/images/instruments/).
+ */
+export interface PhotoMarker {
+  badge: string
+  x: number
+  y: number
+}
+
+/** Realistic photo slot for Slot A. Falls back to the line schematic. */
+export interface InstrumentPhoto {
+  /** Candidate files under public/images/instruments/ (tried in order). */
+  srcs: string[]
+  markers: PhotoMarker[]
 }
 
 /** A bench instrument (Instruments module). */
@@ -60,6 +79,10 @@ export interface Instrument {
   demoId: string
   /** Mono header of the Slot B demo panel, e.g. "RANGE SELECTION". */
   demoTitle: string
+  /** Slot B subtitles, synced to the demo loop: [phase 1, phase 2]. */
+  demoCaptions: [string, string]
+  /** Realistic photo for Slot A (optional until uploaded). */
+  photo?: InstrumentPhoto
   /** Slot A callouts (badge letters must match the schematic SVG). */
   callouts: Callout[]
   /** Sub-toggle for instruments with two bench variants (Starters). */

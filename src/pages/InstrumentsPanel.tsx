@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { SubTabRail } from '../components/layout/SubTabRail'
 import { CalloutList } from '../components/instruments/CalloutList'
 import { DemoFrame } from '../components/instruments/DemoFrame'
-import { FlashcardGrid } from '../components/instruments/Flashcards'
+import { InstrumentPhoto } from '../components/instruments/InstrumentPhoto'
+import { FlashcardDeck } from '../components/instruments/Flashcards'
 import { SCHEMATICS } from '../components/svg/instruments'
 import { DEMOS } from '../components/svg/demos'
 import { INSTRUMENTS } from '../data/instruments'
@@ -34,6 +35,7 @@ function InstrumentView({ instrument }: { instrument: Instrument }) {
   const callouts = variant ? variant.callouts : instrument.callouts
   const schematicId = variant ? `${instrument.id}-${variant.id}` : instrument.id
   const Schematic = SCHEMATICS[schematicId]
+  const photo = variant ? variant.photo : instrument.photo
   const Demo = DEMOS[instrument.demoId]
 
   const toggleBadge = (badge: string) =>
@@ -73,11 +75,21 @@ function InstrumentView({ instrument }: { instrument: Instrument }) {
         {/* Slot A — schematic + callouts */}
         <section className="overflow-hidden rounded-lg border border-line bg-panel lg:col-span-7">
           <div className="border-b border-line px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-neutral-500">
-            A · SCHEMATIC + CALLOUTS
+            A · BENCH VIEW + CALLOUTS
           </div>
           <div className="p-3">
             <div key={schematicId} className="animate-view-in">
-              <Schematic active={activeBadge} onBadge={toggleBadge} />
+              {photo ? (
+                <InstrumentPhoto
+                  photo={photo}
+                  instrumentId={schematicId}
+                  active={activeBadge}
+                  onBadge={toggleBadge}
+                  fallback={<Schematic active={activeBadge} onBadge={toggleBadge} />}
+                />
+              ) : (
+                <Schematic active={activeBadge} onBadge={toggleBadge} />
+              )}
             </div>
             <CalloutList
               key={`callouts-${schematicId}`}
@@ -90,7 +102,7 @@ function InstrumentView({ instrument }: { instrument: Instrument }) {
 
         {/* Slot B — bench demo */}
         <div className="lg:col-span-5">
-          <DemoFrame title={instrument.demoTitle}>
+          <DemoFrame title={instrument.demoTitle} captions={instrument.demoCaptions}>
             <Demo />
           </DemoFrame>
         </div>
@@ -100,7 +112,7 @@ function InstrumentView({ instrument }: { instrument: Instrument }) {
           <div className="mb-3 border-b border-line pb-1.5 font-mono text-[10px] tracking-[0.2em] text-neutral-500">
             C · FLASHCARDS
           </div>
-          <FlashcardGrid cards={instrument.flashcards} />
+          <FlashcardDeck cards={instrument.flashcards} />
         </section>
       </div>
     </div>

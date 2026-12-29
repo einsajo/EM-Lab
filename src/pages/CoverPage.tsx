@@ -7,30 +7,38 @@ interface CoverPageProps {
   onFlip: (section?: SectionId) => void
 }
 
-const ACCENTS: Record<CoverObjective['accent'], { tag: string; border: string; hover: string }> = {
+const ACCENTS: Record<CoverObjective['accent'], { tag: string; border: string; hover: string; dot: string }> = {
   lab: {
     tag: 'text-cyan-800',
     border: 'border-cyan-800/40',
     hover: 'hover:border-cyan-800 hover:bg-cyan-800/5',
+    dot: 'bg-cyan-800',
   },
   placement: {
     tag: 'text-amber-800',
     border: 'border-amber-800/40',
     hover: 'hover:border-amber-800 hover:bg-amber-800/5',
+    dot: 'bg-amber-800',
   },
 }
 
 /**
  * Cover: yellowish aged record paper (unruled, no margins).
  * Front desk + marketing face: objectives route lab students to
- * Experiments and placement prep to Machines. Tap the Flip button —
- * or anywhere — to enter the Workbench.
+ * Experiments and placement-interview prep to Machines.
+ * A tap anywhere enters the Workbench.
  */
 export function CoverPage({ onFlip }: CoverPageProps) {
   return (
     <div
+      role="button"
+      tabIndex={0}
+      aria-label="Enter the workbench"
       onClick={() => onFlip()}
-      className="animate-view-in cover-paper relative flex min-h-screen cursor-pointer flex-col items-center justify-center px-6 py-16 text-cream-ink"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') onFlip()
+      }}
+      className="animate-view-in cover-paper relative flex min-h-screen cursor-pointer flex-col items-center justify-center px-6 py-16 text-cream-ink focus:outline-none"
     >
       <div className="cover-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
 
@@ -47,7 +55,7 @@ export function CoverPage({ onFlip }: CoverPageProps) {
         <div className="mx-auto mt-5 h-px w-24 bg-cream-ink/30" />
 
         {/* Objectives — the front desk */}
-        <div className="mt-9 grid gap-3 text-left sm:grid-cols-2">
+        <div className="mt-9 grid gap-3 sm:grid-cols-2">
           {COVER_OBJECTIVES.map((obj) => {
             const accent = ACCENTS[obj.accent]
             return (
@@ -60,14 +68,13 @@ export function CoverPage({ onFlip }: CoverPageProps) {
                 }}
                 className={`group cursor-pointer rounded-lg border ${accent.border} bg-white/25 p-4 text-left backdrop-blur-[1px] transition-all duration-150 ${accent.hover} hover:-translate-y-0.5 hover:shadow-md`}
               >
-                <p className={`font-mono text-[10px] font-semibold tracking-[0.25em] ${accent.tag}`}>
+                <p className={`font-mono text-[11px] font-semibold tracking-[0.22em] ${accent.tag}`}>
                   {obj.tag}
                 </p>
-                <p className="mt-1.5 text-[15px] font-semibold leading-snug">{obj.title}</p>
-                <ul className="mt-2 space-y-1">
+                <ul className="mt-2.5 space-y-1.5">
                   {obj.points.map((point) => (
                     <li key={point} className="flex gap-2 text-[12.5px] leading-snug text-neutral-700">
-                      <span className={`mt-1.5 h-1 w-1 shrink-0 rounded-full ${accent.tag.replace('text-', 'bg-')}`} />
+                      <span className={`mt-1.5 h-1 w-1 shrink-0 rounded-full ${accent.dot}`} />
                       {point}
                     </li>
                   ))}
@@ -84,23 +91,9 @@ export function CoverPage({ onFlip }: CoverPageProps) {
         </div>
       </div>
 
-      <div className="relative mt-10 flex flex-col items-center gap-2.5">
-        <button
-          type="button"
-          onClick={() => onFlip()}
-          className="cursor-pointer rounded-full border border-cream-ink/70 px-7 py-2.5 font-mono text-sm tracking-wide transition-colors duration-150 hover:bg-cream-ink hover:text-cream"
-        >
-          <span className="inline-flex items-center gap-2">
-            Flip
-            <svg width="15" height="12" viewBox="0 0 15 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <path d="M1 6 H13 M9 1.5 L13.5 6 L9 10.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-        </button>
-        <p className="font-mono text-[10px] tracking-[0.15em] text-neutral-500">
-          TAP ANYWHERE TO ENTER THE WORKBENCH
-        </p>
-      </div>
+      <p className="absolute bottom-9 left-1/2 -translate-x-1/2 animate-pulse whitespace-nowrap font-mono text-[10px] tracking-[0.18em] text-neutral-500">
+        TAP ANYWHERE TO ENTER THE WORKBENCH
+      </p>
     </div>
   )
 }

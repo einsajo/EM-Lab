@@ -15,7 +15,7 @@ export function VariacDemo() {
         style={{
           transformBox: 'view-box',
           transformOrigin: '80px 88px',
-          animation: 'd-knob 9s ease-in-out infinite',
+          animation: 'd-knob 8s ease-in-out infinite',
         }}
       >
         <line x1="80" y1="88" x2="80" y2="52" stroke="currentColor" strokeWidth="2.5" />
@@ -29,7 +29,7 @@ export function VariacDemo() {
         { deg: -60, v: '0' }, { deg: 0, v: '135' }, { deg: 60, v: '270' },
       ]} />
       <g className="text-accent">
-        <Needle cx={220} cy={128} len={33} animation="d-vmeter 9s ease-in-out infinite" />
+        <Needle cx={220} cy={128} len={33} animation="d-vmeter 8s ease-in-out infinite" />
       </g>
       <text x="220" y="172" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">OUTPUT V</text>
 
