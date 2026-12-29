@@ -1,9 +1,13 @@
 # Instrument photos for Slot A
 
-Drop realistic **pre-marked** photos of the actual bench instruments here —
-the A/B/C/D letter tags are part of the image (see `PHOTO_GUIDE.md` for
-prompts and placement). Slot A switches from the line schematic to the
-photo automatically.
+Drop realistic **pre-marked** photos of the actual bench instruments here.
+Both marking layers live in the image (see `PHOTO_GUIDE.md` for prompts):
+
+1. the instrument's **own markings** (`COM`, `5A`, `10A`, `M L C V`, …) —
+   our callouts reference these, so they must be visible
+2. our **badge letter tags** (A, B, C, D…) next to the parts
+
+Slot A switches from the line schematic to the photo automatically.
 
 The app lays invisible tap hotspots over each letter; selecting a callout
 shows a thin accent ring on it. Hotspot positions are tuned per photo in
