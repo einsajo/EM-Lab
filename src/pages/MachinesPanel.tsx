@@ -4,12 +4,13 @@ import { MACHINE_GROUPS } from '../data/groups'
 import { MACHINE_MODULES } from '../data/machines'
 import type { MachineModule, MachineMode } from '../data/types'
 import { CIRCUITS } from '../components/machines/circuits'
+import { InductionPrinciple } from '../components/machines/InductionPrinciple'
 import {
   SpecStrip,
   PartsGrid,
   EquationsGrid,
   LossesChips,
-  PreflightChecklist,
+  PreflightList,
   TrapsBox,
 } from '../components/machines/Blocks'
 import { usePersistentState } from '../lib/persist'
@@ -35,28 +36,19 @@ export function MachinesPanel() {
 function MachineView({ group }: { group: MachineModule }) {
   const [circuitId, setCircuitId] = useState(group.selector.options[0].id)
   const [mode, setMode] = useState<MachineMode>('motor')
-  const [paused, setPaused] = useState(false)
 
   const circuit = group.circuits[circuitId]
   const Circuit = CIRCUITS[circuit.component]
   const withToggle = group.selector.kind === 'pills+mode-toggle'
+  const isInduction = group.id === 'induction-machines'
 
   return (
-    <div className="animate-view-in mt-4 space-y-5">
-      {/* Block 1 — type selector + animated circuit + spec strip */}
+    <div className="animate-view-in mt-4 space-y-7">
+      {/* Block 1 — type selector + circuit / working principle + spec strip */}
       <section>
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] tracking-[0.2em] text-neutral-500">
-            1 · TYPE + CIRCUIT
-          </span>
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            className="cursor-pointer rounded border border-line px-2 py-0.5 font-mono text-[10px] text-neutral-400 transition-colors duration-150 hover:border-accent hover:text-accent"
-          >
-            {paused ? 'PLAY' : 'PAUSE'}
-          </button>
-        </div>
+        <p className="font-mono text-[10px] tracking-[0.2em] text-neutral-500">
+          {isInduction ? '1 · TYPE + WORKING PRINCIPLE' : '1 · TYPE + CIRCUIT'}
+        </p>
 
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <SubTabRail
@@ -84,8 +76,14 @@ function MachineView({ group }: { group: MachineModule }) {
           )}
         </div>
 
-        <div className={`mt-3 rounded-lg border border-line bg-panel p-3 ${paused ? 'demo-paused' : ''}`}>
-          <Circuit variant={circuitId} mode={mode} />
+        <div className="mt-3">
+          {isInduction ? (
+            <InductionPrinciple variantNote={circuit.note} />
+          ) : (
+            <div className="rounded-lg border border-line bg-panel p-4">
+              <Circuit variant={circuitId} mode={mode} />
+            </div>
+          )}
         </div>
 
         <SpecStrip spec={circuit.spec} />
@@ -109,7 +107,7 @@ function MachineView({ group }: { group: MachineModule }) {
           <p className="mb-2 font-mono text-[10px] tracking-[0.2em] text-neutral-500">4 · LOSSES</p>
           <LossesChips losses={group.losses} />
         </div>
-        <PreflightChecklist groupId={group.id} items={group.preflight} />
+        <PreflightList items={group.preflight} />
         <TrapsBox traps={group.traps} />
       </section>
     </div>

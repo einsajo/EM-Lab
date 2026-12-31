@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import type { MachinePart, MachineEquation, MachineSpec } from '../../data/types'
 
 /** Block 1 bottom: Winding · Behavior · Use, updates with the selected pill. */
@@ -87,71 +86,18 @@ export function LossesChips({ losses }: { losses: string[] }) {
   )
 }
 
-/** Block 4b: tappable pre-flight checklist — session-scoped, resets on reload. */
-export function PreflightChecklist({ groupId, items }: { groupId: string; items: string[] }) {
-  const key = `emlab.preflight.${groupId}`
-  const [checked, setChecked] = useState<Record<number, boolean>>(() => {
-    try {
-      const raw = sessionStorage.getItem(key)
-      return raw ? (JSON.parse(raw) as Record<number, boolean>) : {}
-    } catch {
-      return {}
-    }
-  })
-  useEffect(() => {
-    try {
-      sessionStorage.setItem(key, JSON.stringify(checked))
-    } catch {
-      /* ignore */
-    }
-  }, [key, checked])
-
-  const doneCount = items.filter((_, i) => checked[i]).length
+/** Block 4b: pre-flight safety list — plain bullets, nothing to tick. */
+export function PreflightList({ items }: { items: string[] }) {
   return (
     <div>
-      <div className="flex items-center justify-between">
-        <p className="font-mono text-[10px] tracking-[0.2em] text-neutral-500">
-          BEFORE YOU ENERGIZE · {doneCount}/{items.length}
-        </p>
-        {doneCount > 0 && (
-          <button
-            type="button"
-            onClick={() => setChecked({})}
-            className="cursor-pointer font-mono text-[9px] text-neutral-600 transition-colors duration-150 hover:text-neutral-300"
-          >
-            RESET
-          </button>
-        )}
-      </div>
+      <p className="font-mono text-[10px] tracking-[0.2em] text-neutral-500">BEFORE YOU ENERGIZE</p>
       <ul className="mt-2 space-y-1.5">
-        {items.map((item, i) => {
-          const on = !!checked[i]
-          return (
-            <li key={i}>
-              <button
-                type="button"
-                onClick={() => setChecked((c) => ({ ...c, [i]: !c[i] }))}
-                aria-pressed={on}
-                className="flex w-full cursor-pointer items-center gap-2.5 rounded-md border border-line bg-panel px-2.5 py-1.5 text-left transition-colors duration-150 hover:border-neutral-500"
-              >
-                <span
-                  className={`grid h-4 w-4 shrink-0 place-items-center rounded-sm border transition-colors duration-150 ${
-                    on ? 'border-accent bg-accent text-bench' : 'border-neutral-600'
-                  }`}
-                >
-                  {on && (
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8">
-                      <path d="M1.5 5.5 L4 8 L8.5 2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  )}
-                </span>
-                <span className={`text-[12px] leading-snug ${on ? 'text-neutral-500 line-through' : 'text-neutral-200'}`}>
-                  {item}
-                </span>
-              </button>
-            </li>
-          )
-        })}
+        {items.map((item) => (
+          <li key={item} className="flex gap-2.5 text-[13px] leading-snug text-neutral-200">
+            <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+            {item}
+          </li>
+        ))}
       </ul>
     </div>
   )

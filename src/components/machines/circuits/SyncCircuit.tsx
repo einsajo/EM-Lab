@@ -1,15 +1,15 @@
-import { Flow } from '../Flow'
-import type { CircuitProps } from '../Flow'
+import { IoTag } from './IoTag'
+import type { CircuitProps } from './IoTag'
 
 /**
  * Synchronous machine: star-connected armature R-Y-B (+N) with rotating
  * DC field F1–F2 via slip rings and exciter box.
- * variant: alternator (flow out) | motor (flow in).
+ * variant: alternator (mech in, electrical out) | motor (electrical in, mech out).
  */
 export function SyncCircuit({ variant = 'alternator' }: CircuitProps) {
   const out = variant === 'alternator'
   return (
-    <svg viewBox="0 0 360 230" className="w-full text-neutral-300" role="img" aria-label="Synchronous machine circuit">
+    <svg viewBox="0 0 360 258" className="w-full text-neutral-300" role="img" aria-label="Synchronous machine circuit">
       {/* armature: 3 terminals to star point */}
       {[
         { y: 62, id: 'R' },
@@ -44,12 +44,18 @@ export function SyncCircuit({ variant = 'alternator' }: CircuitProps) {
       <rect x="240" y="160" width="78" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <text x="279" y="175" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">DC EXCITER</text>
 
-      <g className="text-accent">
-        <Flow path="M 24 62 L 118 62" dots={2} reverse={!out} />
-        <Flow path="M 24 96 L 118 96" dots={2} dur={3.4} reverse={!out} />
-        <Flow path="M 24 130 L 118 130" dots={2} dur={3.8} reverse={!out} />
-        <Flow path="M 279 182 L 279 113" dots={2} dur={2.5} />
-      </g>
+      {/* energy-flow strips */}
+      {out ? (
+        <>
+          <IoTag x={24} y={14} label="MECHANICAL INPUT" spec="prime mover at Ns" dir="in" />
+          <IoTag x={336} y={248} label="ELECTRICAL OUTPUT" spec="3-φ · f = P·Ns/120" dir="out" />
+        </>
+      ) : (
+        <>
+          <IoTag x={24} y={14} label="ELECTRICAL INPUT" spec="3-φ + DC field If" dir="in" />
+          <IoTag x={336} y={248} label="MECHANICAL OUTPUT" spec="constant Ns" dir="out" />
+        </>
+      )}
     </svg>
   )
 }

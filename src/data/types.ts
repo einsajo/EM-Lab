@@ -128,6 +128,8 @@ export interface MachineCircuitDef {
   component: string
   label: string
   spec: MachineSpec
+  /** One-liner under the principle panel (induction variants). */
+  note?: string
 }
 
 /** Block 2: one core part, one crisp technical line. */

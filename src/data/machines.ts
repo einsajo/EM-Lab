@@ -136,6 +136,7 @@ export const MACHINE_MODULES: MachineModule[] = [
       cage: {
         component: 'im-cage',
         label: '3-Ph Squirrel Cage',
+        note: 'Rotor: shorted bars — nothing to connect. Start via Star-Delta or autotransformer starter.',
         spec: {
           winding: 'Stator 3-ph U1-U2, V1-V2, W1-W2 · rotor bars shorted',
           behavior: 'Rugged, low starting torque',
@@ -145,6 +146,7 @@ export const MACHINE_MODULES: MachineModule[] = [
       slip: {
         component: 'im-slip',
         label: '3-Ph Slip Ring',
+        note: 'Rotor out via K–L–M rings — add external R at start for torque and speed control.',
         spec: {
           winding: 'Wound rotor brought out via slip rings K–L–M',
           behavior: 'High starting torque + speed control via rotor R',
@@ -154,6 +156,7 @@ export const MACHINE_MODULES: MachineModule[] = [
       '1ph': {
         component: 'im-1ph',
         label: '1-Ph IM',
+        note: 'Auxiliary winding + capacitor creates the phase split — not self-starting without it.',
         spec: {
           winding: 'Main U1–U2 + auxiliary Z1–Z2 with capacitor & switch',
           behavior: 'Not self-starting without phase split',
