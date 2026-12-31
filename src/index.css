@@ -263,6 +263,12 @@
   60%, 100% { opacity: 1; }
 }
 
+/* Idle demo (never played): freeze every animation at frame 0 */
+.demo-paused,
+.demo-paused * {
+  animation-play-state: paused !important;
+}
+
 /* Demo subtitles (phase 1 → phase 2) + loop progress bar */
 @keyframes d-cap-a {
   0%        { opacity: 0; }

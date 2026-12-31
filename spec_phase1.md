@@ -43,8 +43,10 @@ Every instrument renders the exact 3-slot layout:
   each letter; tapping a letter or its callout row highlights both (thin accent ring on
   the letter). Until a photo exists, the white-line schematic SVG renders in its place.
   Starters carries a sub-toggle (**DC 3-Pt/4-Pt | AC Star-Delta**) switching view + callouts.
-- **Slot B — Bench Demo:** compact auto-play SVG animation with synced subtitles
-  (`demoCaptions` in data), a loop progress bar, and a REPLAY control.
+- **Slot B — Bench Demo:** play-on-click SVG animation (no autoplay) — a big
+  semi-transparent play triangle centered on the demo starts a single run that
+  holds its end state; triangle returns for replay. Synced subtitles
+  (`demoCaptions` in data) + run progress bar.
 - **Slot C — Flashcard Deck:** cards stacked, not queued — tap flips, side arrows / arrow
   keys / swipe go next/prev; the [TRAP] card (amber border only, no label) sits at the
   bottom of the deck. Faces use a black gradient for a floating look.
@@ -54,9 +56,11 @@ Every instrument renders the exact 3-slot layout:
    symbol. Demo: 5A pin reads 3.2 A; 10A pin reads 3.2 × 2 = 6.4 A.
 2. **Voltmeter (MC & MI):** COM, 150V/300V pins (Rse), scale law, zero-adjust screw.
    Demo: 230 V on 150V pin → amber OVERRANGE; on 300V pin → settles 230 V.
-3. **Wattmeter (UPF/HPF & LPF):** M & L (CC), C & V (PC), M–C link, CC range links
-   (series 5A / parallel 10A), nameplate PF. Demo: MF = (Vrange × Irange × cos φ)/FSD;
-   300 V, LPF 0.2, FSD 150 W → 80 W (5A) vs 160 W (10A).
+3. **Wattmeter (UPF/HPF & LPF):** M (Mains) & L (Load) = CC, C (Common) & V
+   (Voltage taps 125/250/500 V) = PC, M–C link, CC range links (B1–B2 + E1–E2
+   = parallel 10A, E1–B2 = series 5A), nameplate PF (UPF = unity, LPF = 0.2).
+   Demo: MF = (Vrange × Irange × cos φ)/FSD; 250 V, LPF 0.2, FSD 250 W →
+   needle 80 = 80 W (5A) vs 160 W (10A).
 4. **Tachometer (Contact & Optical):** cone tip, optical sensor, display/hold.
    Demo: off-axis slip → coaxial seat → locked 1500 RPM.
 5. **Rheostat (Wire-Wound):** fixed ends A/B, wiper C, rating plate. Demo: 2-wire series
@@ -64,8 +68,10 @@ Every instrument renders the exact 3-slot layout:
 6. **Variac (Autotransformer):** heading carries both names (Variac = autotransformer).
    Input, variable output, knob & dial. Demo: slow ramp, bench caption.
    Trap: no galvanic isolation.
-7. **Starters:** DC callouts L-F-A, studs, NVC, OLR, 4-pt branch; AC callouts START (star),
-   RUN (delta), 6-terminal block. Demo: handle sweep 1 → RUN, Eb rises, Ia capped, NVC latches.
+7. **Starters:** DC callouts L-F-A, studs, NVC, OLR, 4-pt branch. Demo: handle sweep
+   1 → RUN, Eb rises, Ia capped, NVC latches. The **AC Star-Delta** variant drops the
+   A/B/C slots for a single control-ladder panel (STOP/START + K1 seal-in, timer T,
+   star K3, delta K2, interlocks) with the numbered working sequence and usecase.
 
 ## Out of Scope
 - **PR #3:** Machines module (panel terminal boards + wiring traps).

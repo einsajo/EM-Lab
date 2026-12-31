@@ -4,6 +4,7 @@ import { CalloutList } from '../components/instruments/CalloutList'
 import { DemoFrame } from '../components/instruments/DemoFrame'
 import { InstrumentPhoto } from '../components/instruments/InstrumentPhoto'
 import { FlashcardDeck } from '../components/instruments/Flashcards'
+import { StarDeltaPanel } from '../components/instruments/StarDeltaPanel'
 import { SCHEMATICS } from '../components/svg/instruments'
 import { DEMOS } from '../components/svg/demos'
 import { INSTRUMENTS } from '../data/instruments'
@@ -78,6 +79,10 @@ function InstrumentView({
         )}
       </header>
 
+      {/* AC star-delta gets a single ladder-logic panel instead of the A/B/C slots */}
+      {instrument.id === 'starters' && variant?.id === 'ac' ? (
+        <StarDeltaPanel />
+      ) : (
       <div className="mt-3 grid gap-4 lg:grid-cols-12">
         {/* Slot A — schematic + callouts */}
         <section className="overflow-hidden rounded-lg border border-line bg-panel lg:col-span-7">
@@ -122,6 +127,7 @@ function InstrumentView({
           <FlashcardDeck cards={instrument.flashcards} />
         </section>
       </div>
+      )}
 
       {/* prev / next instrument */}
       <InstrumentPager instrument={instrument} onNavigate={onNavigate} />

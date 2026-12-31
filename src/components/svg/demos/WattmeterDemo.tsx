@@ -1,8 +1,9 @@
 import { ScaleArc, Needle } from './meter'
 
 /**
- * Multiplying factor from the nameplate: 300 V, LPF 0.2, FSD 150 W.
- * Series 5A link → MF = 2 → 40 × 2 = 80 W; parallel 10A link → MF = 4 → 160 W.
+ * Multiplying factor from the nameplate: 250 V tap, LPF 0.2, FSD 250 W.
+ * Series 5A link → MF = 1 → needle at 80 = 80 W;
+ * parallel 10A link → MF = 2 → same needle reads 160 W.
  */
 export function WattmeterDemo() {
   return (
@@ -11,7 +12,7 @@ export function WattmeterDemo() {
         MF = (Vrange × Irange × cos φ) / FSD
       </text>
       <text x="160" y="30" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">
-        300 V · LPF 0.2 · FSD 150 W
+        250 V · LPF 0.2 · FSD 250 W
       </text>
 
       {/* CC link configurations */}
@@ -24,7 +25,7 @@ export function WattmeterDemo() {
           <line x1="49" y1="53" x2="75" y2="53" strokeWidth="2.5" />
         </g>
         <text x="62" y="80" textAnchor="middle" className="fill-accent font-mono text-[9px]">SERIES 5A</text>
-        <text x="62" y="94" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">MF = 2</text>
+        <text x="62" y="94" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">MF = 1</text>
       </g>
       <g style={{ animation: 'd-link-parallel 12s linear 1 forwards' }} opacity="0">
         <g fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -36,23 +37,23 @@ export function WattmeterDemo() {
           <line x1="67" y1="53" x2="93" y2="53" strokeWidth="2.5" />
         </g>
         <text x="62" y="80" textAnchor="middle" className="fill-accent font-mono text-[9px]">PARALLEL 10A</text>
-        <text x="62" y="94" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">MF = 4</text>
+        <text x="62" y="94" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">MF = 2</text>
       </g>
 
-      {/* meter held at 40 on the 150 W scale */}
+      {/* meter held at 80 on the 250 W scale */}
       <ScaleArc cx={230} cy={126} r={42} labels={[
-        { deg: -60, v: '0' }, { deg: 0, v: '75' }, { deg: 60, v: '150' },
+        { deg: -60, v: '0' }, { deg: 0, v: '125' }, { deg: 60, v: '250' },
       ]} />
       <g className="text-accent">
-        <Needle cx={230} cy={126} len={35} angle={-28} />
+        <Needle cx={230} cy={126} len={35} angle={-22} />
       </g>
-      <text x="230" y="172" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">needle: 40 W</text>
+      <text x="230" y="172" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">needle: 80 W</text>
 
       <text x="42" y="128" className="fill-accent font-mono text-[12px]" style={{ animation: 'd-read-a 12s linear 1 forwards' }}>
-        40 × 2 = 80 W
+        80 × 1 = 80 W
       </text>
       <text x="42" y="128" className="fill-accent font-mono text-[12px]" style={{ animation: 'd-read-c 12s linear 1 forwards' }} opacity="0">
-        40 × 4 = 160 W
+        80 × 2 = 160 W
       </text>
     </svg>
   )
