@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { SubTabRail } from '../components/layout/SubTabRail'
+import { usePersistentState } from '../lib/persist'
 import { CalloutList } from '../components/instruments/CalloutList'
 import { DemoFrame } from '../components/instruments/DemoFrame'
 import { InstrumentPhoto } from '../components/instruments/InstrumentPhoto'
@@ -12,7 +13,7 @@ import type { Instrument } from '../data/types'
 
 /** Instruments tab: 7 sub-tabs, exact A/B/C slot layout per instrument. */
 export function InstrumentsPanel() {
-  const [instId, setInstId] = useState(INSTRUMENTS[0].id)
+  const [instId, setInstId] = usePersistentState('emlab.sub.instruments', INSTRUMENTS[0].id)
   const instrument = INSTRUMENTS.find((i) => i.id === instId)!
 
   return (

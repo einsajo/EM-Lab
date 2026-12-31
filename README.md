@@ -46,5 +46,5 @@ src/
 - [x] **PR #2:** Cover + Workbench dark UI; full Instruments module (schematics,
   bench demos, flip flashcards); Experiments panel (Phase 2 placeholders);
   Machines panel placeholders
-- [ ] **PR #3:** Machines module (interactive terminal boards + wiring traps)
+- [x] **Machines module:** 4-Block Workbench layout with animated circuits, equations, pre-flight checklists & lab traps; view/tab persistence via localStorage
 - [ ] **Phase 2:** Full experiment spreads

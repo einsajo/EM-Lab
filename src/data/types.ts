@@ -111,30 +111,59 @@ export interface Experiment {
   status: 'phase-2'
 }
 
-/* ---- Machines module (PR #3 data, kept from the Phase 1 scaffold) ---- */
+/* ---- Machines module (4-Block Workbench layout) ---- */
 
-/** A terminal on a machine panel board (Machines module, PR #3). */
-export interface Terminal {
-  id: string
+export type MachineMode = 'motor' | 'generator'
+
+/** Block 1 spec strip: updates with the selected pill. */
+export interface MachineSpec {
   winding: string
-  note: string
+  behavior: string
+  use: string
 }
 
-/** Amber lab-trap note attached to a machine. */
-export interface LabTrap {
-  title: string
-  detail: string
+/** One selectable circuit inside a machine group. */
+export interface MachineCircuitDef {
+  /** Key into the CIRCUITS registry (src/components/machines/circuits). */
+  component: string
+  label: string
+  spec: MachineSpec
 }
 
-export interface Machine {
-  id: string
+/** Block 2: one core part, one crisp technical line. */
+export interface MachinePart {
   name: string
-  terminals: Terminal[]
-  labTrap: LabTrap
+  line: string
 }
 
-export interface MachineGroup {
+/** Block 3: monospace formula tile + 1-line variable key. */
+export interface MachineEquation {
+  formula: string
+  key: string
+  /** 'dc-mode' → formula switches between motor and generator forms. */
+  dynamic?: 'dc-mode'
+}
+
+export interface MachineSelector {
+  /** DC Machines adds the Motor ↔ Generator toggle. */
+  kind: 'pills' | 'pills+mode-toggle'
+  options: Array<{ id: string; label: string }>
+}
+
+/** A machine family rendered as the 4-Block Workbench layout. */
+export interface MachineModule {
   id: MachineGroupId
   title: string
-  machines: Machine[]
+  selector: MachineSelector
+  circuits: Record<string, MachineCircuitDef>
+  /** Block 2 — exactly 4 core parts. */
+  parts: MachinePart[]
+  /** Block 3 — key equations. */
+  equations: MachineEquation[]
+  /** Block 4 — losses chips. */
+  losses: string[]
+  /** Block 4 — pre-flight checklist (session reset). */
+  preflight: string[]
+  /** Block 4 — amber lab traps. */
+  traps: string[]
 }

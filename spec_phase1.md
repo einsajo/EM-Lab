@@ -31,7 +31,12 @@
 - **Experiments tab:** 4 category sub-tabs (DC Machines, Transformers, Induction Machines,
   Synchronous Machines). Selecting a category opens a clean list of its syllabus experiments
   from `src/data/experiments.ts`, each labeled `PHASE 2`.
-- **Machines tab:** the same 4 category sub-tabs as clean dark placeholders (PR #3).
+- **Machines tab:** 4 families in the 4-Block Workbench layout —
+  Block 1 (type selector pills + animated current-flow circuit SVG with exact lab
+  terminal markings + Winding·Behavior·Use spec strip; DC adds a Motor ↔ Gen toggle
+  that flips flow and the Eb/Eg equation), Block 2 (2×2 core-part cards), Block 3
+  (monospace equation tiles), Block 4 (losses chips, tappable pre-flight checklist
+  with session reset, amber lab-trap box).
 
 ### 3. Instruments Module (7 sub-tabs)
 Scrollable sub-tab rail: **Ammeter, Voltmeter, Wattmeter, Tachometer, Rheostat, Variac, Starters**.
@@ -74,7 +79,6 @@ Every instrument renders the exact 3-slot layout:
    star K3, delta K2, interlocks) with the numbered working sequence and usecase.
 
 ## Out of Scope
-- **PR #3:** Machines module (panel terminal boards + wiring traps).
 - **Phase 2:** Full experiment spreads for the 13 syllabus experiments.
 
 ## Verification

@@ -269,6 +269,12 @@
   animation-play-state: paused !important;
 }
 
+/* Current-flow dots along circuit paths (CSS offset-path) */
+@keyframes d-flow {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}
+
 /* Demo subtitles (phase 1 → phase 2) + loop progress bar */
 @keyframes d-cap-a {
   0%        { opacity: 0; }
