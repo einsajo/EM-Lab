@@ -101,14 +101,83 @@ export interface Instrument {
   flashcards: Flashcard[]
 }
 
-/** A syllabus experiment. Ships as a Phase 2 placeholder. */
+/** A syllabus experiment: active with full 5-slot content, or Phase 2 placeholder. */
 export interface Experiment {
-  /** Record-book serial number (1–13). */
+  /** Record-book serial number. */
   sNo: number
   id: string
   title: string
   machineGroup: MachineGroupId
-  status: 'phase-2'
+  status: 'phase-2' | 'active'
+  /** Sub-toggle parts (e.g. "Part A: OCC" | "Part B: Load Test"). */
+  parts?: Array<{ id: string; label: string }>
+}
+
+/* ---- Experiments module (5-slot architecture) ---- */
+
+/** Slot 1 — machine specs & limits. */
+export interface MachineSpecs {
+  /** ON NAMEPLATE rows. */
+  nameplate: Array<{ label: string; value: string }>
+  /** CALCULATE / MEASURE FIRST rows. */
+  measureFirst: Array<{ label: string; value: string }>
+  /** Amber STOP LIMIT bar text. */
+  stopLimit: string
+}
+
+/** Slot 2 — observation table column; meterId tap-links to the circuit meter. */
+export interface TableColumn {
+  meterId?: string
+  header: string
+}
+
+export interface ObsTable {
+  columns: TableColumn[]
+  rows: string[][]
+  /** How many leading rows carry the SAMPLE badge. */
+  sampleCount: number
+}
+
+/** Slot 3 — one procedure action + its engineering logic. */
+export interface ProcedureStep {
+  bench: string
+  why: string
+}
+
+/** Slot 4 — one formula + compact sample substitution. */
+export interface CalcItem {
+  formula: string
+  sample?: string
+}
+
+export interface CalcBlock {
+  items: CalcItem[]
+  /** Physical meaning + viva/calculation traps (WHY? side). */
+  why: string[]
+}
+
+/** Slot 5 — graph reference + WHY bullets. */
+export interface GraphDef {
+  id: string
+  title: string
+  why: string[]
+}
+
+/** Full 5-slot content for one experiment part. */
+export interface ExperimentContent {
+  specs: MachineSpecs
+  /** Key into the experiment CIRCUITS registry. */
+  circuitId: string
+  table: ObsTable
+  procedure: ProcedureStep[]
+  calculations: CalcBlock
+  graph: GraphDef
+}
+
+/** All parts of an experiment + optional shared Slot 4/5 (TF-1 style). */
+export interface ExperimentModule {
+  parts: Record<string, ExperimentContent>
+  sharedCalcGraph?: { calculations: CalcBlock; graph: GraphDef }
 }
 
 /* ---- Machines module (4-Block Workbench layout) ---- */
