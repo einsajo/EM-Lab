@@ -50,7 +50,7 @@ export function DcCircuit({ variant = 'shunt', mode = 'motor' }: CircuitProps) {
       <rect x="114" y="166" width="12" height="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <text x="136" y="108" className="fill-neutral-500 font-mono text-[9px]">A1</text>
       <text x="136" y="176" className="fill-neutral-500 font-mono text-[9px]">A2</text>
-      <text x="140" y="130" className="fill-accent font-mono text-[9px]">Ia</text>
+      <text x="148" y="124" className="fill-accent font-mono text-[9px]">Ia</text>
 
       {/* shunt field branch */}
       {showShunt && (
