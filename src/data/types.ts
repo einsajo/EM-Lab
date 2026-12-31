@@ -125,17 +125,29 @@ export interface MachineSpecs {
   stopLimit: string
 }
 
-/** Slot 2 — observation table column; meterId tap-links to the circuit meter. */
+/** A row of entered readings, keyed by column key. */
+export type ObsRow = Record<string, number>
+
+/** Slot 2 — observation table column; input cells or computed live. */
 export interface TableColumn {
-  meterId?: string
+  /** Key used to store/compute the value ("if", "eo", "vt", ...). */
+  key: string
   header: string
+  /** Tap-link to the circuit meter. */
+  meterId?: string
+  /** true → student types the reading; false/absent → computed. */
+  input?: boolean
+  /** Live computation from a complete row (null when not computable).
+   *  `allRows` = every complete row (e.g. %Reg needs the no-load row). */
+  compute?: (row: ObsRow, allRows: ObsRow[]) => number | null
+  /** Decimal places for computed display (default 1). */
+  fmt?: number
 }
 
 export interface ObsTable {
   columns: TableColumn[]
-  rows: string[][]
-  /** How many leading rows carry the SAMPLE badge. */
-  sampleCount: number
+  /** Number of editable rows offered initially. */
+  rowCount: number
 }
 
 /** Slot 3 — one procedure action + its engineering logic. */
@@ -144,10 +156,11 @@ export interface ProcedureStep {
   why: string
 }
 
-/** Slot 4 — one formula + compact sample substitution. */
+/** Slot 4 — one formula; live result when computable from entered readings. */
 export interface CalcItem {
   formula: string
-  sample?: string
+  /** Live evaluation from entered rows (last complete row + cross-part rows). */
+  compute?: (ctx: { rows: ObsRow[]; allRows: Record<string, ObsRow[]> }) => string | null
 }
 
 export interface CalcBlock {
@@ -156,11 +169,19 @@ export interface CalcBlock {
   why: string[]
 }
 
-/** Slot 5 — graph reference + WHY bullets. */
+/** Slot 5 — graph reference + optional live plot from entered readings. */
 export interface GraphDef {
   id: string
   title: string
   why: string[]
+  /** Live plot: panels of series mapped from table column keys. */
+  live?: Array<{
+    x: string
+    xLabel: string
+    series: Array<{ key: string; label: string }>
+  }>
+  /** One-line live readout above reference graphs (single-point tests). */
+  liveNote?: (allRows: Record<string, ObsRow[]>) => string | null
 }
 
 /** Full 5-slot content for one experiment part. */
@@ -174,13 +195,13 @@ export interface ExperimentContent {
   graph: GraphDef
 }
 
+/* ---- Machines module (4-Block Workbench layout) ---- */
+
 /** All parts of an experiment + optional shared Slot 4/5 (TF-1 style). */
 export interface ExperimentModule {
   parts: Record<string, ExperimentContent>
   sharedCalcGraph?: { calculations: CalcBlock; graph: GraphDef }
 }
-
-/* ---- Machines module (4-Block Workbench layout) ---- */
 
 export type MachineMode = 'motor' | 'generator'
 

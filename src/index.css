@@ -273,24 +273,6 @@
   animation-play-state: paused !important;
 }
 
-/* Sample-row population on the observation table */
-@keyframes d-row-pop {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Current-flow dots along experiment circuit paths */
-@keyframes d-flow {
-  from { offset-distance: 0%; }
-  to   { offset-distance: 100%; }
-}
-
 /* Demo subtitles (phase 1 → phase 2) + loop progress bar */
 @keyframes d-cap-a {
   0%        { opacity: 0; }

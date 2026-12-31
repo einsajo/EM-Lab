@@ -1,9 +1,9 @@
 import { MeterBadge } from '../MeterBadge'
-import { FlowDots, Machine } from './shared'
+import { Machine } from './shared'
 import type { CircuitProps } from './shared'
 
 /** DC-1 Part A: OCC — prime mover + self-excited shunt generator. */
-export function OccCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
+export function OccCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
     <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="OCC circuit">
       {/* prime mover */}
@@ -34,20 +34,14 @@ export function OccCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
       {/* V1 across generator output */}
       <path d="M 188 136 L 160 160 M 212 136 L 184 160" fill="none" stroke="currentColor" strokeWidth="1.2" />
 
-      <MeterBadge at={[310, 52]} id="A1" label="If" active={activeMeter === 'A1'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[150, 176]} id="V1" label="Eo" active={activeMeter === 'V1'} playing={playing} onMeter={onMeter} />
-
-      {playing && (
-        <g className="text-accent">
-          <FlowDots path="M 200 88 L 200 52 L 340 52 L 356 52 L 356 112 L 224 112" dur={4} />
-        </g>
-      )}
+      <MeterBadge at={[310, 52]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[150, 176]} id="V1" label="Eo" active={activeMeter === 'V1'} onMeter={onMeter} />
     </svg>
   )
 }
 
 /** DC-1 Part B: Load test — M–G set + load bank with meters. */
-export function DcLoadCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
+export function DcLoadCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
     <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="DC load test circuit">
       <rect x="24" y="86" width="96" height="52" rx="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -73,22 +67,15 @@ export function DcLoadCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
       <text x="300" y="18" className="fill-neutral-500 font-mono text-[7px]">LOAD BANK</text>
       <path d="M 188 136 L 168 168 M 236 136 L 184 168" fill="none" stroke="currentColor" strokeWidth="1.2" />
 
-      <MeterBadge at={[310, 52]} id="A1" label="If" active={activeMeter === 'A1'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[300, 100]} id="A2" label="IL" active={activeMeter === 'A2'} playing={playing} onMeter={onMeter} />
-      <MeterBadge at={[156, 184]} id="V1" label="Vt" active={activeMeter === 'V1'} playing={playing} onMeter={onMeter} />
-
-      {playing && (
-        <g className="text-accent">
-          <FlowDots path="M 212 136 L 340 136 L 340 8 L 200 8 L 200 88" dur={4} />
-          <FlowDots path="M 200 88 L 200 52 L 306 52 L 340 52 L 356 112 L 224 112" dur={4} />
-        </g>
-      )}
+      <MeterBadge at={[310, 52]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[300, 100]} id="A2" label="IL" active={activeMeter === 'A2'} onMeter={onMeter} />
+      <MeterBadge at={[156, 184]} id="V1" label="Vt" active={activeMeter === 'V1'} onMeter={onMeter} />
     </svg>
   )
 }
 
 /** DC-2 Part A: Swinburne's no-load test. */
-export function SwinburneCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
+export function SwinburneCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
     <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="Swinburne test circuit">
       <line x1="24" y1="44" x2="356" y2="44" stroke="currentColor" strokeWidth="1.5" />
@@ -114,23 +101,16 @@ export function SwinburneCircuit({ activeMeter, playing, onMeter }: CircuitProps
       <line x1="300" y1="124" x2="300" y2="190" stroke="currentColor" strokeWidth="1.5" />
       <text x="318" y="70" className="fill-neutral-500 font-mono text-[7px]">F1–F2</text>
 
-      <MeterBadge at={[86, 44]} id="A1" label="Io" active={activeMeter === 'A1'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[300, 148]} id="A2" label="Ish" active={activeMeter === 'A2'} playing={playing} onMeter={onMeter} />
-      <MeterBadge at={[60, 160]} id="V1" label="V" active={activeMeter === 'V1'} playing={playing} onMeter={onMeter} />
+      <MeterBadge at={[86, 44]} id="A1" label="Io" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[300, 148]} id="A2" label="Ish" active={activeMeter === 'A2'} onMeter={onMeter} />
+      <MeterBadge at={[60, 160]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} />
       <path d="M 60 44 L 60 149 M 60 171 L 60 190" fill="none" stroke="currentColor" strokeWidth="1.2" />
-
-      {playing && (
-        <g className="text-accent">
-          <FlowDots path="M 24 44 L 356 44" dur={3} />
-          <FlowDots path="M 300 44 L 300 190" dots={2} dur={3} />
-        </g>
-      )}
     </svg>
   )
 }
 
 /** DC-2 Part B: Brake test on shunt motor. */
-export function BrakeShuntCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
+export function BrakeShuntCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
     <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="Brake test circuit (shunt motor)">
       <line x1="24" y1="44" x2="356" y2="44" stroke="currentColor" strokeWidth="1.5" />
@@ -155,23 +135,16 @@ export function BrakeShuntCircuit({ activeMeter, playing, onMeter }: CircuitProp
       <text x="316" y="100" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">S1</text>
       <text x="316" y="146" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">S2</text>
 
-      <MeterBadge at={[160, 44]} id="A2" label="I" active={activeMeter === 'A2'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[90, 148]} id="A1" label="If" active={activeMeter === 'A1'} playing={playing} onMeter={onMeter} labelSide="left" />
-      <MeterBadge at={[150, 160]} id="V1" label="V" active={activeMeter === 'V1'} playing={playing} onMeter={onMeter} />
+      <MeterBadge at={[160, 44]} id="A2" label="I" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[90, 148]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="left" />
+      <MeterBadge at={[150, 160]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} />
       <path d="M 150 44 L 150 149 M 150 171 L 150 190" fill="none" stroke="currentColor" strokeWidth="1.2" />
-
-      {playing && (
-        <g className="text-accent">
-          <FlowDots path="M 24 44 L 356 44" dur={3} />
-          <FlowDots path="M 90 44 L 90 190" dots={2} dur={3} />
-        </g>
-      )}
     </svg>
   )
 }
 
 /** DC-3: Brake test on series motor. */
-export function BrakeSeriesCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
+export function BrakeSeriesCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
     <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="Brake test circuit (series motor)">
       <line x1="24" y1="44" x2="356" y2="44" stroke="currentColor" strokeWidth="1.5" />
@@ -197,15 +170,9 @@ export function BrakeSeriesCircuit({ activeMeter, playing, onMeter }: CircuitPro
       <text x="326" y="100" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">S1</text>
       <text x="326" y="146" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">S2</text>
 
-      <MeterBadge at={[140, 44]} id="A1" label="I" active={activeMeter === 'A1'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[150, 160]} id="V1" label="V" active={activeMeter === 'V1'} playing={playing} onMeter={onMeter} />
+      <MeterBadge at={[140, 44]} id="A1" label="I" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[150, 160]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} />
       <path d="M 150 44 L 150 149 M 150 171 L 150 190" fill="none" stroke="currentColor" strokeWidth="1.2" />
-
-      {playing && (
-        <g className="text-accent">
-          <FlowDots path="M 24 44 L 356 44" dur={3} />
-        </g>
-      )}
     </svg>
   )
 }

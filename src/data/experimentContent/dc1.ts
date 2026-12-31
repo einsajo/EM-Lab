@@ -1,5 +1,7 @@
 import type { ExperimentModule } from '../types'
 
+const round = (v: number, p = 100): number => Math.round(v * p) / p
+
 /** DC-1: OCC and Load Test on Self-Excited DC Shunt Generator. */
 export const DC1: ExperimentModule = {
   parts: {
@@ -8,48 +10,53 @@ export const DC1: ExperimentModule = {
         nameplate: [{ label: 'M–G SET', value: '220 V · 3 kW · 1500 RPM' }],
         measureFirst: [
           { label: 'Rsh (field)', value: 'V–I method → 220 Ω' },
-          { label: 'Speed N1', value: 'hold rated 1500 RPM' },
+          { label: 'Speed', value: 'hold rated 1500 RPM' },
         ],
-        stopLimit: 'OCC up to 1.25 × Vrated (~275 V) at constant N1',
+        stopLimit: 'Take the curve up to 1.25 × rated voltage (~275 V) at constant rated speed',
       },
       circuitId: 'occ',
       table: {
+        rowCount: 6,
         columns: [
-          { meterId: 'A1', header: 'A1 (If) [A]' },
-          { meterId: 'V1', header: 'V1 (Eo) at N1 [V]' },
-          { header: 'E2 at N2=1200 [V]' },
+          { key: 'if', header: 'A1 (If) [A]', meterId: 'A1', input: true },
+          { key: 'eo', header: 'V1 (Eo) [V]', meterId: 'V1', input: true },
+          { key: 'e2', header: 'E2 at 1200 RPM [V]', compute: (r) => r.eo * (1200 / 1500), fmt: 1 },
         ],
-        rows: [
-          ['0.0', '8', '6.4'],
-          ['0.4', '145', '116.0'],
-          ['0.8', '225', '180.0'],
-        ],
-        sampleCount: 3,
       },
       procedure: [
-        { bench: 'Keep S2 open → start prime mover at rated N1', why: 'Residual magnetism must build voltage before the field circuit closes' },
-        { bench: 'Note residual Eo at If = 0', why: 'Confirms residual flux exists for self-excitation' },
-        { bench: 'Close S2, decrease field Rh in one direction to 1.25 Vrated', why: 'Reversing If direction drags in hysteresis error' },
-        { bench: 'Compute and plot E2 at N2 = 1200 RPM', why: 'E is proportional to speed at constant flux' },
+        { bench: 'Run the set at rated speed (1500 RPM) with field switch S2 open.', why: 'The field circuit stays out until the machine is at speed.' },
+        { bench: 'Note the residual voltage with zero field current.', why: 'Residual magnetism is what starts self-excitation.' },
+        { bench: 'Close S2, raise field current slowly in one direction only, up to 1.25 × rated voltage.', why: 'Reversing direction drags hysteresis error into the curve.' },
+        { bench: 'Record field current and generated voltage each step; compute voltage at 1200 RPM for the lower curve.', why: 'At the same field current, voltage scales directly with speed.' },
       ],
       calculations: {
         items: [
-          { formula: 'E2 = E1 × (N2 / N1)', sample: '145 × (1200/1500) = 116 V' },
-          { formula: 'Rc = E1 / If1 (tangent slope)', sample: '145 / 0.4 = 362.5 Ω' },
-          { formula: 'Nc = (Rsh / Rc) × N1', sample: '(220 / 362.5) × 1500 = 910 RPM' },
+          { formula: 'E2 = E1 × (N2 / N1)', compute: ({ rows }) => rows.length ? `= ${round(rows[rows.length - 1].eo * 0.8)} V` : null },
+          { formula: 'Critical resistance Rc = E1 / If (linear region)', compute: ({ rows }) => rows.length && rows[rows.length - 1].if > 0 ? `= ${round(rows[rows.length - 1].eo / rows[rows.length - 1].if)} Ω` : null },
+          { formula: 'Critical speed Nc = (Rsh / Rc) × N1', compute: ({ rows }) => {
+              if (!rows.length || rows[rows.length - 1].if <= 0) return null
+              const rc = rows[rows.length - 1].eo / rows[rows.length - 1].if
+              return `= ${round((220 / rc) * 1500)} RPM`
+            } },
         ],
         why: [
-          'Rc is the slope of the LINEAR part of the OCC — field resistance must stay below it to build voltage.',
-          'Below Nc the machine will not self-excite at any field setting.',
-          'Viva trap: OCC must be taken at CONSTANT speed or the knee points scatter.',
+          'Rc is the slope of the linear part of the OCC — field resistance must stay below it to build voltage.',
+          'Below the critical speed the machine will not self-excite at any field setting.',
+          'The OCC is only honest at constant speed — check the tachometer before every reading.',
         ],
       },
       graph: {
         id: 'occ-curves',
-        title: 'E0 vs If at N1 and N2',
+        title: 'Eo vs If at 1500 RPM and 1200 RPM',
         why: [
-          'N1 curve sits above N2 curve — E ∝ N at the same If.',
-          'Critical resistance: tangent to the linear region; Rsh line must intersect the curve or no build-up.',
+          'The 1500 RPM curve sits above the 1200 RPM curve — voltage is proportional to speed at the same field current.',
+          'The knee flattens as the poles saturate — past it, more field current buys almost no voltage.',
+        ],
+        live: [
+          { x: 'if', xLabel: 'If (A)', series: [
+            { key: 'eo', label: 'Eo at 1500 RPM' },
+            { key: 'e2', label: 'E2 at 1200 RPM' },
+          ] },
         ],
       },
     },
@@ -60,48 +67,58 @@ export const DC1: ExperimentModule = {
           { label: 'Irated', value: '3000/220 ≈ 13.6 A' },
           { label: 'Ra (armature)', value: '24 V DC V–I test → 0.8 Ω' },
         ],
-        stopLimit: 'Stop loading at 1.0 × Irated (13.6 A)',
+        stopLimit: 'Stop loading at rated current (13.6 A)',
       },
       circuitId: 'dc-load',
       table: {
+        rowCount: 5,
         columns: [
-          { meterId: 'A1', header: 'A1 (If) [A]' },
-          { meterId: 'A2', header: 'A2 (IL) [A]' },
-          { header: 'Ia = IL+If [A]' },
-          { meterId: 'V1', header: 'V1 (Vt) [V]' },
-          { header: 'Eg [V]' },
+          { key: 'if', header: 'A1 (If) [A]', meterId: 'A1', input: true },
+          { key: 'il', header: 'A2 (IL) [A]', meterId: 'A2', input: true },
+          { key: 'ia', header: 'Ia = IL+If [A]', compute: (r) => r.il + r.if, fmt: 2 },
+          { key: 'vt', header: 'V1 (Vt) [V]', meterId: 'V1', input: true },
+          { key: 'eg', header: 'Eg [V]', compute: (r) => r.vt + (r.il + r.if) * 0.8, fmt: 1 },
         ],
-        rows: [
-          ['0.80', '0.0', '0.80', '220', '220.6'],
-          ['0.75', '10.0', '10.75', '205', '213.6'],
-        ],
-        sampleCount: 2,
       },
       procedure: [
-        { bench: 'Run at rated N1, build up to 220 V no-load', why: 'Sets the reference terminal voltage before loading' },
-        { bench: 'Apply load in steps up to Irated, holding N1 constant', why: 'Speed sag under load would distort Eg if uncorrected' },
-        { bench: 'Note A1, A2, V1 at every step', why: 'These three meters carry the whole characteristic' },
-        { bench: 'Unload completely before switching OFF', why: 'Prevents switching arc at the load contactor' },
+        { bench: 'Build the generator to rated 220 V at rated speed (1500 RPM).', why: 'Sets the no-load reference before any load touches it.' },
+        { bench: 'Load in steps up to rated current (13.6 A), holding speed at 1500 RPM.', why: 'Speed sag would distort the generated EMF if not corrected.' },
+        { bench: 'Read field current, load current and terminal voltage each step.', why: 'These three carry the whole characteristic.' },
+        { bench: 'Unload fully before switching off.', why: 'Prevents a switching arc at the load contactor.' },
       ],
       calculations: {
         items: [
-          { formula: 'Ia = IL + If', sample: '10.0 + 0.75 = 10.75 A' },
-          { formula: 'Eg = Vt + Ia·Ra', sample: '205 + (10.75 × 0.8) = 213.6 V' },
-          { formula: 'Ia·Ra drop', sample: '8.6 V' },
-          { formula: 'AR drop = E0 − Eg', sample: '220.6 − 213.6 = 7.0 V' },
+          { formula: 'Ia = IL + If', compute: ({ rows }) => rows.length ? `= ${round(rows[rows.length - 1].il + rows[rows.length - 1].if, 1000)} A` : null },
+          { formula: 'Eg = Vt + Ia·Ra', compute: ({ rows }) => {
+              if (!rows.length) return null
+              const r = rows[rows.length - 1]
+              return `= ${round(r.vt + (r.il + r.if) * 0.8)} V`
+            } },
+          { formula: 'Ia·Ra drop', compute: ({ rows }) => rows.length ? `= ${round((rows[rows.length - 1].il + rows[rows.length - 1].if) * 0.8)} V` : null },
+          { formula: 'Armature reaction drop = E0 − Eg (E0 = no-load row)', compute: ({ rows }) => {
+              if (rows.length < 2) return null
+              const r = rows[rows.length - 1]
+              return `= ${round(rows[0].vt - (r.vt + (r.il + r.if) * 0.8))} V`
+            } },
         ],
         why: [
-          'Eg keeps falling below E0 — the gap is armature-reaction demagnetization, not copper drop.',
-          'Internal characteristic (Eg vs Ia) droops harder than external (Vt vs IL) — Vt loses both IaRa and AR.',
-          'Viva trap: AR drop is read E0 − Eg at the SAME field current, never from the external curve.',
+          'The gap between no-load voltage and Eg at load is armature-reaction demagnetization, not copper drop.',
+          'Internal characteristic (Eg vs Ia) droops harder than external (Vt vs IL) — Vt loses both Ia·Ra and armature reaction.',
+          'Read the AR drop against the no-load row at the same field setting, never from the external curve.',
         ],
       },
       graph: {
         id: 'load-curves',
-        title: 'External (Vt vs IL) + Internal (Eg vs Ia)',
+        title: 'External (Vt vs IL) and Internal (Eg vs IL)',
         why: [
-          'Separation of the two curves shows armature reaction vs Ia·Ra copper drop.',
-          'The Ia·Ra line alone explains the resistive part of the droop.',
+          'The gap between the two curves at any load is the armature-reaction drop.',
+          'External falls harder — it stacks armature reaction on top of the Ia·Ra copper drop.',
+        ],
+        live: [
+          { x: 'il', xLabel: 'IL (A)', series: [
+            { key: 'vt', label: 'Vt (external)' },
+            { key: 'eg', label: 'Eg (internal)' },
+          ] },
         ],
       },
     },

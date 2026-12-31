@@ -47,4 +47,6 @@ src/
   bench demos, flip flashcards); Experiments panel (Phase 2 placeholders);
   Machines panel placeholders
 - [x] **Machines module:** 4-Block Workbench layout with animated circuits, equations, pre-flight checklists & lab traps; view/tab persistence via localStorage
-- [ ] **Phase 2:** Full experiment spreads
+- [x] **Experiments module:** 5 active experiments (3 DC + 2 Transformer) with 5-slot spreads — live observation tables (type your bench readings, computed columns fill in), live calculations, live-plotted graphs; all persisted in localStorage
+- [x] **PWA:** installable on the bench phone (manifest + icons + offline service worker)
+- [ ] **Phase 2:** Induction & Synchronous experiment batches

@@ -1,5 +1,7 @@
 import type { ExperimentModule } from '../types'
 
+const round = (v: number, p = 100): number => Math.round(v * p) / p
+
 /** TF-2: Load Test on 1-Ph Transformer (3 kVA, 230/115 V, 50 Hz). */
 export const TF2: ExperimentModule = {
   parts: {
@@ -7,51 +9,59 @@ export const TF2: ExperimentModule = {
       specs: {
         nameplate: [{ label: '1-PH TRANSFORMER', value: '3 kVA · 230/115 V · 50 Hz' }],
         measureFirst: [{ label: 'I2 rated', value: '3000/115 ≈ 26.1 A' }],
-        stopLimit: 'Stop loading at 1.0 × I2 rated · hold V1 constant at 230 V',
+        stopLimit: 'Stop loading at rated secondary current (26.1 A) · hold V1 constant at 230 V',
       },
       circuitId: 'tf-load',
       table: {
+        rowCount: 6,
         columns: [
-          { meterId: 'V1', header: 'V1 (V)' },
-          { meterId: 'A1', header: 'A1 (I1)' },
-          { meterId: 'W1', header: 'W1 (Pin)' },
-          { meterId: 'V2', header: 'V2 (V)' },
-          { meterId: 'A2', header: 'A2 (I2)' },
-          { header: 'Pout (W)' },
-          { header: '%η' },
-          { header: '%Reg' },
+          { key: 'v1', header: 'V1 (V)', meterId: 'V1', input: true },
+          { key: 'i1', header: 'A1 (I1)', meterId: 'A1', input: true },
+          { key: 'w1', header: 'W1 (Pin)', meterId: 'W1', input: true },
+          { key: 'v2', header: 'V2 (V)', meterId: 'V2', input: true },
+          { key: 'i2', header: 'A2 (I2)', meterId: 'A2', input: true },
+          { key: 'pout', header: 'Pout (W)', compute: (r) => r.v2 * r.i2, fmt: 0 },
+          { key: 'eta', header: '%η', compute: (r) => (r.w1 === 0 ? null : (r.v2 * r.i2 / r.w1) * 100), fmt: 1 },
+          { key: 'reg', header: '%Reg', compute: (r, all) => all.length && all[0].v2 !== 0 ? ((all[0].v2 - r.v2) / all[0].v2) * 100 : null, fmt: 2 },
         ],
-        rows: [
-          ['230', '0.6', '32', '115', '0.0', '0', '0%', '0%'],
-          ['230', '7.2', '1580', '112', '13.2', '1478', '93.6%', '2.61%'],
-        ],
-        sampleCount: 2,
       },
       procedure: [
-        { bench: 'Variac at 0 V, S2 open → MCB ON, raise to 230 V', why: 'Open-circuit voltage V2NL is the regulation reference' },
-        { bench: 'Note V2NL = 115 V', why: 'Regulation is measured against no-load voltage' },
-        { bench: 'Close S2, step resistive load to I2 rated, holding V1 constant', why: 'Constant V1 keeps core flux constant — Pout = V2·I2 at UPF' },
-        { bench: 'Unload and return variac to 0 V before MCB OFF', why: 'Never switch the supply into a live load step' },
+        { bench: 'S2 open, variac at zero; raise the primary to rated 230 V.', why: 'The no-load secondary voltage is the regulation reference.' },
+        { bench: 'Note the no-load secondary voltage (115 V) in row 1.', why: 'Regulation is measured against no-load voltage, not rated voltage.' },
+        { bench: 'Close S2, step the resistive load to rated secondary current (26.1 A), holding V1 at 230 V.', why: 'Constant V1 keeps core flux constant; at UPF, V2·I2 is already real power.' },
+        { bench: 'Unload, return the variac to zero, then switch off.', why: 'Never switch the supply into a live load step.' },
       ],
       calculations: {
         items: [
-          { formula: 'Pin = W1 × MF', sample: '= 1580 W' },
-          { formula: 'Pout = V2 · I2', sample: '112 × 13.2 = 1478 W' },
-          { formula: '%η = Pout / Pin × 100', sample: '1478 / 1580 = 93.6%' },
-          { formula: '%Reg = (V2NL − V2) / V2NL × 100', sample: '(115 − 112) / 115 = 2.61%' },
+          { formula: 'Pin = W1 (wattmeter × MF)', compute: ({ rows }) => rows.length ? `= ${round(rows[rows.length - 1].w1)} W` : null },
+          { formula: 'Pout = V2 · I2', compute: ({ rows }) => rows.length ? `= ${round(rows[rows.length - 1].v2 * rows[rows.length - 1].i2)} W` : null },
+          { formula: '%η = Pout / Pin × 100', compute: ({ rows }) => {
+              if (!rows.length || rows[rows.length - 1].w1 === 0) return null
+              const r = rows[rows.length - 1]
+              return `= ${round((r.v2 * r.i2 / r.w1) * 100)}%`
+            } },
+          { formula: '%Reg = (V2NL − V2) / V2NL × 100 (V2NL = row 1)', compute: ({ rows }) => {
+              if (rows.length < 2 || rows[0].v2 === 0) return null
+              const r = rows[rows.length - 1]
+              return `= ${round(((rows[0].v2 - r.v2) / rows[0].v2) * 100)}%`
+            } },
         ],
         why: [
-          'Resistive load → cos φ = 1, so V2·I2 is already real power — no wattmeter needed on the secondary.',
-          'Regulation here is the honest drop: it contains both copper loss and leakage-reactance effects.',
-          'Viva trap: %Reg is measured against V2NL (no-load), never against rated V2.',
+          'Resistive load means cos φ = 1 — V2·I2 is already real power, no wattmeter needed on the secondary.',
+          'The regulation you measure here contains both copper loss and leakage-reactance effects.',
+          '%Reg is always against the no-load row — never against rated V2.',
         ],
       },
       graph: {
         id: 'tf-load-curves',
-        title: '%η vs Output · %Reg vs Output',
+        title: '%η and %Reg vs Secondary Current',
         why: [
           'η peaks where iron loss equals copper loss — mid-load, not full load.',
           '%Reg rises almost linearly with load current at UPF.',
+        ],
+        live: [
+          { x: 'i2', xLabel: 'I2 (A)', series: [{ key: 'eta', label: '%η' }] },
+          { x: 'i2', xLabel: 'I2 (A)', series: [{ key: 'reg', label: '%Reg' }] },
         ],
       },
     },
