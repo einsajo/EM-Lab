@@ -2,31 +2,10 @@ import type { ComponentType } from 'react'
 
 export interface CircuitProps {
   activeMeter: string | null
-  playing: boolean
   onMeter: (id: string) => void
 }
 
 export type ExperimentCircuit = ComponentType<CircuitProps>
-
-/** Current-flow dots along a path, shown only while playing. */
-export function FlowDots({ path, dur = 3, dots = 3 }: { path: string; dur?: number; dots?: number }) {
-  return (
-    <>
-      {Array.from({ length: dots }, (_, i) => (
-        <circle
-          key={i}
-          r="3"
-          fill="currentColor"
-          style={{
-            offsetPath: `path('${path}')`,
-            animation: `d-flow ${dur}s linear infinite`,
-            animationDelay: `${(-i * dur) / dots}s`,
-          }}
-        />
-      ))}
-    </>
-  )
-}
 
 /** Machine circle (motor M / generator G). */
 export function Machine({ cx, cy, letter }: { cx: number; cy: number; letter: string }) {

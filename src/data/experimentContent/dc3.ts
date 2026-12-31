@@ -1,5 +1,7 @@
 import type { ExperimentModule } from '../types'
 
+const round = (v: number, p = 100): number => Math.round(v * p) / p
+
 /** DC-3: Brake (Load) Test on DC Series Motor. */
 export const DC3: ExperimentModule = {
   parts: {
@@ -10,52 +12,71 @@ export const DC3: ExperimentModule = {
           { label: 'Drum radius r', value: '0.15 m' },
           { label: 'Irated', value: '≈ 13.6 A' },
         ],
-        stopLimit: 'NEVER start or run on no-load — keep initial belt load · stop at 1.0 × Irated',
+        stopLimit: 'NEVER start or run on no-load — keep initial belt load · stop at rated current',
       },
       circuitId: 'brake-series',
       table: {
+        rowCount: 6,
         columns: [
-          { meterId: 'V1', header: 'V1 (V)' },
-          { meterId: 'A1', header: 'A1 (I)' },
-          { header: 'N (RPM)' },
-          { header: 'S1 (kg)' },
-          { header: 'S2 (kg)' },
-          { header: 'T (N·m)' },
-          { header: 'Pin (W)' },
-          { header: 'Pout (W)' },
-          { header: '%η' },
+          { key: 'v', header: 'V1 (V)', meterId: 'V1', input: true },
+          { key: 'i', header: 'A1 (I)', meterId: 'A1', input: true },
+          { key: 'n', header: 'N (RPM)', input: true },
+          { key: 's1', header: 'S1 (kg)', input: true },
+          { key: 's2', header: 'S2 (kg)', input: true },
+          { key: 't', header: 'T (N·m)', compute: (r) => 0.15 * Math.abs(r.s1 - r.s2) * 9.81, fmt: 2 },
+          { key: 'pin', header: 'Pin (W)', compute: (r) => r.v * r.i, fmt: 0 },
+          { key: 'pout', header: 'Pout (W)', compute: (r) => (2 * Math.PI * r.n * (0.15 * Math.abs(r.s1 - r.s2) * 9.81)) / 60, fmt: 0 },
+          { key: 'eta', header: '%η', compute: (r) => {
+              const pin = r.v * r.i
+              if (pin === 0) return null
+              const pout = (2 * Math.PI * r.n * (0.15 * Math.abs(r.s1 - r.s2) * 9.81)) / 60
+              return (pout / pin) * 100
+            }, fmt: 1 },
         ],
-        rows: [
-          ['220', '5.0', '1850', '5.0', '2.0', '4.41', '1100', '855', '77.7%'],
-          ['220', '10.0', '1350', '13.0', '4.0', '13.24', '2200', '1872', '85.1%'],
-        ],
-        sampleCount: 2,
       },
       procedure: [
-        { bench: 'Apply initial belt load + water in drum', why: 'Zero load on a series motor means runaway overspeed' },
-        { bench: 'Starting Rh at MAX → MCB ON, cut out Rh gradually', why: 'Series inrush at standstill would burn the armature' },
-        { bench: 'Vary belt load in steps up to Irated — never release to zero', why: 'Flux follows Ia; near-zero load collapses flux and speed climbs dangerously' },
-        { bench: 'Switch OFF MCB before releasing the belt', why: 'Unload only with the supply dead — same runaway guard' },
+        { bench: 'Keep an initial belt load — never run a series motor unloaded.', why: 'At no load the flux collapses and the motor races toward runaway.' },
+        { bench: 'Start with maximum starting resistance; cut it out gradually.', why: 'At standstill only Ra limits the inrush — the starter eats it instead.' },
+        { bench: 'Load in steps to rated current — never release the belt to zero.', why: 'Flux follows armature current; near-zero load means dangerous overspeed.' },
+        { bench: 'Switch the supply OFF before loosening the belt.', why: 'Unload only with the supply dead — same runaway guard.' },
       ],
       calculations: {
         items: [
-          { formula: 'Pin = V·I', sample: '220 × 10 = 2200 W' },
-          { formula: 'T = r·|S1 − S2|·9.81', sample: '0.15 × 9.0 × 9.81 = 13.24 N·m' },
-          { formula: 'Pout = 2π·N·T / 60', sample: '= 1872 W' },
-          { formula: '%η = Pout / Pin × 100', sample: '1872 / 2200 = 85.1%' },
+          { formula: 'Pin = V·I', compute: ({ rows }) => rows.length ? `= ${round(rows[rows.length - 1].v * rows[rows.length - 1].i)} W` : null },
+          { formula: 'T = r·|S1 − S2|·9.81', compute: ({ rows }) => {
+              const r = rows[rows.length - 1]
+              return rows.length ? `= ${round(0.15 * Math.abs(r.s1 - r.s2) * 9.81)} N·m` : null
+            } },
+          { formula: 'Pout = 2π·N·T / 60', compute: ({ rows }) => {
+              if (!rows.length) return null
+              const r = rows[rows.length - 1]
+              const t = 0.15 * Math.abs(r.s1 - r.s2) * 9.81
+              return `= ${round((2 * Math.PI * r.n * t) / 60)} W`
+            } },
+          { formula: '%η = Pout / Pin × 100', compute: ({ rows }) => {
+              if (!rows.length) return null
+              const r = rows[rows.length - 1]
+              const pin = r.v * r.i
+              if (pin === 0) return null
+              const t = 0.15 * Math.abs(r.s1 - r.s2) * 9.81
+              return `= ${round(((2 * Math.PI * r.n * t) / 60 / pin) * 100)}%`
+            } },
         ],
         why: [
           'Before saturation T ∝ Ia² (flux tracks current) — that is the series motor\'s huge starting torque.',
           'After saturation the T vs Ia curve straightens — flux stops growing.',
-          'Viva trap: series motor efficiency peaks higher than shunt at high torque — but only with load present.',
+          'Efficiency beats the shunt at high torque — but only with load present, never at no-load.',
         ],
       },
       graph: {
         id: 'brake-series-curves',
-        title: 'Performance · Electrical · Mechanical curves',
+        title: '%η vs Output Power',
         why: [
-          'T vs Ia bends parabolic then linear — saturation knee.',
-          'N vs T is a hyperbolic droop — the anti-shunt curve; also why no-load is fatal.',
+          'Efficiency peaks high under load — series machines earn their keep at torque.',
+          'The hyperbolic N vs T droop is exactly why unloading is fatal.',
+        ],
+        live: [
+          { x: 'pout', xLabel: 'Pout (W)', series: [{ key: 'eta', label: '%η' }] },
         ],
       },
     },

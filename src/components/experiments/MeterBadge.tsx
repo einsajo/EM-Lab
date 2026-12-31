@@ -3,7 +3,6 @@ interface MeterBadgeProps {
   id: string
   label: string
   active: boolean
-  playing: boolean
   onMeter: (id: string) => void
   /** Render the role label left / right (default) / below the circle. */
   labelSide?: 'left' | 'right' | 'bottom'
@@ -13,7 +12,7 @@ interface MeterBadgeProps {
  * A meter on an experiment circuit (A/V/W circle + bracketed role label).
  * Tap-links with the observation table: active → accent ring + label.
  */
-export function MeterBadge({ at, id, label, active, playing, onMeter, labelSide = 'right' }: MeterBadgeProps) {
+export function MeterBadge({ at, id, label, active, onMeter, labelSide = 'right' }: MeterBadgeProps) {
   const letter = id.charAt(0)
   return (
     <g
@@ -28,7 +27,7 @@ export function MeterBadge({ at, id, label, active, playing, onMeter, labelSide 
         strokeWidth="1.5"
         className={`transition-colors duration-150 ${
           active ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'
-        } ${playing ? 'animate-pulse' : ''}`}
+        }`}
       />
       <text
         textAnchor="middle"

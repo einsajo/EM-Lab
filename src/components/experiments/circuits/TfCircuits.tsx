@@ -1,9 +1,9 @@
 import { MeterBadge } from '../MeterBadge'
-import { FlowDots, TxIcon, Variac } from './shared'
+import { TxIcon, Variac } from './shared'
 import type { CircuitProps } from './shared'
 
 /** TF-1 Part A: OC test — variac → meters → LV, HV open. */
-export function TfOcCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
+export function TfOcCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
     <svg viewBox="0 40 380 190" className="w-full text-neutral-300" role="img" aria-label="OC test circuit">
       <text x="24" y="120" className="fill-neutral-500 font-mono text-[9px]">240V AC</text>
@@ -24,22 +24,15 @@ export function TfOcCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
       <line x1="330" y1="96" x2="330" y2="106" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 3" />
       <line x1="330" y1="134" x2="330" y2="144" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 3" />
 
-      <MeterBadge at={[130, 100]} id="V1" label="Vo" active={activeMeter === 'V1'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[180, 100]} id="A1" label="Io" active={activeMeter === 'A1'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[230, 100]} id="W1" label="Wo · LPF" active={activeMeter === 'W1'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-
-      {playing && (
-        <g className="text-accent">
-          <FlowDots path="M 24 100 L 252 100" dur={3.5} />
-          <FlowDots path="M 64 140 L 252 140" dur={3.5} />
-        </g>
-      )}
+      <MeterBadge at={[120, 100]} id="V1" label="Vo" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[170, 100]} id="A1" label="Io" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[215, 100]} id="W1" label="Wo · LPF" active={activeMeter === 'W1'} onMeter={onMeter} labelSide="bottom" />
     </svg>
   )
 }
 
 /** TF-1 Part B: SC test — variac → meters → HV, LV shorted. */
-export function TfScCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
+export function TfScCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
     <svg viewBox="0 40 380 190" className="w-full text-neutral-300" role="img" aria-label="SC test circuit">
       <text x="24" y="120" className="fill-neutral-500 font-mono text-[9px]">240V AC</text>
@@ -62,22 +55,15 @@ export function TfScCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
       <path d="M 252 112 L 230 112 L 230 128 L 252 128" fill="none" stroke="currentColor" strokeWidth="2.5" />
       <text x="200" y="146" textAnchor="middle" className="fill-trap font-mono text-[8px]">SHORT</text>
 
-      <MeterBadge at={[130, 100]} id="V2" label="Vsc" active={activeMeter === 'V2'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[180, 100]} id="A2" label="Isc" active={activeMeter === 'A2'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[230, 100]} id="W2" label="Wsc · UPF" active={activeMeter === 'W2'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-
-      {playing && (
-        <g className="text-accent">
-          <FlowDots path="M 24 100 L 330 100" dur={3.5} />
-          <FlowDots path="M 64 140 L 330 140" dur={3.5} />
-        </g>
-      )}
+      <MeterBadge at={[120, 100]} id="V2" label="Vsc" active={activeMeter === 'V2'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[170, 100]} id="A2" label="Isc" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[215, 100]} id="W2" label="Wsc · UPF" active={activeMeter === 'W2'} onMeter={onMeter} labelSide="bottom" />
     </svg>
   )
 }
 
 /** TF-2: Load test — primary metered, secondary metered through S2 to load. */
-export function TfLoadCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
+export function TfLoadCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
     <svg viewBox="0 40 380 190" className="w-full text-neutral-300" role="img" aria-label="Transformer load test circuit">
       <text x="24" y="120" className="fill-neutral-500 font-mono text-[9px]">240V AC</text>
@@ -109,18 +95,11 @@ export function TfLoadCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
       <line x1="340" y1="100" x2="356" y2="76" stroke="currentColor" strokeWidth="1.5" />
       <text x="352" y="112" textAnchor="end" className="fill-neutral-500 font-mono text-[7px]">LOAD</text>
 
-      <MeterBadge at={[140, 100]} id="V1" label="V1" active={activeMeter === 'V1'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[176, 100]} id="A1" label="I1" active={activeMeter === 'A1'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[176, 140]} id="W1" label="Pin" active={activeMeter === 'W1'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[290, 100]} id="V2" label="V2" active={activeMeter === 'V2'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[290, 140]} id="A2" label="I2" active={activeMeter === 'A2'} playing={playing} onMeter={onMeter} labelSide="bottom" />
-
-      {playing && (
-        <g className="text-accent">
-          <FlowDots path="M 24 100 L 192 100" dur={3} />
-          <FlowDots path="M 260 100 L 340 100" dur={3} />
-        </g>
-      )}
+      <MeterBadge at={[130, 100]} id="V1" label="V1" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[168, 100]} id="A1" label="I1" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[176, 140]} id="W1" label="Pin" active={activeMeter === 'W1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[290, 100]} id="V2" label="V2" active={activeMeter === 'V2'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[290, 140]} id="A2" label="I2" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="bottom" />
     </svg>
   )
 }
