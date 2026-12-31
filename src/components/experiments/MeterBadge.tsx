@@ -4,8 +4,8 @@ interface MeterBadgeProps {
   label: string
   active: boolean
   onMeter: (id: string) => void
-  /** Render the role label left / right (default) / below the circle. */
-  labelSide?: 'left' | 'right' | 'bottom'
+  /** Render the role label left / right (default) / below / above the circle. */
+  labelSide?: 'left' | 'right' | 'bottom' | 'top'
 }
 
 /**
@@ -38,7 +38,7 @@ export function MeterBadge({ at, id, label, active, onMeter, labelSide = 'right'
       </text>
       <text
         x={labelSide === 'right' ? 16 : labelSide === 'left' ? -16 : 0}
-        y={labelSide === 'bottom' ? 28 : 4}
+        y={labelSide === 'bottom' ? 28 : labelSide === 'top' ? -16 : 4}
         textAnchor={labelSide === 'right' ? 'start' : labelSide === 'left' ? 'end' : 'middle'}
         className={`font-mono text-[9px] transition-colors duration-150 ${
           active ? 'fill-accent' : 'fill-neutral-400'

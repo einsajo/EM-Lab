@@ -1,105 +1,215 @@
-import { MeterBadge } from '../MeterBadge'
-import { TxIcon, Variac } from './shared'
 import type { CircuitProps } from './shared'
+import { Junction, Lab, DpstSwitch, FuseBox, VariacCoil, CoreTransformer, TankLoad, WattGauge } from './symbols'
 
-/** TF-1 Part A: OC test — variac → meters → LV, HV open. */
+const T = 'w-full text-neutral-200'
+
+interface WattBadgeProps {
+  id: string
+  label: string
+  cx: number
+  cy: number
+  active: boolean
+  onMeter: (id: string) => void
+}
+
+/** Tappable wattmeter gauge (M–L series, C–V zigzag, M–C shorted outside). */
+function WattBadge({ id, label, cx, cy, active, onMeter }: WattBadgeProps) {
+  return (
+    <g onClick={() => onMeter(id)} className="cursor-pointer" role="button" aria-label={`Meter ${id} (${label})`}>
+      {/* M–C shorting link outside the gauge */}
+      <line x1={cx - 26} y1={cy} x2={cx - 26} y2={cy + 14} stroke="currentColor" strokeWidth="1.5" />
+      <line x1={cx - 26} y1={cy + 14} x2={cx - 16} y2={cy + 14} stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={cx - 26} y={cy} />
+      <WattGauge cx={cx} cy={cy} active={active} />
+      <Lab x={cx} y={cy + 48} t={`${id} (${label})`} size={9} cls={active ? 'fill-accent' : 'fill-neutral-400'} />
+      {/* V lead to neutral, from gauge bottom right */}
+      <line x1={cx + 10} y1={cy + 14} x2={cx + 10} y2={cy + 22} stroke="currentColor" strokeWidth="1.5" />
+      <line x1={cx + 10} y1={cy + 22} x2={cx + 40} y2={cy + 22} stroke="currentColor" strokeWidth="1.5" />
+      <line x1={cx + 40} y1={cy + 22} x2={cx + 40} y2={cy + 80} stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={cx + 40} y={cy + 80} />
+      <Lab x={cx + 44} y={cy + 60} t="to N" size={7} anchor="start" />
+    </g>
+  )
+}
+
+function SupplyChain({ vLabel, wLabel, wActive, onW, transformer, }: {
+  vLabel: string
+  wLabel: string
+  wActive: boolean
+  onW: (id: string) => void
+  transformer: React.ReactNode
+}) {
+  return (
+    <g>
+      <Lab x={16} y={30} t={vLabel} anchor="start" size={9} />
+      <line x1="24" y1="52" x2="436" y2="52" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="200" x2="436" y2="200" stroke="currentColor" strokeWidth="1.5" />
+      <DpstSwitch x={56} y1={52} y2={200} id="S1" />
+      <FuseBox x={100} y={52} label="F" />
+      <FuseBox x={100} y={200} label="NL" />
+      {/* variac feed + output through wattmeter to transformer */}
+      <line x1="150" y1="52" x2="150" y2="70" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={150} y={52} />
+      <VariacCoil x={150} yTop={70} yBottom={182} />
+      <line x1="150" y1="182" x2="150" y2="200" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={150} y={200} />
+      {transformer}
+      <WattBadge id={wLabel.split(' ')[0]} label={wLabel.split(' ').slice(1).join(' ')} cx={248} cy={120} active={wActive} onMeter={onW} />
+    </g>
+  )
+}
+
+/** TF-1A: OC test — variac → V1/A1/W1 → LV, HV open. */
 export function TfOcCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 40 380 190" className="w-full text-neutral-300" role="img" aria-label="OC test circuit">
-      <text x="24" y="120" className="fill-neutral-500 font-mono text-[9px]">240V AC</text>
-      <line x1="24" y1="100" x2="64" y2="100" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="24" y1="140" x2="64" y2="140" stroke="currentColor" strokeWidth="1.5" />
-      <Variac x={84} y={100} />
-      <line x1="100" y1="100" x2="120" y2="100" stroke="currentColor" strokeWidth="1.5" />
-
-      {/* meter chain on top wire */}
-      <line x1="64" y1="140" x2="130" y2="140" stroke="currentColor" strokeWidth="1.5" />
-
-      {/* transformer: LV driven, HV open */}
-      <TxIcon cx={290} cy={120} />
-      <line x1="130" y1="140" x2="252" y2="140" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="150" y1="100" x2="252" y2="100" stroke="currentColor" strokeWidth="1.5" />
-      <text x="240" y="160" className="fill-neutral-500 font-mono text-[8px]">LV</text>
-      <text x="328" y="86" className="fill-neutral-500 font-mono text-[8px]">HV · OPEN</text>
-      <line x1="330" y1="96" x2="330" y2="106" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 3" />
-      <line x1="330" y1="134" x2="330" y2="144" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 3" />
-
-      <MeterBadge at={[120, 100]} id="V1" label="Vo" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[170, 100]} id="A1" label="Io" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[215, 100]} id="W1" label="Wo · LPF" active={activeMeter === 'W1'} onMeter={onMeter} labelSide="bottom" />
+    <svg viewBox="0 0 440 240" className={T} role="img" aria-label="OC test circuit">
+      <SupplyChain
+        vLabel="240V 1-Ph 50Hz"
+        wLabel="W1 Wo·LPF"
+        wActive={activeMeter === 'W1'}
+        onW={onMeter}
+        transformer={
+          <g>
+            {/* output: variac E → A1(Io) → W1 → LV */}
+            <line x1="172" y1="120" x2="186" y2="120" stroke="currentColor" strokeWidth="1.5" />
+            {/* V1 (Vo) across variac output */}
+            <Junction x={186} y={120} />
+            <line x1="186" y1="120" x2="186" y2="150" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="186" y1="172" x2="186" y2="200" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={186} y={200} />
+            <line x1="214" y1="120" x2="227" y2="120" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="269" y1="120" x2="334" y2="120" stroke="currentColor" strokeWidth="1.5" />
+            <CoreTransformer cx={360} cy={120} primary="LV" />
+            <line x1="334" y1="142" x2="334" y2="200" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={334} y={200} />
+            {/* HV open stubs */}
+            <line x1="386" y1="98" x2="386" y2="84" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="386" y1="142" x2="386" y2="156" stroke="currentColor" strokeWidth="1.5" />
+            <Lab x={396} y={124} t="HV·OPEN" anchor="start" size={8} />
+            {/* meter badges */}
+            <g onClick={() => onMeter('V1')} className="cursor-pointer" role="button" aria-label="Meter V1 (Vo)">
+              <circle cx="186" cy="161" r="11" strokeWidth="1.5" className={activeMeter === 'V1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+              <Lab x={186} y={165} t="V" size={10} cls={activeMeter === 'V1' ? 'fill-bench' : 'fill-neutral-200'} />
+              <Lab x={186} y={186} t="V1 (Vo)" size={9} cls={activeMeter === 'V1' ? 'fill-accent' : 'fill-neutral-400'} />
+            </g>
+            <g onClick={() => onMeter('A1')} className="cursor-pointer" role="button" aria-label="Meter A1 (Io)">
+              <circle cx="200" cy="120" r="11" strokeWidth="1.5" className={activeMeter === 'A1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+              <Lab x={200} y={124} t="A" size={10} cls={activeMeter === 'A1' ? 'fill-bench' : 'fill-neutral-200'} />
+              <Lab x={200} y={146} t="A1 (Io)" size={9} cls={activeMeter === 'A1' ? 'fill-accent' : 'fill-neutral-400'} />
+            </g>
+          </g>
+        }
+      />
     </svg>
   )
 }
 
-/** TF-1 Part B: SC test — variac → meters → HV, LV shorted. */
+/** TF-1B: SC test — variac → V2/A2/W2 → HV, LV dead-shorted. */
 export function TfScCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 40 380 190" className="w-full text-neutral-300" role="img" aria-label="SC test circuit">
-      <text x="24" y="120" className="fill-neutral-500 font-mono text-[9px]">240V AC</text>
-      <line x1="24" y1="100" x2="64" y2="100" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="24" y1="140" x2="64" y2="140" stroke="currentColor" strokeWidth="1.5" />
-      <Variac x={84} y={100} />
-      <line x1="100" y1="100" x2="120" y2="100" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="64" y1="140" x2="130" y2="140" stroke="currentColor" strokeWidth="1.5" />
-
-      {/* wires to HV side */}
-      <line x1="130" y1="140" x2="330" y2="140" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="150" y1="100" x2="330" y2="100" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="330" y1="100" x2="330" y2="96" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="330" y1="140" x2="330" y2="144" stroke="currentColor" strokeWidth="1.5" />
-
-      {/* transformer with LV shorted */}
-      <TxIcon cx={290} cy={120} />
-      <text x="330" y="86" textAnchor="end" className="fill-neutral-500 font-mono text-[8px]">HV</text>
-      <text x="240" y="160" className="fill-neutral-500 font-mono text-[8px]">LV</text>
-      <path d="M 252 112 L 230 112 L 230 128 L 252 128" fill="none" stroke="currentColor" strokeWidth="2.5" />
-      <text x="200" y="146" textAnchor="middle" className="fill-trap font-mono text-[8px]">SHORT</text>
-
-      <MeterBadge at={[120, 100]} id="V2" label="Vsc" active={activeMeter === 'V2'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[170, 100]} id="A2" label="Isc" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[215, 100]} id="W2" label="Wsc · UPF" active={activeMeter === 'W2'} onMeter={onMeter} labelSide="bottom" />
+    <svg viewBox="0 0 440 240" className={T} role="img" aria-label="SC test circuit">
+      <SupplyChain
+        vLabel="240V 1-Ph 50Hz"
+        wLabel="W2 Wsc·UPF"
+        wActive={activeMeter === 'W2'}
+        onW={onMeter}
+        transformer={
+          <g>
+            <line x1="172" y1="120" x2="186" y2="120" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={186} y={120} />
+            <line x1="186" y1="120" x2="186" y2="150" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="186" y1="172" x2="186" y2="200" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={186} y={200} />
+            <line x1="214" y1="120" x2="227" y2="120" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="269" y1="120" x2="334" y2="120" stroke="currentColor" strokeWidth="1.5" />
+            <CoreTransformer cx={360} cy={120} primary="HV" />
+            <line x1="334" y1="142" x2="334" y2="200" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={334} y={200} />
+            {/* LV dead short: thick bold bar across the LV terminals */}
+            <path d="M 386 98 L 398 98 L 398 142 L 386 142" stroke="currentColor" strokeWidth="3" fill="none" />
+            <Lab x={398} y={176} t="SHORT" size={8} cls="fill-trap" />
+            <g onClick={() => onMeter('V2')} className="cursor-pointer" role="button" aria-label="Meter V2 (Vsc)">
+              <circle cx="186" cy="161" r="11" strokeWidth="1.5" className={activeMeter === 'V2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+              <Lab x={186} y={165} t="V" size={10} cls={activeMeter === 'V2' ? 'fill-bench' : 'fill-neutral-200'} />
+              <Lab x={186} y={186} t="V2 (Vsc)" size={9} cls={activeMeter === 'V2' ? 'fill-accent' : 'fill-neutral-400'} />
+            </g>
+            <g onClick={() => onMeter('A2')} className="cursor-pointer" role="button" aria-label="Meter A2 (Isc)">
+              <circle cx="200" cy="120" r="11" strokeWidth="1.5" className={activeMeter === 'A2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+              <Lab x={200} y={124} t="A" size={10} cls={activeMeter === 'A2' ? 'fill-bench' : 'fill-neutral-200'} />
+              <Lab x={200} y={146} t="A2 (Isc)" size={9} cls={activeMeter === 'A2' ? 'fill-accent' : 'fill-neutral-400'} />
+            </g>
+          </g>
+        }
+      />
     </svg>
   )
 }
 
-/** TF-2: Load test — primary metered, secondary metered through S2 to load. */
+/** TF-2: Load test — primary metered, secondary metered through S2 to the water load. */
 export function TfLoadCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 40 380 190" className="w-full text-neutral-300" role="img" aria-label="Transformer load test circuit">
-      <text x="24" y="120" className="fill-neutral-500 font-mono text-[9px]">240V AC</text>
-      <line x1="24" y1="100" x2="64" y2="100" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="24" y1="140" x2="64" y2="140" stroke="currentColor" strokeWidth="1.5" />
-      <Variac x={84} y={100} />
-      <line x1="100" y1="100" x2="120" y2="100" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="64" y1="140" x2="120" y2="140" stroke="currentColor" strokeWidth="1.5" />
+    <svg viewBox="0 0 500 240" className={T} role="img" aria-label="Transformer load test circuit">
+      <SupplyChain
+        vLabel="240V 1-Ph 50Hz"
+        wLabel="W1 Pin"
+        wActive={activeMeter === 'W1'}
+        onW={onMeter}
+        transformer={
+          <g>
+            <line x1="172" y1="120" x2="186" y2="120" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={186} y={120} />
+            <line x1="186" y1="120" x2="186" y2="150" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="186" y1="172" x2="186" y2="200" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={186} y={200} />
+            <line x1="214" y1="120" x2="227" y2="120" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="269" y1="120" x2="314" y2="120" stroke="currentColor" strokeWidth="1.5" />
+            <CoreTransformer cx={340} cy={120} primary="HV" />
+            <line x1="314" y1="142" x2="314" y2="200" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={314} y={200} />
 
-      {/* primary side meters then transformer */}
-      <TxIcon cx={230} cy={120} />
-      <line x1="150" y1="100" x2="192" y2="100" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="120" y1="140" x2="192" y2="140" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="192" y1="100" x2="200" y2="100" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="192" y1="140" x2="200" y2="140" stroke="currentColor" strokeWidth="1.5" />
-      <text x="192" y="160" className="fill-neutral-500 font-mono text-[8px]">HV</text>
-      <text x="252" y="160" className="fill-neutral-500 font-mono text-[8px]">LV</text>
+            {/* secondary loop: LV top → A2 → S2 → tank plate, LV bottom → return line */}
+            <line x1="366" y1="98" x2="419" y2="98" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={408} y={98} />
+            <line x1="408" y1="98" x2="408" y2="139" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="408" y1="161" x2="408" y2="190" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={408} y={190} />
+            <line x1="366" y1="142" x2="366" y2="190" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="366" y1="190" x2="453" y2="190" stroke="currentColor" strokeWidth="1.5" />
 
-      {/* secondary: V2 across, A2 + S2 to load */}
-      <line x1="260" y1="100" x2="340" y2="100" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="332" cy="140" r="3" fill="none" stroke="currentColor" strokeWidth="1.3" />
-      <circle cx="348" cy="140" r="3" fill="none" stroke="currentColor" strokeWidth="1.3" />
-      <line x1="332" y1="140" x2="346" y2="132" stroke="currentColor" strokeWidth="1.5" />
-      <text x="340" y="126" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">S2</text>
-      <line x1="260" y1="140" x2="330" y2="140" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="348" y1="140" x2="356" y2="140" stroke="currentColor" strokeWidth="1.5" />
-      <polyline points="356,140 362,124 350,108 362,92 350,76" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="356" y1="76" x2="356" y2="100" stroke="currentColor" strokeWidth="1.5" strokeDasharray="0" />
-      <line x1="340" y1="100" x2="356" y2="76" stroke="currentColor" strokeWidth="1.5" />
-      <text x="352" y="112" textAnchor="end" className="fill-neutral-500 font-mono text-[7px]">LOAD</text>
+            {/* A2 (I2) inline, then SPST S2 to the live tank plate */}
+            <line x1="441" y1="98" x2="455" y2="98" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="455" y1="98" x2="473" y2="90" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={455} y={98} />
+            <Junction x={475} y={98} />
+            <Lab x={465} y={116} t="S2" size={8} />
+            <line x1="475" y1="98" x2="493" y2="98" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="493" y1="98" x2="493" y2="118" stroke="currentColor" strokeWidth="1.5" />
+            <TankLoad cx={473} cy={148} />
+            <line x1="453" y1="178" x2="453" y2="190" stroke="currentColor" strokeWidth="1.5" />
 
-      <MeterBadge at={[130, 100]} id="V1" label="V1" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[168, 100]} id="A1" label="I1" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[176, 140]} id="W1" label="Pin" active={activeMeter === 'W1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[290, 100]} id="V2" label="V2" active={activeMeter === 'V2'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[290, 140]} id="A2" label="I2" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="bottom" />
+            <g onClick={() => onMeter('V2')} className="cursor-pointer" role="button" aria-label="Meter V2 (V2)">
+              <circle cx="408" cy="150" r="11" strokeWidth="1.5" className={activeMeter === 'V2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+              <Lab x={408} y={154} t="V" size={10} cls={activeMeter === 'V2' ? 'fill-bench' : 'fill-neutral-200'} />
+              <Lab x={408} y={186} t="V2 (V2)" size={9} cls={activeMeter === 'V2' ? 'fill-accent' : 'fill-neutral-400'} />
+            </g>
+            <g onClick={() => onMeter('A2')} className="cursor-pointer" role="button" aria-label="Meter A2 (I2)">
+              <circle cx="430" cy="98" r="11" strokeWidth="1.5" className={activeMeter === 'A2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+              <Lab x={430} y={102} t="A" size={10} cls={activeMeter === 'A2' ? 'fill-bench' : 'fill-neutral-200'} />
+              <Lab x={430} y={124} t="A2 (I2)" size={9} cls={activeMeter === 'A2' ? 'fill-accent' : 'fill-neutral-400'} />
+            </g>
+            <g onClick={() => onMeter('V1')} className="cursor-pointer" role="button" aria-label="Meter V1 (V1)">
+              <circle cx="186" cy="161" r="11" strokeWidth="1.5" className={activeMeter === 'V1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+              <Lab x={186} y={165} t="V" size={10} cls={activeMeter === 'V1' ? 'fill-bench' : 'fill-neutral-200'} />
+              <Lab x={186} y={186} t="V1 (V1)" size={9} cls={activeMeter === 'V1' ? 'fill-accent' : 'fill-neutral-400'} />
+            </g>
+            <g onClick={() => onMeter('A1')} className="cursor-pointer" role="button" aria-label="Meter A1 (I1)">
+              <circle cx="200" cy="120" r="11" strokeWidth="1.5" className={activeMeter === 'A1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+              <Lab x={200} y={124} t="A" size={10} cls={activeMeter === 'A1' ? 'fill-bench' : 'fill-neutral-200'} />
+              <Lab x={200} y={146} t="A1 (I1)" size={9} cls={activeMeter === 'A1' ? 'fill-accent' : 'fill-neutral-400'} />
+            </g>
+          </g>
+        }
+      />
     </svg>
   )
 }

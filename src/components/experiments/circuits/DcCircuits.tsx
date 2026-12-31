@@ -1,178 +1,265 @@
 import { MeterBadge } from '../MeterBadge'
-import { Machine } from './shared'
 import type { CircuitProps } from './shared'
+import {
+  Junction, Lab, DpstSwitch, FuseBox, StarterBlock, Armature,
+  ShaftCouple, FieldCoil, RheostatBox, BrakeSet, LoadBank,
+} from './symbols'
 
-/** DC-1 Part A: OCC — prime mover + self-excited shunt generator. */
+const T = 'w-full text-neutral-200'
+
+/** DC-1A: OCC of self-excited DC shunt generator (full lab-manual topology). */
 export function OccCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="OCC circuit">
-      {/* prime mover */}
-      <rect x="24" y="86" width="96" height="52" rx="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="72" y="106" textAnchor="middle" className="fill-neutral-400 font-mono text-[8px]">PRIME MOVER</text>
-      <text x="72" y="120" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">DC SHUNT MOTOR</text>
-      <text x="72" y="132" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">3-PT STARTER</text>
-      <line x1="120" y1="112" x2="176" y2="112" stroke="currentColor" strokeWidth="2.5" />
-      <text x="72" y="76" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">220V DC</text>
+    <svg viewBox="0 0 460 240" className={T} role="img" aria-label="OCC circuit">
+      <Lab x={16} y={30} t="220V DC" anchor="start" size={9} />
+      <line x1="24" y1="44" x2="446" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="208" x2="446" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <DpstSwitch x={56} y1={44} y2={208} id="S1" />
+      <FuseBox x={100} y={44} label="F" />
+      <FuseBox x={100} y={208} label="NL" />
 
-      {/* generator */}
-      <Machine cx={200} cy={112} letter="G" />
-      <text x="182" y="152" className="fill-neutral-500 font-mono text-[8px]">A1</text>
-      <text x="206" y="152" className="fill-neutral-500 font-mono text-[8px]">A2</text>
+      {/* 3-point starter */}
+      <StarterBlock x={130} y={96} />
+      <line x1="144" y1="44" x2="144" y2="96" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={144} y={44} />
+      <line x1="204" y1="158" x2="204" y2="124" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="204" y1="124" x2="238" y2="124" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="174" y1="158" x2="174" y2="186" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="174" y1="186" x2="214" y2="186" stroke="currentColor" strokeWidth="1.5" />
+      <RheostatBox x={214} y={178} label="MOTOR FIELD Rh" labelX={175} labelY={200} />
+      <line x1="256" y1="186" x2="262" y2="186" stroke="currentColor" strokeWidth="1.5" />
+      <FieldCoil x={262} y={186} label="E1–E2" />
+      <line x1="292" y1="186" x2="292" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={292} y={208} />
 
-      {/* field branch: G top → Rh → A1(If) → S2 → back */}
-      <path d="M 200 88 L 200 52 L 240 52" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="240" y="44" width="52" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="266" y="40" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">FIELD Rh</text>
-      <line x1="292" y1="52" x2="306" y2="52" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="340" cy="52" r="3" fill="none" stroke="currentColor" strokeWidth="1.3" />
-      <circle cx="356" cy="52" r="3" fill="none" stroke="currentColor" strokeWidth="1.3" />
-      <line x1="340" y1="52" x2="354" y2="44" stroke="currentColor" strokeWidth="1.5" />
-      <text x="348" y="38" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">S2</text>
-      <path d="M 356 52 L 356 112 L 224 112" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="266" y="70" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">E1–E2</text>
+      {/* prime mover → coupling → generator */}
+      <Armature cx={262} cy={124} letter="M" />
+      <line x1="262" y1="157" x2="262" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={262} y={208} />
+      <ShaftCouple x1={286} x2={306} y={124} />
+      <Armature cx={330} cy={124} letter="G" />
 
-      {/* V1 across generator output */}
-      <path d="M 188 136 L 160 160 M 212 136 L 184 160" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      {/* generator field shunt: A1 up → bus */}
+      <line x1="330" y1="100" x2="330" y2="62" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={330} y={62} />
+      <line x1="304" y1="62" x2="346" y2="62" stroke="currentColor" strokeWidth="1.5" />
+      <RheostatBox x={346} y={54} label="GEN FIELD Rh" labelY={86} />
+      <FieldCoil x={390} y={62} label="E1–E2" />
+      {/* S2 in the field branch */}
+      <line x1="422" y1="62" x2="431" y2="54" stroke="currentColor" strokeWidth="1.5" />
+      <Lab x={427} y={40} t="S2" size={8} />
 
-      <MeterBadge at={[310, 52]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[150, 176]} id="V1" label="Eo" active={activeMeter === 'V1'} onMeter={onMeter} />
+      {/* V1 across the armature bus to L2 */}
+      <Junction x={304} y={62} />
+      <line x1="304" y1="62" x2="304" y2="179" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="304" y1="201" x2="304" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={304} y={208} />
+
+      <line x1="431" y1="62" x2="447" y2="62" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="447" y1="62" x2="447" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={447} y={208} />
+      <MeterBadge at={[447, 120]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="left" />
+      <MeterBadge at={[304, 190]} id="V1" label="Eo" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="top" />
     </svg>
   )
 }
 
-/** DC-1 Part B: Load test — M–G set + load bank with meters. */
+/** DC-1B: Load test on DC shunt generator (M–G set + resistive load bank). */
 export function DcLoadCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="DC load test circuit">
-      <rect x="24" y="86" width="96" height="52" rx="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="72" y="106" textAnchor="middle" className="fill-neutral-400 font-mono text-[8px]">PRIME MOVER</text>
-      <text x="72" y="120" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">DC SHUNT MOTOR</text>
-      <line x1="120" y1="112" x2="176" y2="112" stroke="currentColor" strokeWidth="2.5" />
-      <text x="72" y="76" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">220V DC</text>
+    <svg viewBox="0 0 500 240" className={T} role="img" aria-label="DC load test circuit">
+      <Lab x={16} y={30} t="220V DC" anchor="start" size={9} />
+      <line x1="24" y1="44" x2="494" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="208" x2="494" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <DpstSwitch x={56} y1={44} y2={208} id="S1" />
+      <FuseBox x={100} y={44} label="F" />
+      <FuseBox x={100} y={208} label="NL" />
 
-      <Machine cx={200} cy={112} letter="G" />
+      {/* 3-point starter → motor (prime mover) */}
+      <StarterBlock x={130} y={96} />
+      <line x1="144" y1="44" x2="144" y2="96" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={144} y={44} />
+      <line x1="204" y1="158" x2="204" y2="124" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="204" y1="124" x2="238" y2="124" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="174" y1="158" x2="174" y2="186" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="174" y1="186" x2="214" y2="186" stroke="currentColor" strokeWidth="1.5" />
+      <RheostatBox x={214} y={178} label="MOTOR FIELD Rh" labelX={175} labelY={200} />
+      <line x1="256" y1="186" x2="262" y2="186" stroke="currentColor" strokeWidth="1.5" />
+      <FieldCoil x={262} y={186} label="E1–E2" />
+      <line x1="292" y1="186" x2="292" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={292} y={208} />
 
-      {/* field branch with A1(If) */}
-      <path d="M 200 88 L 200 52 L 240 52" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="240" y="44" width="52" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="266" y="40" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">FIELD Rh</text>
-      <line x1="292" y1="52" x2="306" y2="52" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M 340 52 L 356 52 L 356 112 L 224 112" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <Armature cx={262} cy={124} letter="M" />
+      <line x1="262" y1="157" x2="262" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={262} y={208} />
+      <ShaftCouple x1={286} x2={306} y={124} />
+      <Armature cx={330} cy={124} letter="G" />
+      <line x1="330" y1="157" x2="330" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={330} y={208} />
 
-      {/* load path: A2 top → load bank right side, V1 across load */}
-      <path d="M 212 136 L 300 136 L 340 136 L 340 120" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <polyline points="340,120 334,104 346,88 334,72 346,56 340,48" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="340" y1="48" x2="340" y2="20" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M 340 20 L 340 8 L 224 8 L 200 8 L 200 88" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="0" />
-      <text x="300" y="18" className="fill-neutral-500 font-mono text-[7px]">LOAD BANK</text>
-      <path d="M 188 136 L 168 168 M 236 136 L 184 168" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      {/* generator output bus */}
+      <line x1="330" y1="100" x2="330" y2="62" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={330} y={62} />
+      <line x1="330" y1="62" x2="438" y2="62" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={438} y={62} />
 
-      <MeterBadge at={[310, 52]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[300, 100]} id="A2" label="IL" active={activeMeter === 'A2'} onMeter={onMeter} />
-      <MeterBadge at={[156, 184]} id="V1" label="Vt" active={activeMeter === 'V1'} onMeter={onMeter} />
+      {/* V1 (Vt) across the bus, branch left of G */}
+      <line x1="304" y1="62" x2="330" y2="62" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={304} y={62} />
+      <line x1="304" y1="62" x2="304" y2="179" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="304" y1="201" x2="304" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={304} y={208} />
+
+      {/* generator field shunt: taps the bus below the riser, returns via A1 (If) */}
+      <Junction x={330} y={88} />
+      <line x1="330" y1="88" x2="340" y2="88" stroke="currentColor" strokeWidth="1.5" />
+      <RheostatBox x={340} y={80} label="GEN FIELD Rh" labelX={384} labelY={112} />
+      <line x1="382" y1="88" x2="386" y2="88" stroke="currentColor" strokeWidth="1.5" />
+      <FieldCoil x={386} y={88} label="E1–E2" />
+      <line x1="416" y1="88" x2="420" y2="88" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={420} y={88} />
+      <line x1="420" y1="88" x2="420" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={420} y={208} />
+
+      {/* A2 (IL) on the drop feeding the load bank */}
+      <line x1="438" y1="62" x2="438" y2="67" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="438" y1="89" x2="438" y2="95" stroke="currentColor" strokeWidth="1.5" />
+      <LoadBank x={438} yFeed={95} yBottom={208} />
+
+      <MeterBadge at={[420, 140]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="left" />
+      <MeterBadge at={[304, 190]} id="V1" label="Vt" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="top" />
+      <MeterBadge at={[438, 78]} id="A2" label="IL" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="left" />
     </svg>
   )
 }
 
-/** DC-2 Part A: Swinburne's no-load test. */
+/** DC-2A: Swinburne's no-load test. */
 export function SwinburneCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="Swinburne test circuit">
-      <line x1="24" y1="44" x2="356" y2="44" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="24" y1="190" x2="356" y2="190" stroke="currentColor" strokeWidth="1.5" />
-      <text x="24" y="36" className="fill-neutral-500 font-mono text-[9px]">220V DC +</text>
-      <text x="24" y="206" className="fill-neutral-500 font-mono text-[9px]">−</text>
+    <svg viewBox="0 0 440 240" className={T} role="img" aria-label="Swinburne test circuit">
+      <Lab x={16} y={30} t="220V DC" anchor="start" size={9} />
+      <line x1="24" y1="44" x2="426" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="208" x2="426" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <DpstSwitch x={56} y1={44} y2={208} id="S1" />
+      <FuseBox x={100} y={44} label="F" />
+      <FuseBox x={100} y={208} label="NL" />
 
-      {/* 3-pt starter */}
-      <rect x="120" y="36" width="70" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="155" y="32" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">3-PT STARTER</text>
+      {/* V1 across supply */}
+      <Junction x={136} y={44} />
+      <line x1="136" y1="44" x2="136" y2="139" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="136" y1="161" x2="136" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={136} y={208} />
 
-      {/* motor */}
-      <line x1="230" y1="44" x2="230" y2="96" stroke="currentColor" strokeWidth="1.5" />
-      <Machine cx={230} cy={120} letter="M" />
-      <line x1="230" y1="144" x2="230" y2="190" stroke="currentColor" strokeWidth="1.5" />
-      <text x="202" y="104" className="fill-neutral-500 font-mono text-[8px]">A1</text>
-      <text x="202" y="152" className="fill-neutral-500 font-mono text-[8px]">A2</text>
+      <StarterBlock x={184} y={96} />
+      <line x1="198" y1="44" x2="198" y2="96" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={198} y={44} />
+      <line x1="258" y1="158" x2="258" y2="124" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="258" y1="124" x2="280" y2="124" stroke="currentColor" strokeWidth="1.5" />
 
-      {/* field branch F with Rh + A2(Ish) */}
-      <line x1="300" y1="44" x2="300" y2="86" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="288" y="86" width="24" height="38" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="268" y="108" className="fill-neutral-500 font-mono text-[7px]">FIELD Rh</text>
-      <line x1="300" y1="124" x2="300" y2="190" stroke="currentColor" strokeWidth="1.5" />
-      <text x="318" y="70" className="fill-neutral-500 font-mono text-[7px]">F1–F2</text>
+      {/* field branch from F terminal, A2 (Ish) on the return leg */}
+      <line x1="228" y1="158" x2="228" y2="180" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="228" y1="180" x2="268" y2="180" stroke="currentColor" strokeWidth="1.5" />
+      <RheostatBox x={268} y={172} label="FIELD Rh" labelX={272} labelY={170} />
+      <line x1="310" y1="180" x2="316" y2="180" stroke="currentColor" strokeWidth="1.5" />
+      <FieldCoil x={316} y={180} label="E1–E2" />
+      <line x1="346" y1="180" x2="362" y2="180" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="362" y1="180" x2="362" y2="183" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="362" y1="205" x2="362" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={362} y={208} />
 
-      <MeterBadge at={[86, 44]} id="A1" label="Io" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[300, 148]} id="A2" label="Ish" active={activeMeter === 'A2'} onMeter={onMeter} />
-      <MeterBadge at={[60, 160]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} />
-      <path d="M 60 44 L 60 149 M 60 171 L 60 190" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <Armature cx={304} cy={124} letter="M" />
+      <line x1="304" y1="157" x2="304" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={304} y={208} />
+
+      <MeterBadge at={[170, 44]} id="A1" label="Io" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[136, 150]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="left" />
+      <MeterBadge at={[362, 194]} id="A2" label="Ish" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="right" />
     </svg>
   )
 }
 
-/** DC-2 Part B: Brake test on shunt motor. */
+/** DC-2B: Brake test on DC shunt motor. */
 export function BrakeShuntCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="Brake test circuit (shunt motor)">
-      <line x1="24" y1="44" x2="356" y2="44" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="24" y1="190" x2="356" y2="190" stroke="currentColor" strokeWidth="1.5" />
-      <text x="24" y="36" className="fill-neutral-500 font-mono text-[9px]">220V DC +</text>
+    <svg viewBox="0 0 440 240" className={T} role="img" aria-label="Brake test circuit (shunt motor)">
+      <Lab x={16} y={30} t="220V DC" anchor="start" size={9} />
+      <line x1="24" y1="44" x2="426" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="208" x2="426" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <DpstSwitch x={56} y1={44} y2={208} id="S1" />
+      <FuseBox x={100} y={44} label="F" />
+      <FuseBox x={100} y={208} label="NL" />
 
-      {/* field branch with A1(If) */}
-      <line x1="90" y1="44" x2="90" y2="86" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="78" y="86" width="24" height="38" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="56" y="108" className="fill-neutral-500 font-mono text-[7px]">FIELD Rh</text>
-      <line x1="90" y1="124" x2="90" y2="190" stroke="currentColor" strokeWidth="1.5" />
+      {/* V1 across supply */}
+      <Junction x={120} y={44} />
+      <line x1="120" y1="44" x2="120" y2="179" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="120" y1="201" x2="120" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={120} y={208} />
 
-      {/* motor + brake drum */}
-      <line x1="230" y1="44" x2="230" y2="96" stroke="currentColor" strokeWidth="1.5" />
-      <Machine cx={230} cy={120} letter="M" />
-      <line x1="230" y1="144" x2="230" y2="190" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="254" y1="120" x2="300" y2="120" stroke="currentColor" strokeWidth="2.5" />
-      <circle cx="316" cy="120" r="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M 300 108 A 16 16 0 0 1 332 108" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="M 300 132 A 16 16 0 0 0 332 132" fill="none" stroke="currentColor" strokeWidth="2" />
-      <text x="316" y="152" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">BRAKE DRUM</text>
-      <text x="316" y="100" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">S1</text>
-      <text x="316" y="146" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">S2</text>
+      {/* split: field branch taps before starting Rh, returns left of M */}
+      <Junction x={150} y={44} />
+      <line x1="150" y1="44" x2="150" y2="80" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="150" y1="80" x2="168" y2="80" stroke="currentColor" strokeWidth="1.5" />
+      <RheostatBox x={168} y={72} label="FIELD Rh" labelY={102} />
+      <line x1="210" y1="80" x2="216" y2="80" stroke="currentColor" strokeWidth="1.5" />
+      <FieldCoil x={216} y={80} label="E1–E2" />
+      <line x1="246" y1="80" x2="252" y2="80" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="252" y1="80" x2="252" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={252} y={208} />
 
-      <MeterBadge at={[160, 44]} id="A2" label="I" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[90, 148]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="left" />
-      <MeterBadge at={[150, 160]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} />
-      <path d="M 150 44 L 150 149 M 150 171 L 150 190" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      {/* armature line: starting Rh → A2(I) → motor */}
+      <RheostatBox x={164} y={36} label="START Rh" labelY={68} />
+      <line x1="206" y1="44" x2="216" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="244" y1="44" x2="292" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="292" y1="44" x2="292" y2="107" stroke="currentColor" strokeWidth="1.5" />
+      <Armature cx={292} cy={140} letter="M" />
+      <line x1="292" y1="173" x2="292" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={292} y={208} />
+
+      {/* brake set */}
+      <ShaftCouple x1={316} x2={332} y={140} />
+      <BrakeSet cx={348} cy={140} />
+
+      <MeterBadge at={[228, 44]} id="A2" label="I" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[120, 190]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="right" />
+      <MeterBadge at={[252, 140]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="left" />
     </svg>
   )
 }
 
-/** DC-3: Brake test on series motor. */
+/** DC-3: Brake test on DC series motor. */
 export function BrakeSeriesCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="Brake test circuit (series motor)">
-      <line x1="24" y1="44" x2="356" y2="44" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="24" y1="190" x2="356" y2="190" stroke="currentColor" strokeWidth="1.5" />
-      <text x="24" y="36" className="fill-neutral-500 font-mono text-[9px]">220V DC +</text>
+    <svg viewBox="0 0 440 240" className={T} role="img" aria-label="Brake test circuit (series motor)">
+      <Lab x={16} y={30} t="220V DC" anchor="start" size={9} />
+      <line x1="24" y1="44" x2="426" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="208" x2="426" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <DpstSwitch x={56} y1={44} y2={208} id="S1" />
+      <FuseBox x={100} y={44} label="F" />
+      <FuseBox x={100} y={208} label="NL" />
 
-      {/* starting Rh */}
-      <rect x="60" y="36" width="60" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="90" y="32" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">START Rh (MAX)</text>
+      {/* series starting rheostat */}
+      <RheostatBox x={128} y={36} w={56} label="START Rh (MAX)" labelY={68} />
+      <Junction x={210} y={44} />
 
-      {/* series field D1–D2 */}
-      <rect x="170" y="36" width="44" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="192" y="32" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">D1–D2</text>
+      {/* V1 across the motor branch */}
+      <line x1="210" y1="44" x2="210" y2="179" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="210" y1="201" x2="210" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={210} y={208} />
 
-      {/* motor + brake drum */}
-      <line x1="250" y1="44" x2="250" y2="96" stroke="currentColor" strokeWidth="1.5" />
-      <Machine cx={250} cy={120} letter="M" />
-      <line x1="250" y1="144" x2="250" y2="190" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="274" y1="120" x2="310" y2="120" stroke="currentColor" strokeWidth="2.5" />
-      <circle cx="326" cy="120" r="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M 310 108 A 16 16 0 0 1 342 108" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="M 310 132 A 16 16 0 0 0 342 132" fill="none" stroke="currentColor" strokeWidth="2" />
-      <text x="326" y="100" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">S1</text>
-      <text x="326" y="146" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">S2</text>
+      {/* A1(I) → series field D2–D1 → motor */}
+      <line x1="254" y1="44" x2="272" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <FieldCoil x={272} y={44} label="D2–D1" labelY={66} />
+      <line x1="302" y1="44" x2="330" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="330" y1="44" x2="330" y2="116" stroke="currentColor" strokeWidth="1.5" />
+      <Armature cx={330} cy={140} letter="M" />
+      <line x1="330" y1="173" x2="330" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={330} y={208} />
 
-      <MeterBadge at={[140, 44]} id="A1" label="I" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[150, 160]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} />
-      <path d="M 150 44 L 150 149 M 150 171 L 150 190" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <ShaftCouple x1={354} x2={370} y={140} />
+      <BrakeSet cx={386} cy={140} />
+
+      <MeterBadge at={[240, 44]} id="A1" label="I" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[210, 190]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="left" />
     </svg>
   )
 }
