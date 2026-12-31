@@ -36,8 +36,8 @@ export const INSTRUMENTS: Instrument[] = [
       },
       {
         badge: 'D',
-        title: 'Dial Symbol',
-        detail: 'Movement ID at a glance: — (MC) reads DC average; ~ (MI) reads AC/DC RMS.',
+        title: 'Dial Symbol — Movement Type',
+        detail: 'The two major analog movements. MC = Moving Coil (PMMC): DC only, reads average. MI = Moving Iron: AC or DC, reads RMS. Dial glyph tells which — magnet-and-coil for MC (this meter), iron-vane for MI.',
       },
     ],
     flashcards: [
@@ -123,7 +123,7 @@ export const INSTRUMENTS: Instrument[] = [
     sub: 'UPF/HPF & LPF',
     purpose: 'Measures real power: V × I × cos φ.',
     demoId: 'wattmeter',
-    demoCaptions: ['Series link: Irange = 5 A, MF = (300×5×0.2)/150 = 2 → 40 × 2 = 80 W.', 'Parallel link: Irange = 10 A, MF = 4 → same needle at 40 reads 160 W.'],
+    demoCaptions: ['Series link: Irange = 5 A, MF = (250×5×0.2)/250 = 1 → needle 80 = 80 W.', 'Parallel link: Irange = 10 A, MF = 2 → same needle at 80 reads 160 W.'],
     photo: {
       srcs: ['/images/instruments/wattmeter.jpg', '/images/instruments/wattmeter.png', '/images/instruments/wattmeter.webp'],
       tags: true,
@@ -134,12 +134,12 @@ export const INSTRUMENTS: Instrument[] = [
       {
         badge: 'A',
         title: 'M & L — Current Coil',
-        detail: 'Thick-wire CC, wired in series with the load; carries full load current.',
+        detail: 'M = Mains (supply side), L = Load side. Thick-wire coil in series with the load — carries the full load current.',
       },
       {
         badge: 'B',
         title: 'C & V — Pressure Coil',
-        detail: 'Thin-wire PC across the supply; 150/300/600 V taps on the selector.',
+        detail: 'C = Common return, V = Voltage taps (125/250/500 V on this meter). Thin-wire coil wired across the supply.',
       },
       {
         badge: 'C',
@@ -149,12 +149,12 @@ export const INSTRUMENTS: Instrument[] = [
       {
         badge: 'D',
         title: 'CC Range Links',
-        detail: 'Coil sections in series = 5 A, in parallel = 10 A. Sets Irange for the MF.',
+        detail: 'Two identical coil sections set the current range. On this meter: B1–B2 and E1–E2 both linked = parallel = 10 A; only E1–B2 linked = series = 5 A. Move the brass link bars between the B/E posts — Irange feeds the MF.',
       },
       {
         badge: 'E',
         title: 'Nameplate PF Rating',
-        detail: 'UPF/HPF: cos φ = 1.0. LPF: cos φ = 0.2 — built for OC / no-load tests.',
+        detail: 'UPF = Unity Power Factor (cos φ = 1.0); HPF = High PF. LPF = Low Power Factor (cos φ = 0.2) — needed for OC / no-load tests where current lags voltage by ~85°.',
       },
     ],
     flashcards: [
