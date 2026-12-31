@@ -49,7 +49,7 @@ function StarDeltaLadder() {
       <Coil x={300} y={52} id="K1" role="MAIN" />
       <text x="74" y="68" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">STOP</text>
       <text x="116" y="68" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">START</text>
-      <text x="116" y="28" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">K1</text>
+      <text x="142" y="28" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">K1</text>
 
       {/* RUNG 2 — K1 NO · timer coil */}
       <line x1="36" y1="96" x2="66" y2="96" stroke="currentColor" strokeWidth="1.5" />
@@ -66,7 +66,7 @@ function StarDeltaLadder() {
       <line x1="124" y1="140" x2="150" y2="140" stroke="currentColor" strokeWidth="1.5" />
       <NcContact x={150} y={140} />
       <line x1="166" y1="140" x2="300" y2="140" stroke="currentColor" strokeWidth="1.5" />
-      <Coil x={300} y={140} id="K3" role="STAR ★" />
+      <Coil x={300} y={140} id="K3" role="STAR (Y)" />
       <text x="74" y="156" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">K1</text>
       <text x="116" y="156" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">T</text>
       <text x="158" y="156" textAnchor="middle" className="fill-neutral-500 font-mono text-[7px]">K2</text>

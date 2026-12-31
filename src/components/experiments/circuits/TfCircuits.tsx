@@ -5,7 +5,7 @@ import type { CircuitProps } from './shared'
 /** TF-1 Part A: OC test — variac → meters → LV, HV open. */
 export function TfOcCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="OC test circuit">
+    <svg viewBox="0 40 380 190" className="w-full text-neutral-300" role="img" aria-label="OC test circuit">
       <text x="24" y="120" className="fill-neutral-500 font-mono text-[9px]">240V AC</text>
       <line x1="24" y1="100" x2="64" y2="100" stroke="currentColor" strokeWidth="1.5" />
       <line x1="24" y1="140" x2="64" y2="140" stroke="currentColor" strokeWidth="1.5" />
@@ -41,7 +41,7 @@ export function TfOcCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
 /** TF-1 Part B: SC test — variac → meters → HV, LV shorted. */
 export function TfScCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="SC test circuit">
+    <svg viewBox="0 40 380 190" className="w-full text-neutral-300" role="img" aria-label="SC test circuit">
       <text x="24" y="120" className="fill-neutral-500 font-mono text-[9px]">240V AC</text>
       <line x1="24" y1="100" x2="64" y2="100" stroke="currentColor" strokeWidth="1.5" />
       <line x1="24" y1="140" x2="64" y2="140" stroke="currentColor" strokeWidth="1.5" />
@@ -60,7 +60,7 @@ export function TfScCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
       <text x="330" y="86" textAnchor="end" className="fill-neutral-500 font-mono text-[8px]">HV</text>
       <text x="240" y="160" className="fill-neutral-500 font-mono text-[8px]">LV</text>
       <path d="M 252 112 L 230 112 L 230 128 L 252 128" fill="none" stroke="currentColor" strokeWidth="2.5" />
-      <text x="222" y="124" textAnchor="end" className="fill-trap font-mono text-[8px]">SHORT</text>
+      <text x="200" y="146" textAnchor="middle" className="fill-trap font-mono text-[8px]">SHORT</text>
 
       <MeterBadge at={[130, 100]} id="V2" label="Vsc" active={activeMeter === 'V2'} playing={playing} onMeter={onMeter} labelSide="bottom" />
       <MeterBadge at={[180, 100]} id="A2" label="Isc" active={activeMeter === 'A2'} playing={playing} onMeter={onMeter} labelSide="bottom" />
@@ -79,7 +79,7 @@ export function TfScCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
 /** TF-2: Load test — primary metered, secondary metered through S2 to load. */
 export function TfLoadCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 0 380 230" className="w-full text-neutral-300" role="img" aria-label="Transformer load test circuit">
+    <svg viewBox="0 40 380 190" className="w-full text-neutral-300" role="img" aria-label="Transformer load test circuit">
       <text x="24" y="120" className="fill-neutral-500 font-mono text-[9px]">240V AC</text>
       <line x1="24" y1="100" x2="64" y2="100" stroke="currentColor" strokeWidth="1.5" />
       <line x1="24" y1="140" x2="64" y2="140" stroke="currentColor" strokeWidth="1.5" />
@@ -107,7 +107,7 @@ export function TfLoadCircuit({ activeMeter, playing, onMeter }: CircuitProps) {
       <polyline points="356,140 362,124 350,108 362,92 350,76" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <line x1="356" y1="76" x2="356" y2="100" stroke="currentColor" strokeWidth="1.5" strokeDasharray="0" />
       <line x1="340" y1="100" x2="356" y2="76" stroke="currentColor" strokeWidth="1.5" />
-      <text x="366" y="112" className="fill-neutral-500 font-mono text-[7px]">LOAD</text>
+      <text x="352" y="112" textAnchor="end" className="fill-neutral-500 font-mono text-[7px]">LOAD</text>
 
       <MeterBadge at={[140, 100]} id="V1" label="V1" active={activeMeter === 'V1'} playing={playing} onMeter={onMeter} labelSide="bottom" />
       <MeterBadge at={[176, 100]} id="A1" label="I1" active={activeMeter === 'A1'} playing={playing} onMeter={onMeter} labelSide="bottom" />

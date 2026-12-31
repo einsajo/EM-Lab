@@ -48,7 +48,7 @@ export function WattmeterSchematic({ active, onBadge }: SchematicProps) {
       <text x="228" y="136" textAnchor="middle" className="fill-neutral-500 font-mono text-[8px]">cos φ 0.2</text>
       <Badge at={[72, 58]} label="A" active={active === 'A'} onBadge={onBadge} />
       <Badge at={[268, 58]} label="B" active={active === 'B'} onBadge={onBadge} />
-      <Badge at={[150, 18]} label="C" active={active === 'C'} onBadge={onBadge} />
+      <Badge at={[170, 16]} label="C" active={active === 'C'} onBadge={onBadge} />
       <Badge at={[164, 84]} label="D" active={active === 'D'} onBadge={onBadge} />
       <Badge at={[276, 128]} label="E" active={active === 'E'} onBadge={onBadge} />
     </svg>

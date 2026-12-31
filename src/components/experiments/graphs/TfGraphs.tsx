@@ -12,7 +12,7 @@ export function TfCombinedCurves() {
       </g>
       {/* bottom: reg vs PF */}
       <g transform="translate(0 116)">
-        <Axes x="PF (lead → lag) →" y="%Reg" h={90} />
+        <Axes x="PF (lead → lag)" y="%Reg" h={90} />
         <line x1="20" y1="40" x2="352" y2="150" stroke="currentColor" strokeWidth="2" className="text-accent" />
         <line x1="36" y1="128" x2="336" y2="128" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 3" className="text-neutral-600" />
         <Mark x={112} y={62} label="zero-reg (leading PF)" />
