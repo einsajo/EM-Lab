@@ -8,7 +8,7 @@
   (`instruments.ts`, `machines.ts`, `experiments.ts`, `groups.ts`), decoupled from UI.
 
 ## Design Tokens
-- Background `#000000`, borders 1px `#262626`, panels `#0a0a0a`
+- Background `#0f1216` (dark slate, not void black), borders 1px `#262c36`, panels `#161a20`; root font 112.5% for readability
 - Active/selected `#22d3ee` (cyan), lab traps `#f59e0b` (amber)
 - Cover paper: unruled cream `#f6f1e5`, ink `#1c1917`
 - Fonts: Inter + JetBrains Mono. Transitions ~150–250ms.
@@ -32,11 +32,12 @@
   Synchronous Machines). Selecting a category opens a clean list of its syllabus experiments
   from `src/data/experiments.ts`, each labeled `PHASE 2`.
 - **Machines tab:** 4 families in the 4-Block Workbench layout —
-  Block 1 (type selector pills + animated current-flow circuit SVG with exact lab
-  terminal markings + Winding·Behavior·Use spec strip; DC adds a Motor ↔ Gen toggle
-  that flips flow and the Eb/Eg equation), Block 2 (2×2 core-part cards), Block 3
-  (monospace equation tiles), Block 4 (losses chips, tappable pre-flight checklist
-  with session reset, amber lab-trap box).
+  Block 1 (type selector pills + circuit SVG with exact lab terminal markings and
+  corner I/O spec strips — ELECTRICAL INPUT · V·IL / MECHANICAL OUTPUT · T·ω etc.;
+  DC adds a Motor ↔ Gen toggle that flips the strips and the Eb/Eg equation;
+  Induction shows a working-principle flowchart — what "induction" means — instead
+  of a circuit), Block 2 (2×2 core-part cards), Block 3 (monospace equation tiles),
+  Block 4 (losses chips, bulleted pre-flight safety list, amber lab-trap box).
 
 ### 3. Instruments Module (7 sub-tabs)
 Scrollable sub-tab rail: **Ammeter, Voltmeter, Wattmeter, Tachometer, Rheostat, Variac, Starters**.
