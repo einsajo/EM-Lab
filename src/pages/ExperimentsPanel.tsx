@@ -1,15 +1,15 @@
-import { useState } from 'react'
 import { SubTabRail } from '../components/layout/SubTabRail'
 import { MACHINE_GROUPS } from '../data/groups'
 import { GROUPED_EXPERIMENTS } from '../data/experiments'
 import type { MachineGroupId } from '../data/types'
+import { usePersistentState } from '../lib/persist'
 
 /**
  * Experiments tab (default). Four machine-category sub-tabs; the selected
  * category opens its dropdown list of syllabus experiments (Phase 2).
  */
 export function ExperimentsPanel() {
-  const [cat, setCat] = useState<MachineGroupId>('dc-machines')
+  const [cat, setCat] = usePersistentState<MachineGroupId>('emlab.sub.experiments', 'dc-machines')
   const group = GROUPED_EXPERIMENTS.find((g) => g.groupId === cat)!
 
   return (
