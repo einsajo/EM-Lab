@@ -15,11 +15,11 @@ export const TF2: ExperimentModule = {
       table: {
         rowCount: 6,
         columns: [
-          { key: 'v1', header: 'V1 (V)', meterId: 'V1', input: true },
-          { key: 'i1', header: 'A1 (I1)', meterId: 'A1', input: true },
-          { key: 'w1', header: 'W1 (Pin)', meterId: 'W1', input: true },
-          { key: 'v2', header: 'V2 (V)', meterId: 'V2', input: true },
-          { key: 'i2', header: 'A2 (I2)', meterId: 'A2', input: true },
+          { key: 'v1', header: 'V1 (V)', meterId: 'V1', input: true, max: 253 }
+          { key: 'i1', header: 'A1 (I1)', meterId: 'A1', input: true, max: 13 }
+          { key: 'w1', header: 'W1 (Pin)', meterId: 'W1', input: true, max: 3000 }
+          { key: 'v2', header: 'V2 (V)', meterId: 'V2', input: true, max: 126.5 }
+          { key: 'i2', header: 'A2 (I2)', meterId: 'A2', input: true, max: 26.1 }
           { key: 'pout', header: 'Pout (W)', compute: (r) => r.v2 * r.i2, fmt: 0 },
           { key: 'eta', header: '%η', compute: (r) => (r.w1 === 0 ? null : (r.v2 * r.i2 / r.w1) * 100), fmt: 1 },
           { key: 'reg', header: '%Reg', compute: (r, all) => all.length && all[0].v2 !== 0 ? ((all[0].v2 - r.v2) / all[0].v2) * 100 : null, fmt: 2 },
