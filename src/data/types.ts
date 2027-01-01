@@ -180,6 +180,10 @@ export interface GraphDef {
     xLabel: string
     series: Array<{ key: string; label: string }>
   }>
+  /** Also show the reference graph under the live plot (teaching aid, e.g. Rc tangent). */
+  refWithLive?: boolean
+  /** Caption above the reference graph when refWithLive is set. */
+  refCaption?: string
   /** One-line live readout above reference graphs (single-point tests). */
   liveNote?: (allRows: Record<string, ObsRow[]>) => string | null
 }
