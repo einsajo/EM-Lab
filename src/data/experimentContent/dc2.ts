@@ -104,8 +104,8 @@ export const DC2: ExperimentModule = {
       table: {
         rowCount: 6,
         columns: [
-          { key: 'v', header: 'V1 (V)', meterId: 'V1', input: true },
           { key: 'i', header: 'A2 (I)', meterId: 'A2', input: true },
+          { key: 'v', header: 'V1 (V)', meterId: 'V1', input: true },
           { key: 'n', header: 'N (RPM)', input: true },
           { key: 's1', header: 'S1 (kg)', input: true },
           { key: 's2', header: 'S2 (kg)', input: true },
@@ -155,14 +155,16 @@ export const DC2: ExperimentModule = {
       },
       graph: {
         id: 'brake-shunt-curves',
-        title: '%η vs Output Power',
+        title: 'Performance · Electrical · Mechanical characteristics',
         why: [
-          'How to plot: every table row gives one point — Pout on X, %η on Y — the curve is drawn point by point as you tighten the belt in steps.',
-          'Efficiency climbs with load then flattens — constant loss matters less as output grows.',
-          'T vs Ia stays linear through the origin because flux is constant in a shunt motor.',
+          'Performance: %η vs Pout — one point per table row, plotted as you tighten the belt; efficiency climbs then flattens as constant loss matters less.',
+          'Electrical: T vs I — a straight line through the origin, because shunt flux is constant (T ∝ Ia).',
+          'Mechanical: N vs T — nearly flat with a slight droop; the shunt motor is a constant-speed machine.',
         ],
         live: [
-          { x: 'pout', xLabel: 'Pout (W)', series: [{ key: 'eta', label: '%η' }] },
+          { x: 'pout', xLabel: 'Pout (W)', series: [{ key: 'eta', label: '%η vs Pout' }] },
+          { x: 'i', xLabel: 'I (A)', series: [{ key: 't', label: 'T vs I' }] },
+          { x: 't', xLabel: 'T (N·m)', series: [{ key: 'n', label: 'N vs T' }] },
         ],
       },
     },
