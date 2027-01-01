@@ -137,6 +137,9 @@ export interface TableColumn {
   meterId?: string
   /** true → student types the reading; false/absent → computed. */
   input?: boolean
+  /** Plausible operating range for this experiment's measured input. */
+  min?: number
+  max?: number
   /** Live computation from a complete row (null when not computable).
    *  `ownRows` = every complete row in this table (e.g. %Reg needs the
    *  no-load row); `crossRows` = complete rows of sibling parts, keyed
