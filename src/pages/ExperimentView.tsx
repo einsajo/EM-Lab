@@ -7,7 +7,7 @@ import { SpecsCard } from '../components/experiments/SpecsCard'
 import { CircuitTable } from '../components/experiments/CircuitTable'
 import { FlipSection } from '../components/experiments/FlipSection'
 import { LiveGraph } from '../components/experiments/LiveGraph'
-import { GRAPHS } from '../components/experiments/graphs'
+import { GRAPHS, PARAM_GRAPHS } from '../components/experiments/graphs'
 import { useObservationRows } from '../lib/obsRows'
 
 interface ExperimentViewProps {
@@ -57,6 +57,7 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
   const part = rowsByPart[partId]
   const calcGraph = module.sharedCalcGraph ?? { calculations: content.calculations, graph: content.graph }
   const ReferenceGraph = GRAPHS[calcGraph.graph.id]
+  const ParamGraph = calcGraph.graph.paramId ? PARAM_GRAPHS[calcGraph.graph.paramId] : undefined
   const showParts = (experiment.parts?.length ?? 0) > 1
   const calcCtx = { rows: part.completeRows, allRows }
 
@@ -192,7 +193,9 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
               <p className="mb-1 font-mono text-[10px] tracking-[0.15em] text-neutral-500">
                 {calcGraph.graph.title.toUpperCase()}
               </p>
-              {calcGraph.graph.live ? (
+              {ParamGraph ? (
+                <ParamGraph allRows={allRows} />
+              ) : calcGraph.graph.live ? (
                 <LiveGraph live={calcGraph.graph.live} rows={part.completeRows} />
               ) : (
                 <>

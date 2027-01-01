@@ -13,7 +13,7 @@ const PW = W - OX - 14
 const PH = H - OY - 30
 
 /** Nice round tick step (1/2/2.5/5/10 × 10^n). */
-function tickStep(range: number, target = 5): number {
+export function tickStep(range: number, target = 5): number {
   const raw = range / target
   const mag = Math.pow(10, Math.floor(Math.log10(raw)))
   for (const m of [1, 2, 2.5, 5, 10]) {
@@ -22,7 +22,7 @@ function tickStep(range: number, target = 5): number {
   return 10 * mag
 }
 
-function niceNum(v: number): string {
+export function niceNum(v: number): string {
   const abs = Math.abs(v)
   if (abs >= 1000) return String(Math.round(v))
   if (abs >= 100) return v.toFixed(0)
@@ -30,13 +30,13 @@ function niceNum(v: number): string {
   return v.toFixed(2).replace(/\.?0+$/, '')
 }
 
-interface Scale {
+export interface Scale {
   min: number
   max: number
   ticks: number[]
 }
 
-function makeScale(values: number[]): Scale {
+export function makeScale(values: number[]): Scale {
   if (values.length === 0) return { min: 0, max: 1, ticks: [] }
   let min = Math.min(...values)
   let max = Math.max(...values)

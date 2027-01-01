@@ -164,12 +164,14 @@ export function WattGauge({ cx, cy, active }: { cx: number; cy: number; active: 
   return (
     <g stroke="currentColor" fill="none" strokeWidth={SW} className={active ? 'text-accent' : undefined}>
       <circle cx={cx} cy={cy} r="21" strokeWidth={active ? 2 : SW} className={active ? 'fill-accent/10' : undefined} />
-      {/* current coil M–L (top) */}
+      {/* current coil M–L (top), letters at the circle corners like the manual */}
       <path d={`M ${cx - 16} ${cy - 8} a 5 5 0 0 1 10 0 a 5 5 0 0 1 10 0 a 5 5 0 0 1 10 0`} />
-      <Lab x={cx} y={cy - 24} t="M·L" size={7} cls={active ? 'fill-accent' : 'fill-neutral-500'} />
+      <Lab x={cx - 16} y={cy - 22} t="M" size={7} anchor="end" cls={active ? 'fill-accent' : 'fill-neutral-500'} />
+      <Lab x={cx + 16} y={cy - 22} t="L" size={7} anchor="start" cls={active ? 'fill-accent' : 'fill-neutral-500'} />
       {/* pressure coil C–V (bottom) */}
       <path d={`M ${cx - 12} ${cy + 10} l 4 -6 l 4 6 l 4 -6 l 4 6 l 4 -6`} />
-      <Lab x={cx} y={cy + 34} t="C·V" size={7} cls={active ? 'fill-accent' : 'fill-neutral-500'} />
+      <Lab x={cx - 16} y={cy + 32} t="C" size={7} anchor="end" cls={active ? 'fill-accent' : 'fill-neutral-500'} />
+      <Lab x={cx + 16} y={cy + 32} t="V" size={7} anchor="start" cls={active ? 'fill-accent' : 'fill-neutral-500'} />
       <Lab x={cx} y={cy + 3} t="W" size={10} cls={active ? 'fill-accent' : 'fill-neutral-200'} />
     </g>
   )
@@ -199,18 +201,20 @@ export function BrakeSet({ cx, cy }: { cx: number; cy: number }) {
   )
 }
 
-/** Variac: vertical coil with A top, C bottom, slider E on the right. */
+/** Variac: vertical coil with A top, C bottom; E slider arrow into the coil. */
 export function VariacCoil({ x, yTop, yBottom }: { x: number; yTop: number; yBottom: number }) {
   const h = yBottom - yTop
+  const mid = (yTop + yBottom) / 2
   return (
     <g stroke="currentColor" fill="none" strokeWidth={SW}>
       <path d={`M ${x} ${yTop} a 7 7 0 0 1 0 14 a 7 7 0 0 1 0 14 a 7 7 0 0 1 0 14 a 7 7 0 0 1 0 14 a 7 7 0 0 1 0 ${h - 56}`} />
-      <line x1={x + 7} y1={(yTop + yBottom) / 2} x2={x + 22} y2={(yTop + yBottom) / 2 - 8} />
-      <path d={`M ${x + 22} ${(yTop + yBottom) / 2 - 8} l -7 -1 l 1.5 6 Z`} fill="currentColor" stroke="none" />
+      {/* slider E: arrow points into the coil, as in the manual */}
+      <line x1={x + 24} y1={mid + 4} x2={x + 7} y2={mid} />
+      <path d={`M ${x + 7} ${mid} l 7.5 -0.7 l -2.2 -6.2 Z`} fill="currentColor" stroke="none" />
       <Lab x={x - 8} y={yTop + 4} t="A" size={8} anchor="end" />
       <Lab x={x - 8} y={yBottom + 16} t="C" size={8} anchor="end" />
-      <Lab x={x + 24} y={(yTop + yBottom) / 2 + 12} t="E" size={8} anchor="start" />
-      <Lab x={x - 22} y={(yTop + yBottom) / 2 + 4} t="VARIAC" size={7} anchor="end" />
+      <Lab x={x + 28} y={mid + 12} t="E" size={8} anchor="start" />
+      <Lab x={x - 22} y={mid + 4} t="VARIAC" size={7} anchor="end" />
     </g>
   )
 }
@@ -233,8 +237,9 @@ export function CoreTransformer({ cx, cy, primary }: { cx: number; cy: number; p
       {loops(cx + 26, rightN, 1).map((d, i) => (
         <path key={`r${i}`} d={d} strokeWidth={rightW} />
       ))}
-      <line x1={cx - 5} y1={cy - 34} x2={cx - 5} y2={cy + 34} strokeWidth="2" />
-      <line x1={cx + 5} y1={cy - 34} x2={cx + 5} y2={cy + 34} strokeWidth="2" />
+      <line x1={cx - 6} y1={cy - 34} x2={cx - 6} y2={cy + 34} strokeWidth="1.6" />
+      <line x1={cx} y1={cy - 34} x2={cx} y2={cy + 34} strokeWidth="1.6" />
+      <line x1={cx + 6} y1={cy - 34} x2={cx + 6} y2={cy + 34} strokeWidth="1.6" />
       <Lab x={cx - 40} y={cy + 44} t={leftLabel} size={8} anchor="end" />
       <Lab x={cx + 40} y={cy + 44} t={rightLabel} size={8} anchor="start" />
     </g>

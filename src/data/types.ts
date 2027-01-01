@@ -182,6 +182,8 @@ export interface GraphDef {
     xLabel: string
     series: Array<{ key: string; label: string }>
   }>
+  /** Parametric graph computed from entered readings (registry: PARAM_GRAPHS). */
+  paramId?: string
   /** One-line live readout above reference graphs (single-point tests). */
   liveNote?: (allRows: Record<string, ObsRow[]>) => string | null
 }
