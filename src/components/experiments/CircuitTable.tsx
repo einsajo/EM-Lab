@@ -13,6 +13,7 @@ interface CircuitTableProps {
   onReset: () => void
   completeRows: ObsRow[]
   computedByIndex: Array<ObsRow | undefined>
+  validationByIndex: Array<Record<string, string>>
 }
 
 /**
@@ -20,7 +21,7 @@ interface CircuitTableProps {
  * Students type real bench readings into input columns; computed
  * columns fill in live. Tap a column header ⇄ its meter highlights.
  */
-export function CircuitTable({ circuitId, table, rows, onCell, onAddRow, onReset, completeRows, computedByIndex }: CircuitTableProps) {
+export function CircuitTable({ circuitId, table, rows, onCell, onAddRow, onReset, completeRows, computedByIndex, validationByIndex }: CircuitTableProps) {
   const [activeMeter, setActiveMeter] = useState<string | null>(null)
   const Circuit = CIRCUITS[circuitId]
   const toggleMeter = (id: string) => setActiveMeter((cur) => (cur === id ? null : id))
@@ -84,12 +85,20 @@ export function CircuitTable({ circuitId, table, rows, onCell, onAddRow, onReset
                               value={raw[col.key] ?? ''}
                               onChange={(e) => onCell(ri, col.key, e.target.value)}
                               inputMode="decimal"
+                              min={col.min ?? 0}
+                              max={col.max}
+                              aria-invalid={Boolean(validationByIndex[ri]?.[col.key])}
                               placeholder="—"
                               aria-label={`${col.header} row ${ri + 1}`}
                               className={`h-9 w-[4.5rem] rounded-md border bg-bench px-2 font-mono text-[12px] tabular-nums outline-none transition-colors duration-150 placeholder:text-neutral-600 ${
-                                isActive ? 'border-accent text-accent' : 'border-line text-neutral-100 focus:border-neutral-400'
+                                validationByIndex[ri]?.[col.key] ? 'border-rose-500 text-rose-100 focus:border-rose-400' : isActive ? 'border-accent text-accent' : 'border-line text-neutral-100 focus:border-neutral-400'
                               }`}
                             />
+                            {validationByIndex[ri]?.[col.key] && (
+                              <span className="mt-1 block max-w-[7rem] font-mono text-[9px] leading-tight text-rose-300" role="alert">
+                                {validationByIndex[ri][col.key]}
+                              </span>
+                            )}
                           </td>
                         )
                       }
