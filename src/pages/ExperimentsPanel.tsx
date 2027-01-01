@@ -23,7 +23,10 @@ export function ExperimentsPanel() {
         experiment={selected}
         siblings={group.experiments.filter((e) => e.status === 'active')}
         onBack={() => setSelectedId(null)}
-        onSelect={(id) => setSelectedId(id)}
+        onSelect={(id, groupId) => {
+          if (groupId) setCat(groupId)
+          setSelectedId(id)
+        }}
       />
     )
   }
