@@ -33,8 +33,12 @@ export function CoverPage({ onEnter, leaving, onTransitionEnd }: CoverPageProps)
               <circle r="77" fill="url(#motor-housing)" stroke="#475569" strokeWidth="2"/>
               <circle r="66" fill="none" stroke="#64748b" strokeWidth="5" strokeDasharray="2 5" opacity=".65"/>
               <circle r="53" fill="none" stroke="#334155" strokeWidth="1.5"/>
-              {Array.from({length:12},(_,i)=><g key={i} transform={`rotate(${i*30})`}><rect x="-7" y="-77" width="14" height="18" rx="3" fill={i%3===0?'url(#phase-u)':i%3===1?'url(#phase-v)':'url(#phase-w)'} opacity=".88"/><path d="M0 -57 V-49" stroke="#94a3b8" strokeWidth="2"/></g>)}
+              {Array.from({length:12},(_,i)=><g key={i} className={`stator-coil phase-${i%3}`} transform={`rotate(${i*30})`}><rect x="-7" y="-77" width="14" height="18" rx="3" fill={i%3===0?'url(#phase-u)':i%3===1?'url(#phase-v)':'url(#phase-w)'} opacity=".88"/><path d="M0 -57 V-49" stroke="#94a3b8" strokeWidth="2"/></g>)}
               <circle r="43" fill="#080b10" stroke="#64748b" strokeWidth="1.5"/>
+              <g className="rotating-field" aria-hidden="true">
+                <circle r="35" fill="none" stroke="none"/>
+                <path d="M0 0 V-34 M-5 -27 L0 -35 L5 -27" fill="none" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+              </g>
               <g className="motor-rotor">
                 <path d="M-8 -37 A38 38 0 0 1 8 -37 L8 -12 L-8 -12 Z" fill="#22d3ee" opacity=".95"/>
                 <path d="M8 37 A38 38 0 0 1 -8 37 L-8 12 L8 12 Z" fill="#a78bfa" opacity=".95"/>
@@ -48,7 +52,7 @@ export function CoverPage({ onEnter, leaving, onTransitionEnd }: CoverPageProps)
             <path d="M357 91 H440" stroke="#64748b" strokeWidth="5" strokeLinecap="round"/>
             <path d="M440 91 H474" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round"/>
             <path d="M78 91 H187" stroke="#334155" strokeWidth="1" strokeDasharray="3 6"/>
-            <text x="280" y="184" fill="#64748b" fontSize="9" fontFamily="monospace" textAnchor="middle" letterSpacing="2">STATOR · ROTOR · ROTATING FIELD</text>
+            <text x="280" y="184" fill="#94a3b8" fontSize="8" fontFamily="monospace" textAnchor="middle" letterSpacing="1">3-PHASE SUPPLY  →  ROTATING FIELD  →  ROTOR TORQUE</text>
             <text x="86" y="82" fill="#22d3ee" fontSize="9" fontFamily="monospace">3Φ</text>
             <text x="447" y="78" fill="#94a3b8" fontSize="9" fontFamily="monospace">SHAFT</text>
           </svg>
