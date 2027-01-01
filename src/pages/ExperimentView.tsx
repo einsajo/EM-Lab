@@ -187,17 +187,7 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
                 {calcGraph.graph.title.toUpperCase()}
               </p>
               {calcGraph.graph.live ? (
-                <>
-                  <LiveGraph live={calcGraph.graph.live} rows={part.completeRows} />
-                  {calcGraph.graph.refWithLive && ReferenceGraph ? (
-                    <div className="mt-3 border-t border-line/60 pt-3">
-                      <p className="mb-1 font-mono text-[10px] tracking-[0.15em] text-neutral-500">
-                        {(calcGraph.graph.refCaption ?? 'REFERENCE').toUpperCase()}
-                      </p>
-                      <ReferenceGraph />
-                    </div>
-                  ) : null}
-                </>
+                <LiveGraph live={calcGraph.graph.live} rows={part.completeRows} />
               ) : (
                 <>
                   {calcGraph.graph.liveNote && (
