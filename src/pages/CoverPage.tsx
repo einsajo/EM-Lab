@@ -18,7 +18,7 @@ export function CoverPage({ onEnter, leaving, onTransitionEnd }: CoverPageProps)
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center text-center">
         <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-neutral-400">
           <Zap size={12} className="text-cyan-300" />
-          B.TECH EEE · INTERACTIVE BENCH
+          ELECTRICAL MACHINES · INTERACTIVE LAB
         </div>
 
         <div className="motor-visual mb-7 w-full max-w-[560px]" role="img" aria-label="Continuously rotating cutaway of a three-phase electric motor">
@@ -76,13 +76,17 @@ export function CoverPage({ onEnter, leaving, onTransitionEnd }: CoverPageProps)
               key={objective.tag}
               type="button"
               onClick={() => onEnter(objective.target)}
-              className="group rounded-xl border border-white/[0.075] bg-white/[0.025] px-4 py-3 text-left transition-colors hover:border-white/20 hover:bg-white/[0.045]"
+              aria-label={objective.cta}
+              className="group rounded-xl border border-white/[0.075] bg-white/[0.025] px-4 py-3 text-left transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.045] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 focus-visible:outline-offset-2"
             >
               <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-neutral-400">
                 <Activity size={12} className="text-emerald-400" /> {objective.tag}
               </span>
               <span className="mt-1.5 block text-xs leading-relaxed text-neutral-500 group-hover:text-neutral-300">
                 {objective.points.join(' · ')}
+              </span>
+              <span className="mt-3 inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] text-neutral-300 transition-colors group-hover:text-cyan-300">
+                {objective.cta} <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
               </span>
             </button>
           ))}
