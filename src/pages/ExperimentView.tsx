@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Experiment, ExperimentContent, ObsRow } from '../data/types'
+import type { Experiment, ExperimentContent, MachineGroupId, ObsRow } from '../data/types'
 import { EXPERIMENT_CONTENT } from '../data/experimentContent'
 import { MACHINE_GROUPS } from '../data/groups'
 import { GROUPED_EXPERIMENTS } from '../data/experiments'
@@ -16,7 +16,7 @@ interface ExperimentViewProps {
   /** Active experiments in the same machine group (for prev/next). */
   siblings: Experiment[]
   onBack: () => void
-  onSelect: (id: string, groupId?: string) => void
+  onSelect: (id: string, groupId?: MachineGroupId) => void
 }
 
 /** One experiment's 5-slot spread with live observation tables. */
