@@ -233,28 +233,27 @@ export function FieldResistanceCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
     <svg viewBox="0 0 440 240" className={T} role="img" aria-label="Field resistance measurement circuit">
       <Lab x={16} y={30} t="220V DC" anchor="start" size={9} />
-      <line x1="24" y1="44" x2="426" y2="44" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="24" y1="208" x2="426" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="44" x2="360" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="208" x2="360" y2="208" stroke="currentColor" strokeWidth="1.5" />
       <DpstSwitch x={56} y1={44} y2={208} id="S1" />
       <FuseBox x={100} y={44} label="F" />
       <FuseBox x={100} y={208} label="NL" />
 
-      {/* series rheostat → A1 (If) → split: V1 branch ∥ field coil branch */}
+      {/* series rheostat → A1 (If) → split: V1 (center) ∥ field coil (right) */}
       <RheostatBox x={150} y={36} label="Rh" />
       <Junction x={300} y={44} />
-      <line x1="300" y1="44" x2="360" y2="44" stroke="currentColor" strokeWidth="1.5" />
       <line x1="360" y1="44" x2="360" y2="80" stroke="currentColor" strokeWidth="1.5" />
       <FieldCoilV x={360} y={80} />
       <line x1="360" y1="110" x2="360" y2="208" stroke="currentColor" strokeWidth="1.5" />
       <Junction x={360} y={208} />
 
-      {/* V1 across the field coil */}
-      <line x1="300" y1="44" x2="300" y2="139" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="300" y1="161" x2="300" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      {/* V1 across the field coil, centered on its branch */}
+      <line x1="300" y1="44" x2="300" y2="119" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="300" y1="141" x2="300" y2="208" stroke="currentColor" strokeWidth="1.5" />
       <Junction x={300} y={208} />
 
       <MeterBadge at={[240, 44]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[300, 150]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="left" />
+      <MeterBadge at={[300, 130]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="left" />
     </svg>
   )
 }
