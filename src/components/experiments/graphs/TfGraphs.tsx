@@ -35,7 +35,7 @@ export function TfLoadCurves() {
       <g transform="translate(0 116)">
         <Axes x="I2 (A) →" y="%Reg" h={90} />
         <line x1="36" y1="128" x2="336" y2="52" stroke="currentColor" strokeWidth="2" className="text-accent" />
-        <Mark x={240} y={84} label="≈ linear rise at UPF" />
+        <Mark x={240} y={84} label="~ linear rise at UPF" />
       </g>
     </svg>
   )

@@ -23,7 +23,12 @@ function load(key: string, rowCount: number): RawRow[] {
  * Editable observation rows persisted in localStorage per experiment part.
  * Students type real bench readings; computed columns and plots follow live.
  */
-export function useObservationRows(storageKey: string, rowCount: number, columns: TableColumn[]) {
+export function useObservationRows(
+  storageKey: string,
+  rowCount: number,
+  columns: TableColumn[],
+  crossRows?: Record<string, ObsRow[]>,
+) {
   const [rows, setRows] = useState<RawRow[]>(() => load(storageKey, rowCount))
 
   useEffect(() => {
@@ -72,7 +77,7 @@ export function useObservationRows(storageKey: string, rowCount: number, columns
     }
     for (const col of columns) {
       if (col.input || !col.compute) continue
-      const v = col.compute(row, completeSnapshot)
+      const v = col.compute(row, completeSnapshot, crossRows)
       if (v !== null) row[col.key] = v
     }
     return row

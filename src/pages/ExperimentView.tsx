@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Experiment, ExperimentContent, ObsRow } from '../data/types'
 import { EXPERIMENT_CONTENT } from '../data/experimentContent'
 import { MACHINE_GROUPS } from '../data/groups'
@@ -37,15 +37,21 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
   const navChip =
     'cursor-pointer rounded border border-line px-2 py-1.5 font-mono text-[11px] text-neutral-300 transition-colors duration-150 hover:border-accent hover:text-accent'
 
-  // Editable rows per part (each hook call is stable per experiment)
+  // Editable rows per part (each hook call is stable per experiment).
+  // Cross-part rows (e.g. Part C's Ra feeding Swinburne's Wc) ride a ref
+  // filled after render — fresh by the time any tab switch re-renders.
+  const crossRef = useRef<Record<string, ObsRow[]>>({})
   const rowsByPart: Record<string, ReturnType<typeof useObservationRows>> = {}
   for (const pid of partIds) {
     const content = module.parts[pid]
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    rowsByPart[pid] = useObservationRows(`emlab.obs.${experiment.id}.${pid}`, content.table.rowCount, content.table.columns)
+    rowsByPart[pid] = useObservationRows(`emlab.obs.${experiment.id}.${pid}`, content.table.rowCount, content.table.columns, crossRef.current)
   }
   const allRows: Record<string, ObsRow[]> = {}
   for (const pid of partIds) allRows[pid] = rowsByPart[pid].completeRows
+  useEffect(() => {
+    crossRef.current = allRows
+  })
 
   const content: ExperimentContent = module.parts[partId]
   const part = rowsByPart[partId]

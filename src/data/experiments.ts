@@ -29,6 +29,7 @@ export const EXPERIMENTS: Experiment[] = [
     parts: [
       { id: 'swinburne', label: "Part A: Swinburne's" },
       { id: 'brake', label: 'Part B: Brake Test' },
+      { id: 'ra', label: 'Part C: Armature Ra (V–I)' },
     ],
   },
   {

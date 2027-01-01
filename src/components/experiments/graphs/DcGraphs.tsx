@@ -54,8 +54,8 @@ export function EtaCurves() {
       <path d="M 36 190 C 100 120, 160 78, 230 84 C 280 90, 310 108, 336 122" fill="none" stroke="currentColor" strokeWidth="2" className="text-accent" />
       {/* motor curve */}
       <path d="M 36 190 C 100 130, 160 96, 230 102 C 280 108, 310 122, 336 134" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 4" className="text-neutral-300" />
-      <Mark x={230} y={84} label="gen peak ≈ 82%" />
-      <Mark x={230} y={102} label="motor peak ≈ 79%" dy={16} />
+      <Mark x={230} y={84} label="gen peak ~ 82%" />
+      <Mark x={230} y={102} label="motor peak ~ 79%" dy={16} />
       <text x="300" y="70" className="fill-accent font-mono text-[8px]">GEN</text>
       <text x="300" y="146" className="fill-neutral-300 font-mono text-[8px]">MOTOR</text>
     </svg>
