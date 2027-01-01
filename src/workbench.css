@@ -28,6 +28,23 @@
   transform-origin: 280px 91px;
   animation: rotor-turn 9s linear infinite;
 }
+.rotating-field {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: field-turn 7.5s linear infinite;
+}
+.stator-coil { animation: phase-energize 1.8s ease-in-out infinite; }
+.phase-0 { animation-delay: 0s; }
+.phase-1 { animation-delay: .6s; }
+.phase-2 { animation-delay: 1.2s; }
+@keyframes field-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes phase-energize {
+  0%, 100% { opacity: .42; filter: saturate(.7); }
+  35%, 55% { opacity: 1; filter: saturate(1.35) drop-shadow(0 0 4px currentColor); }
+}
 @keyframes rotor-turn {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -74,6 +91,8 @@
     transition-duration: .01ms !important;
   }
   .motor-rotor,
+  .rotating-field,
+  .stator-coil,
   .animate-view-in {
     animation: none !important;
   }
