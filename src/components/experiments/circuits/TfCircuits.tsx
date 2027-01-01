@@ -115,6 +115,7 @@ export function TfOcCircuit({ activeMeter, onMeter }: CircuitProps) {
             >
               <circle cx="186" cy="161" r="17" fill="transparent" stroke="none" />
               <circle cx="186" cy="161" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="186" cy="161" r="17" fill="transparent" stroke="none" />
               <circle cx="186" cy="161" r="12.5" strokeWidth="1.8" className={activeMeter === 'V1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={186} y={165} t="V" size={10} cls={activeMeter === 'V1' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={186} y={186} t="V1 (Vo)" size={9} cls={activeMeter === 'V1' ? 'fill-accent' : 'fill-neutral-400'} />
@@ -134,6 +135,7 @@ export function TfOcCircuit({ activeMeter, onMeter }: CircuitProps) {
             >
               <circle cx="200" cy="120" r="17" fill="transparent" stroke="none" />
               <circle cx="200" cy="120" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="200" cy="120" r="17" fill="transparent" stroke="none" />
               <circle cx="200" cy="120" r="12.5" strokeWidth="1.8" className={activeMeter === 'A1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={200} y={124} t="A" size={10} cls={activeMeter === 'A1' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={200} y={146} t="A1 (Io)" size={9} cls={activeMeter === 'A1' ? 'fill-accent' : 'fill-neutral-400'} />
@@ -272,6 +274,7 @@ export function TfLoadCircuit({ activeMeter, onMeter }: CircuitProps) {
             >
               <circle cx="408" cy="150" r="17" fill="transparent" stroke="none" />
               <circle cx="408" cy="150" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="408" cy="150" r="17" fill="transparent" stroke="none" />
               <circle cx="408" cy="150" r="12.5" strokeWidth="1.8" className={activeMeter === 'V2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={408} y={154} t="V" size={10} cls={activeMeter === 'V2' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={408} y={186} t="V2 (V2)" size={9} cls={activeMeter === 'V2' ? 'fill-accent' : 'fill-neutral-400'} />
@@ -291,6 +294,7 @@ export function TfLoadCircuit({ activeMeter, onMeter }: CircuitProps) {
             >
               <circle cx="430" cy="98" r="17" fill="transparent" stroke="none" />
               <circle cx="430" cy="98" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="430" cy="98" r="17" fill="transparent" stroke="none" />
               <circle cx="430" cy="98" r="12.5" strokeWidth="1.8" className={activeMeter === 'A2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={430} y={102} t="A" size={10} cls={activeMeter === 'A2' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={430} y={124} t="A2 (I2)" size={9} cls={activeMeter === 'A2' ? 'fill-accent' : 'fill-neutral-400'} />
