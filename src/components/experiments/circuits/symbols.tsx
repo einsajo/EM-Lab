@@ -52,19 +52,19 @@ export function FuseBox({ x, y, label }: { x: number; y: number; label: string }
   )
 }
 
-/** 3-Point starter block with L · F · A nodes along the bottom edge. */
-export function StarterBlock({ x, y, w = 88, h = 62 }: { x: number; y: number; w?: number; h?: number }) {
+/** 3-Point starter block with L · F · A nodes along the bottom edge.
+ *  Compact per lab-manual proportions (small box, terminals below). */
+export function StarterBlock({ x, y, w = 88, h = 34 }: { x: number; y: number; w?: number; h?: number }) {
   return (
     <g stroke="currentColor" fill="none" strokeWidth={SW}>
       <rect x={x} y={y} width={w} height={h} rx="2" />
-      <Lab x={x + w / 2} y={y + 16} t="3-POINT" size={7} />
-      <Lab x={x + w / 2} y={y + 27} t="STARTER" size={7} />
+      <Lab x={x + w / 2} y={y + 13} t="3-POINT STARTER" size={7} />
       <Junction x={x + 14} y={y + h} />
       <Junction x={x + w / 2} y={y + h} />
       <Junction x={x + w - 14} y={y + h} />
-      <Lab x={x + 14} y={y + h - 6} t="L" size={8} />
-      <Lab x={x + w / 2} y={y + h - 6} t="F" size={8} />
-      <Lab x={x + w - 20} y={y + h - 6} t="A" size={8} anchor="end" />
+      <Lab x={x + 14} y={y + h - 10} t="L" size={8} />
+      <Lab x={x + w / 2} y={y + h - 10} t="F" size={8} />
+      <Lab x={x + w - 20} y={y + h - 10} t="A" size={8} anchor="end" />
     </g>
   )
 }
@@ -104,6 +104,20 @@ export function FieldCoil({ x, y, label, labelY }: { x: number; y: number; label
         <path key={i} d={d} />
       ))}
       <Lab x={x + 15} y={labelY ?? y + 16} t={label} size={7} />
+    </g>
+  )
+}
+
+/** Vertical field coil (E1 top terminal label, E2 bottom), loops bulge right. */
+export function FieldCoilV({ x, y }: { x: number; y: number }) {
+  const loops = [0, 1, 2].map((i) => `M ${x} ${y + i * 10} a 5 5 0 0 1 0 10`)
+  return (
+    <g stroke="currentColor" fill="none" strokeWidth={SW}>
+      {loops.map((d, i) => (
+        <path key={i} d={d} />
+      ))}
+      <Lab x={x + 10} y={y + 4} t="E1" size={7} anchor="start" />
+      <Lab x={x + 10} y={y + 32} t="E2" size={7} anchor="start" />
     </g>
   )
 }

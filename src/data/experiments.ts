@@ -17,6 +17,7 @@ export const EXPERIMENTS: Experiment[] = [
     parts: [
       { id: 'occ', label: 'Part A: OCC' },
       { id: 'load', label: 'Part B: Load Test' },
+      { id: 'rsh', label: 'Part C: Field Rsh (V–I)' },
     ],
   },
   {

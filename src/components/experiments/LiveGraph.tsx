@@ -94,7 +94,7 @@ function Panel({
           {niceNum(t)}
         </text>
       ))}
-      <text x={W - 14} y={offsetY + OY + PH + 14} textAnchor="end" className="fill-neutral-400 font-mono text-[8px]">
+      <text x={W - 14} y={offsetY + OY + PH + 25} textAnchor="end" className="fill-neutral-400 font-mono text-[8px]">
         {xLabel}
       </text>
 
