@@ -18,11 +18,11 @@ export const DC3: ExperimentModule = {
       table: {
         rowCount: 6,
         columns: [
-          { key: 'i', header: 'A1 (I)', meterId: 'A1', input: true },
-          { key: 'v', header: 'V1 (V)', meterId: 'V1', input: true },
-          { key: 'n', header: 'N (RPM)', input: true },
-          { key: 's1', header: 'S1 (kg)', input: true },
-          { key: 's2', header: 'S2 (kg)', input: true },
+          { key: 'i', header: 'A1 (I)', meterId: 'A1', input: true, max: 13.6 }
+          { key: 'v', header: 'V1 (V)', meterId: 'V1', input: true, max: 242 }
+          { key: 'n', header: 'N (RPM)', input: true, max: 1800 }
+          { key: 's1', header: 'S1 (kg)', input: true, max: 20 }
+          { key: 's2', header: 'S2 (kg)', input: true, max: 20 }
           { key: 't', header: 'T (N·m)', compute: (r) => 0.15 * Math.abs(r.s1 - r.s2) * 9.81, fmt: 2 },
           { key: 'pin', header: 'Pin (W)', compute: (r) => r.v * r.i, fmt: 0 },
           { key: 'pout', header: 'Pout (W)', compute: (r) => (2 * Math.PI * r.n * (0.15 * Math.abs(r.s1 - r.s2) * 9.81)) / 60, fmt: 0 },
