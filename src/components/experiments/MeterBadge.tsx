@@ -18,13 +18,21 @@ export function MeterBadge({ at, id, label, active, onMeter, labelSide = 'right'
     <g
       transform={`translate(${at[0]} ${at[1]})`}
       onClick={() => onMeter(id)}
-      className="cursor-pointer"
+      className="cursor-pointer outline-none focus-visible:opacity-100"
       role="button"
+      tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          onMeter(id)
+        }
+      }}
       aria-label={`Meter ${id} (${label})`}
     >
+      <circle r="17" fill="transparent" stroke="none" />
       <circle
-        r="11"
-        strokeWidth="1.5"
+        r="12.5"
+        strokeWidth="1.8"
         className={`transition-colors duration-150 ${
           active ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'
         }`}
@@ -32,7 +40,7 @@ export function MeterBadge({ at, id, label, active, onMeter, labelSide = 'right'
       <text
         textAnchor="middle"
         dy="4"
-        className={`font-mono text-[10px] ${active ? 'fill-bench font-semibold' : 'fill-neutral-200'}`}
+        className={`font-mono text-[11px] ${active ? 'fill-bench font-semibold' : 'fill-neutral-200'}`}
       >
         {letter}
       </text>
@@ -40,7 +48,7 @@ export function MeterBadge({ at, id, label, active, onMeter, labelSide = 'right'
         x={labelSide === 'right' ? 16 : labelSide === 'left' ? -16 : 0}
         y={labelSide === 'bottom' ? 28 : labelSide === 'top' ? -16 : 4}
         textAnchor={labelSide === 'right' ? 'start' : labelSide === 'left' ? 'end' : 'middle'}
-        className={`font-mono text-[9px] transition-colors duration-150 ${
+        className={`font-mono text-[10px] transition-colors duration-150 ${
           active ? 'fill-accent' : 'fill-neutral-400'
         }`}
       >
