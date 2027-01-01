@@ -1,0 +1,70 @@
+/* Phase 1 workbench foundation — restrained, instrument-led colour. */
+:root {
+  --color-bench: #000000;
+  --color-panel: #0b0b0e;
+  --color-line: #222228;
+  --color-accent: #22d3ee;
+  --color-trap: #f59e0b;
+  --color-voltage: #22d3ee;
+  --color-current: #10b981;
+  --color-power: #a855f7;
+  --color-mechanical: #f59e0b;
+  --color-safety: #f43f5e;
+}
+
+.launch-screen {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(18 24 34 / 0.5), transparent 55%),
+    #000;
+}
+.launch-grid {
+  opacity: .34;
+  background-image: radial-gradient(circle, rgb(148 163 184 / .2) .7px, transparent .9px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, black 10%, transparent 78%);
+}
+.wave-line { stroke-dasharray: 900; stroke-dashoffset: 0; }
+.wave-one { animation: electrical-trace 7s linear infinite; }
+.wave-two { animation: electrical-trace 9s linear infinite reverse; }
+@keyframes electrical-trace {
+  0% { stroke-dashoffset: 900; opacity: .35; }
+  45%, 75% { opacity: .95; }
+  100% { stroke-dashoffset: 0; opacity: .35; }
+}
+@keyframes launch-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes launch-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-8px) scale(.985); }
+}
+.animate-launch-in { animation: launch-in 220ms ease-out both; }
+.animate-launch-out { animation: launch-out 220ms ease-in both; }
+
+.workbench {
+  background:
+    radial-gradient(ellipse at 50% -18%, rgb(34 211 238 / .035), transparent 48%),
+    #000;
+}
+.workbench section,
+.workbench article {
+  scroll-margin-top: 5.5rem;
+}
+.workbench button { -webkit-tap-highlight-color: transparent; }
+.workbench :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid rgb(34 211 238 / .8);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-launch-in,
+  .animate-launch-out {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .wave-one,
+  .wave-two,
+  .animate-view-in {
+    animation: none !important;
+  }
+}

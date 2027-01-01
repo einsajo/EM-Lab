@@ -1,106 +1,69 @@
+import { ArrowRight, Activity, Zap } from 'lucide-react'
 import { COVER_OBJECTIVES } from '../data/cover'
-import type { CoverObjective } from '../data/cover'
 import type { SectionId } from '../data/types'
 
 interface CoverPageProps {
-  /** Flip into the Workbench — optionally deep-linking a section. */
-  onFlip: (section?: SectionId) => void
-  /** True while the cover plays its flip-out animation. */
+  onEnter: (section?: SectionId) => void
   leaving: boolean
-  /** Fires when the flip-out animation completes. */
-  onFlipOutEnd: (e: React.AnimationEvent) => void
+  onTransitionEnd: (e: React.AnimationEvent) => void
 }
 
-const ACCENTS: Record<CoverObjective['accent'], { tag: string; border: string; hover: string; dot: string }> = {
-  lab: {
-    tag: 'text-cyan-800',
-    border: 'border-cyan-800/40',
-    hover: 'hover:border-cyan-800 hover:bg-cyan-800/5',
-    dot: 'bg-cyan-800',
-  },
-  placement: {
-    tag: 'text-amber-800',
-    border: 'border-amber-800/40',
-    hover: 'hover:border-amber-800 hover:bg-amber-800/5',
-    dot: 'bg-amber-800',
-  },
-}
-
-/**
- * Cover: yellowish aged record paper (unruled, no margins).
- * Front desk + marketing face: objectives route lab students to
- * Experiments and placement-interview prep to Machines.
- * A tap anywhere enters the Workbench.
- */
-export function CoverPage({ onFlip, leaving, onFlipOutEnd }: CoverPageProps) {
+export function CoverPage({ onEnter, leaving, onTransitionEnd }: CoverPageProps) {
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      aria-label="Enter the workbench"
-      onClick={() => onFlip()}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') onFlip()
-      }}
-      onAnimationEnd={onFlipOutEnd}
-      className={`cover-paper relative flex min-h-screen cursor-pointer flex-col items-center justify-center px-6 py-16 text-cream-ink focus:outline-none ${
-        leaving ? 'animate-flip-out' : 'animate-flip-in'
-      }`}
+    <main
+      className={`launch-screen relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 py-14 text-neutral-100 ${leaving ? 'animate-launch-out' : 'animate-launch-in'}`}
+      onAnimationEnd={onTransitionEnd}
     >
-      <div className="cover-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="launch-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center text-center">
+        <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-neutral-400">
+          <Zap size={12} className="text-cyan-300" />
+          B.TECH EEE · INTERACTIVE BENCH
+        </div>
 
-      <div className="relative w-full max-w-2xl text-center">
-        <p className="font-mono text-[10px] tracking-[0.35em] text-neutral-600 sm:text-[11px]">
-          B.TECH · EE / EEE / ECE
-        </p>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">
-          Electrical Machines Lab
-        </h1>
-        <p className="mt-3 font-mono text-sm tracking-[0.5em] text-neutral-700 sm:text-base">
-          HELPER
-        </p>
-        <div className="mx-auto mt-5 h-px w-24 bg-cream-ink/30" />
+        <div className="waveform-wrap mb-7 w-full max-w-[560px]" aria-label="Animated electrical waveform">
+          <svg viewBox="0 0 560 116" role="img" aria-hidden="true" className="h-auto w-full overflow-visible">
+            <defs>
+              <linearGradient id="wave-cyan" x1="0" x2="1"><stop stopColor="#22d3ee"/><stop offset="1" stopColor="#10b981"/></linearGradient>
+              <linearGradient id="wave-violet" x1="0" x2="1"><stop stopColor="#10b981"/><stop offset="1" stopColor="#a855f7"/></linearGradient>
+            </defs>
+            <path d="M0 58 H560" stroke="#25252d" strokeWidth="1" strokeDasharray="3 8"/>
+            <path className="wave-line wave-one" d="M0 58 C35 58 35 18 70 18 S105 98 140 98 S175 18 210 18 S245 98 280 98 S315 18 350 18 S385 98 420 98 S455 18 490 18 S525 58 560 58" fill="none" stroke="url(#wave-cyan)" strokeWidth="2.2" strokeLinecap="round"/>
+            <path className="wave-line wave-two" d="M0 58 C35 58 35 28 70 28 S105 88 140 88 S175 28 210 28 S245 88 280 88 S315 28 350 28 S385 88 420 88 S455 28 490 28 S525 58 560 58" fill="none" stroke="#a855f7" strokeWidth="1.2" strokeLinecap="round" opacity=".7"/>
+            <circle cx="280" cy="98" r="3" fill="#10b981"/>
+          </svg>
+        </div>
 
-        {/* Objectives — the front desk */}
-        <div className="mt-9 grid gap-3 sm:grid-cols-2">
-          {COVER_OBJECTIVES.map((obj) => {
-            const accent = ACCENTS[obj.accent]
-            return (
-              <button
-                key={obj.tag}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onFlip(obj.target)
-                }}
-                className={`group cursor-pointer rounded-lg border ${accent.border} bg-white/25 p-4 text-left backdrop-blur-[1px] transition-all duration-150 ${accent.hover} hover:-translate-y-0.5 hover:shadow-md`}
-              >
-                <p className={`font-mono text-[11px] font-semibold tracking-[0.22em] ${accent.tag}`}>
-                  {obj.tag}
-                </p>
-                <ul className="mt-2.5 space-y-1.5">
-                  {obj.points.map((point) => (
-                    <li key={point} className="flex gap-2 text-[12.5px] leading-snug text-neutral-700">
-                      <span className={`mt-1.5 h-1 w-1 shrink-0 rounded-full ${accent.dot}`} />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <span className={`mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] font-medium ${accent.tag}`}>
-                  {obj.cta}
-                  <svg width="13" height="10" viewBox="0 0 15 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                    <path d="M1 6 H13 M9 1.5 L13.5 6 L9 10.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </button>
-            )
-          })}
+        <h1 className="text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">EM-Lab</h1>
+        <p className="mt-3 max-w-lg text-sm leading-relaxed text-neutral-400 sm:text-base">
+          An interactive electrical machines laboratory companion.
+        </p>
+        <button
+          type="button"
+          onClick={() => onEnter()}
+          className="mt-9 inline-flex min-h-12 items-center gap-3 rounded-full border border-neutral-600 bg-white/[0.045] px-6 font-medium text-neutral-100 transition-all duration-200 hover:border-cyan-400/60 hover:bg-white/[0.075] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+        >
+          Enter Bench <ArrowRight size={16} />
+        </button>
+
+        <div className="mt-14 grid w-full max-w-xl gap-2 text-left sm:grid-cols-2">
+          {COVER_OBJECTIVES.map((objective) => (
+            <button
+              key={objective.tag}
+              type="button"
+              onClick={() => onEnter(objective.target)}
+              className="group rounded-xl border border-white/[0.075] bg-white/[0.025] px-4 py-3 text-left transition-colors hover:border-white/20 hover:bg-white/[0.045]"
+            >
+              <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-neutral-400">
+                <Activity size={12} className="text-emerald-400" /> {objective.tag}
+              </span>
+              <span className="mt-1.5 block text-xs leading-relaxed text-neutral-500 group-hover:text-neutral-300">
+                {objective.points.join(' · ')}
+              </span>
+            </button>
+          ))}
         </div>
       </div>
-
-      <p className="absolute bottom-9 left-1/2 -translate-x-1/2 animate-pulse whitespace-nowrap font-mono text-[10px] tracking-[0.18em] text-neutral-500">
-        TAP ANYWHERE TO ENTER THE WORKBENCH
-      </p>
-    </div>
+    </main>
   )
 }
