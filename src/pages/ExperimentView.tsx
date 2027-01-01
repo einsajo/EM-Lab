@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Experiment, ExperimentContent, ObsRow } from '../data/types'
 import { EXPERIMENT_CONTENT } from '../data/experimentContent'
+import { MACHINE_GROUPS } from '../data/groups'
 import { SubTabRail } from '../components/layout/SubTabRail'
 import { SpecsCard } from '../components/experiments/SpecsCard'
 import { CircuitTable } from '../components/experiments/CircuitTable'
@@ -11,14 +12,30 @@ import { useObservationRows } from '../lib/obsRows'
 
 interface ExperimentViewProps {
   experiment: Experiment
+  /** Active experiments in the same machine group (for prev/next). */
+  siblings: Experiment[]
   onBack: () => void
+  onSelect: (id: string) => void
 }
 
 /** One experiment's 5-slot spread with live observation tables. */
-export function ExperimentView({ experiment, onBack }: ExperimentViewProps) {
+export function ExperimentView({ experiment, siblings, onBack, onSelect }: ExperimentViewProps) {
   const module = EXPERIMENT_CONTENT[experiment.id]
   const partIds = experiment.parts?.map((p) => p.id) ?? ['main']
   const [partId, setPartId] = useState(partIds[0])
+
+  // Fresh mount per experiment (panel keys by id) → start at the top
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
+  const idx = siblings.findIndex((e) => e.id === experiment.id)
+  const prev = idx > 0 ? siblings[idx - 1] : null
+  const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null
+  const groupTitle = MACHINE_GROUPS.find((g) => g.id === experiment.machineGroup)?.title ?? ''
+
+  const navChip =
+    'cursor-pointer rounded border border-line px-2 py-1.5 font-mono text-[11px] text-neutral-300 transition-colors duration-150 hover:border-accent hover:text-accent'
 
   // Editable rows per part (each hook call is stable per experiment)
   const rowsByPart: Record<string, ReturnType<typeof useObservationRows>> = {}
@@ -41,14 +58,37 @@ export function ExperimentView({ experiment, onBack }: ExperimentViewProps) {
     <div className="animate-view-in mt-4 space-y-7">
       {/* header */}
       <div>
-        <button
-          type="button"
-          onClick={onBack}
-          className="cursor-pointer font-mono text-[11px] text-neutral-400 transition-colors duration-150 hover:text-accent"
-        >
-          ‹ EXPERIMENTS
-        </button>
-        <h2 className="mt-1.5 text-lg font-semibold leading-snug text-neutral-100">
+        <div className="flex items-center justify-between gap-2">
+          <button type="button" onClick={onBack} className={navChip}>
+            ‹ ALL EXPERIMENTS
+          </button>
+          <div className="flex gap-1.5">
+            {prev && (
+              <button
+                type="button"
+                aria-label={`Previous experiment: ${prev.title}`}
+                onClick={() => onSelect(prev.id)}
+                className={navChip}
+              >
+                ‹ {prev.sNo}
+              </button>
+            )}
+            {next && (
+              <button
+                type="button"
+                aria-label={`Next experiment: ${next.title}`}
+                onClick={() => onSelect(next.id)}
+                className={navChip}
+              >
+                {next.sNo} ›
+              </button>
+            )}
+          </div>
+        </div>
+        <p className="mt-3 font-mono text-[10px] tracking-[0.2em] text-neutral-500">
+          {groupTitle.toUpperCase()} · {idx + 1} OF {siblings.length}
+        </p>
+        <h2 className="mt-1 text-lg font-semibold leading-snug text-neutral-100">
           <span className="mr-2 font-mono text-sm text-neutral-500">{experiment.sNo}.</span>
           {experiment.title}
         </h2>
@@ -171,6 +211,41 @@ export function ExperimentView({ experiment, onBack }: ExperimentViewProps) {
             </ul>
           }
         />
+
+        {/* next experiment / back to list */}
+        {next ? (
+          <button
+            type="button"
+            onClick={() => onSelect(next.id)}
+            className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-line bg-panel px-4 py-3 text-left transition-colors duration-150 hover:border-accent"
+          >
+            <span className="flex-1">
+              <span className="block font-mono text-[10px] tracking-[0.2em] text-neutral-500">
+                NEXT EXPERIMENT
+              </span>
+              <span className="mt-0.5 block text-sm leading-snug text-neutral-100">
+                {next.sNo}. {next.title}
+              </span>
+            </span>
+            <span className="font-mono text-sm text-accent">›</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={onBack}
+            className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-line bg-panel px-4 py-3 text-left transition-colors duration-150 hover:border-accent"
+          >
+            <span className="flex-1">
+              <span className="block font-mono text-[10px] tracking-[0.2em] text-neutral-500">
+                LAST IN {groupTitle.toUpperCase()}
+              </span>
+              <span className="mt-0.5 block text-sm leading-snug text-neutral-100">
+                Back to all experiments
+              </span>
+            </span>
+            <span className="font-mono text-sm text-accent">‹</span>
+          </button>
+        )}
       </div>
     </div>
   )

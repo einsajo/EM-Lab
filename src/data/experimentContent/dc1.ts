@@ -1,6 +1,13 @@
-import type { ExperimentModule } from '../types'
+import type { ExperimentModule, ObsRow } from '../types'
 
 const round = (v: number, p = 100): number => Math.round(v * p) / p
+
+/** Mean of per-row V/If, ignoring zero-current rows. */
+const avgRsh = (rows: ObsRow[]): number | null => {
+  const ok = rows.filter((r) => r.if > 0)
+  if (!ok.length) return null
+  return ok.reduce((s, r) => s + r.v / r.if, 0) / ok.length
+}
 
 /** DC-1: OCC and Load Test on Self-Excited DC Shunt Generator. */
 export const DC1: ExperimentModule = {
@@ -118,6 +125,59 @@ export const DC1: ExperimentModule = {
           { x: 'il', xLabel: 'IL (A)', series: [
             { key: 'vt', label: 'Vt (external)' },
             { key: 'eg', label: 'Eg (internal)' },
+          ] },
+        ],
+      },
+    },
+    rsh: {
+      specs: {
+        nameplate: [{ label: 'SHUNT FIELD', value: '220 V · Rsh ≈ 220 Ω · If ≈ 1 A' }],
+        measureFirst: [{ label: 'Rheostat', value: 'start at MAX resistance' }],
+        stopLimit: 'Do not exceed rated field current (~1 A) — the winding overheats fast at low resistance',
+      },
+      circuitId: 'field-resistance',
+      table: {
+        rowCount: 4,
+        columns: [
+          { key: 'if', header: 'A1 (If) [A]', meterId: 'A1', input: true },
+          { key: 'v', header: 'V1 (V) [V]', meterId: 'V1', input: true },
+          { key: 'rsh', header: 'Rsh = V/If [Ω]', compute: (r) => (r.if === 0 ? null : r.v / r.if), fmt: 1 },
+        ],
+      },
+      procedure: [
+        { bench: 'Keep the rheostat at maximum resistance, then close S1.', why: 'Maximum resistance limits the first current rush into the winding.' },
+        { bench: 'Cut resistance out slowly and note A1 and V1 together at each step.', why: 'Only simultaneous V–I pairs give a valid ratio.' },
+        { bench: 'Take 3–4 readings up to rated field current (~1 A).', why: 'More readings spread out random meter error.' },
+        { bench: 'Compute Rsh = V/If for each row and average.', why: 'Averaging cancels meter and contact errors.' },
+      ],
+      calculations: {
+        items: [
+          { formula: 'Rsh = V / If (last row)', compute: ({ rows }) => rows.length && rows[rows.length - 1].if > 0 ? `= ${round(rows[rows.length - 1].v / rows[rows.length - 1].if)} Ω` : null },
+          { formula: 'Rsh (average of rows)', compute: ({ rows }) => {
+              const a = avgRsh(rows)
+              return a !== null ? `= ${round(a)} Ω` : null
+            } },
+          { formula: 'Rated If ≈ 220 / Rsh', compute: ({ rows }) => {
+              const a = avgRsh(rows)
+              return a !== null && a > 0 ? `≈ ${round(220 / a, 1000)} A` : null
+            } },
+        ],
+        why: [
+          'The winding is a fixed resistor — V/If should come out nearly the same at every step.',
+          'If Rsh climbs across readings, the winding is heating up; work fast and average.',
+          'You need this Rsh for the OCC run — the field circuit total must stay below the critical resistance.',
+        ],
+      },
+      graph: {
+        id: 'rsh-v-if',
+        title: 'V vs If — slope is Rsh',
+        why: [
+          'Points should fall on a straight line through the origin — its slope is the field resistance.',
+          'A line that bends upward means the winding warmed during the run.',
+        ],
+        live: [
+          { x: 'if', xLabel: 'If (A)', series: [
+            { key: 'v', label: 'V (V)' },
           ] },
         ],
       },
