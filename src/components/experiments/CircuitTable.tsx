@@ -41,7 +41,11 @@ export function CircuitTable({ circuitId, table, rows, onCell, onAddRow, onReset
       </div>
 
       <div className="rounded-xl border border-line bg-panel p-3 shadow-[0_12px_32px_rgb(0_0_0/0.18)] sm:p-4">
-        <Circuit activeMeter={activeMeter} onMeter={toggleMeter} />
+        <div className="mt-1 overflow-x-auto overscroll-x-contain rounded-lg border border-line/70 bg-bench/35 px-2 py-3 sm:px-4">
+          <div className="mx-auto w-full min-w-[520px] max-w-[680px]">
+            <Circuit activeMeter={activeMeter} onMeter={toggleMeter} />
+          </div>
+        </div>
 
         <div className="mt-4 overflow-x-auto rounded-lg border border-line/80">
           <table className="w-full min-w-max border-collapse text-left">
