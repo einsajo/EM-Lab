@@ -5,7 +5,7 @@ import {
   ShaftCouple, FieldCoil, FieldCoilV, RheostatBox, RheostatBoxV, BrakeSet, LoadBank,
 } from './symbols'
 
-const T = 'w-full text-neutral-200'
+const T = 'mx-auto block h-auto w-full min-w-[520px] max-w-[680px] text-neutral-100 [shape-rendering:geometricPrecision]'
 
 /** DC-1A: OCC of self-excited DC shunt generator (lab-manual topology:
  *  supply line ends at the starter; gen bus feeds field branch ∥ V leg). */

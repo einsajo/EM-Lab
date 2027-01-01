@@ -1,7 +1,7 @@
 import type { CircuitProps } from './shared'
 import { Junction, Lab, DpstSwitch, FuseBox, VariacCoil, CoreTransformer, TankLoad, WattGauge } from './symbols'
 
-const T = 'w-full text-neutral-200'
+const T = 'mx-auto block h-auto w-full min-w-[520px] max-w-[680px] text-neutral-100 [shape-rendering:geometricPrecision]'
 
 interface WattBadgeProps {
   id: string
