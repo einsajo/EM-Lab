@@ -49,6 +49,7 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
   }
   const allRows: Record<string, ObsRow[]> = {}
   for (const pid of partIds) allRows[pid] = rowsByPart[pid].completeRows
+  const hasInvalidData = partIds.some((pid) => rowsByPart[pid].hasInvalidRows)
   useEffect(() => {
     crossRef.current = allRows
   })
@@ -125,6 +126,7 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
           onReset={part.reset}
           completeRows={part.completeRows}
           computedByIndex={part.computedByIndex}
+          validationByIndex={part.validationByIndex}
         />
 
         {/* Slot 3 — procedure */}
@@ -157,8 +159,13 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
           tag="4 · CALCULATIONS"
           bench={
             <div className="space-y-2">
+              {hasInvalidData && (
+                <p className="rounded-lg border border-rose-500/30 bg-rose-500/[0.06] px-3 py-2 font-mono text-[10px] leading-relaxed text-rose-200" role="alert">
+                  Calculations paused — correct the highlighted table readings before using these results.
+                </p>
+              )}
               {calcGraph.calculations.items.map((item, i) => {
-                const live = item.compute ? item.compute(calcCtx) : null
+                const live = !hasInvalidData && item.compute ? item.compute(calcCtx) : null
                 return (
                   <div key={i} className="rounded-lg border border-line bg-bench px-3 py-2">
                     <code className="block font-mono text-[12px] leading-snug text-neutral-100">{item.formula}</code>
@@ -166,7 +173,7 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
                   </div>
                 )
               })}
-              {part.completeRows.length === 0 && (
+              {part.completeRows.length === 0 && !hasInvalidData && (
                 <p className="font-mono text-[10px] text-neutral-600">
                   Results appear here from your table readings.
                 </p>
@@ -193,7 +200,11 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
               <p className="mb-1 font-mono text-[10px] tracking-[0.15em] text-neutral-500">
                 {calcGraph.graph.title.toUpperCase()}
               </p>
-              {ParamGraph ? (
+              {hasInvalidData ? (
+                <div className="grid min-h-40 place-items-center rounded-md border border-dashed border-rose-500/30 px-4">
+                  <p className="text-center font-mono text-[10px] leading-relaxed text-rose-200">Graph paused while table readings contain errors. Correct the highlighted values to restore it.</p>
+                </div>
+              ) : ParamGraph ? (
                 <ParamGraph allRows={allRows} />
               ) : calcGraph.graph.live ? (
                 <LiveGraph live={calcGraph.graph.live} rows={part.completeRows} />
