@@ -10,9 +10,9 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-bench: #0f1216;
-  --color-panel: #161a20;
-  --color-line: #262c36;
+  --color-bench: #151b22;
+  --color-panel: #1d2630;
+  --color-line: #354250;
   /* Aged-paper yellow — the cover's tone, used for active selection. */
   --color-accent: #e9d8a6;
   --color-trap: #f59e0b;
@@ -27,6 +27,18 @@
   }
   body {
     @apply bg-bench font-sans text-neutral-200 antialiased;
+  }
+}
+
+/* Workbench-only contrast tuning: the cream cover keeps its original palette. */
+@layer utilities {
+  .workbench .text-neutral-700 { color: #8290a0; }
+  .workbench .text-neutral-600 { color: #929eac; }
+  .workbench .text-neutral-500 { color: #aab5c1; }
+  .workbench .text-neutral-400 { color: #c3ccd6; }
+  .workbench :is(button, input, [tabindex]):focus-visible {
+    outline: 2px solid rgb(142 217 232 / 0.85);
+    outline-offset: 3px;
   }
 }
 

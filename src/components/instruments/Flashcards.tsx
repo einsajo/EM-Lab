@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import type { Flashcard } from '../../data/types'
 
 const FACE =
-  'rounded-lg border bg-gradient-to-br from-[#1b1b1b] via-[#0d0d0d] to-black shadow-[0_16px_40px_rgb(0_0_0/0.65)]'
+  'rounded-xl border bg-gradient-to-br from-[#26313d] via-[#1d2732] to-[#151c24] shadow-[0_16px_36px_rgb(0_0_0/0.34)]'
 
 function DeckCard({ card, flipped, onFlip }: { card: Flashcard; flipped: boolean; onFlip: () => void }) {
   const border = card.trap ? 'border-trap/70' : 'border-line'
@@ -18,7 +18,7 @@ function DeckCard({ card, flipped, onFlip }: { card: Flashcard; flipped: boolean
         <div className={`flip-face flex flex-col p-4 ${FACE} ${border}`}>
           <span className="font-mono text-[10px] text-accent">Q</span>
           <p className="mt-2 text-[15px] leading-snug text-neutral-100">{card.q}</p>
-          <span className="mt-auto font-mono text-[9px] text-neutral-600">TAP TO FLIP · SWIPE OR ARROWS FOR NEXT</span>
+          <span className="mt-auto font-mono text-[9px] text-neutral-400">TAP TO FLIP · SWIPE OR ARROWS FOR NEXT</span>
         </div>
         {/* back — answer + formula */}
         <div
@@ -102,10 +102,10 @@ export function FlashcardDeck({ cards }: { cards: Flashcard[] }) {
       >
         {/* cards peeking behind the top of the deck */}
         {index + 2 < cards.length && (
-          <div className="absolute inset-0 translate-y-3 scale-[0.94] rounded-lg border border-line/70 bg-gradient-to-br from-[#101010] to-black" />
+          <div className="absolute inset-0 translate-y-3 scale-[0.94] rounded-lg border border-line/70 bg-gradient-to-br from-[#202a35] to-[#151c24]" />
         )}
         {index + 1 < cards.length && (
-          <div className="absolute inset-0 translate-y-1.5 scale-[0.97] rounded-lg border border-line bg-gradient-to-br from-[#141414] to-black" />
+          <div className="absolute inset-0 translate-y-1.5 scale-[0.97] rounded-lg border border-line bg-gradient-to-br from-[#25313d] to-[#19222c]" />
         )}
         <DeckCard key={index} card={cards[index]} flipped={flipped} onFlip={() => setFlipped((f) => !f)} />
       </div>

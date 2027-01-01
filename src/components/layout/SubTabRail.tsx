@@ -14,7 +14,7 @@ export function SubTabRail<T extends string>({ items, active, onSelect, ariaLabe
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className="scrollbar-none -mx-3 flex gap-1.5 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0"
+      className="scrollbar-none -mx-3 flex gap-2 overflow-x-auto px-3 pb-2 sm:mx-0 sm:px-0"
     >
       {items.map((item) => {
         const isActive = item.id === active
@@ -26,10 +26,10 @@ export function SubTabRail<T extends string>({ items, active, onSelect, ariaLabe
             aria-selected={isActive}
             onClick={() => onSelect(item.id)}
             className={[
-              'shrink-0 cursor-pointer rounded-md border px-3 py-1.5 font-mono text-xs whitespace-nowrap transition-colors duration-150',
+              'shrink-0 cursor-pointer rounded-lg border px-3.5 py-2 font-mono text-xs font-medium whitespace-nowrap transition-colors duration-150',
               isActive
-                ? 'border-accent text-accent'
-                : 'border-line text-neutral-400 hover:border-neutral-500 hover:text-neutral-200',
+                ? 'border-accent bg-accent/10 text-accent shadow-[inset_0_0_0_1px_rgb(233_216_166/0.12)]'
+                : 'border-line bg-white/[0.025] text-neutral-300 hover:border-neutral-400 hover:bg-white/[0.05] hover:text-white',
             ].join(' ')}
           >
             {item.label}
