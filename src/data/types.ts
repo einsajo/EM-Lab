@@ -138,8 +138,10 @@ export interface TableColumn {
   /** true → student types the reading; false/absent → computed. */
   input?: boolean
   /** Live computation from a complete row (null when not computable).
-   *  `allRows` = every complete row (e.g. %Reg needs the no-load row). */
-  compute?: (row: ObsRow, allRows: ObsRow[]) => number | null
+   *  `ownRows` = every complete row in this table (e.g. %Reg needs the
+   *  no-load row); `crossRows` = complete rows of sibling parts, keyed
+   *  by part id (e.g. Swinburne's Wc needs Part C's Ra). */
+  compute?: (row: ObsRow, ownRows: ObsRow[], crossRows?: Record<string, ObsRow[]>) => number | null
   /** Decimal places for computed display (default 1). */
   fmt?: number
 }

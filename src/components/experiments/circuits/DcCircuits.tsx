@@ -152,11 +152,11 @@ export function SwinburneCircuit({ activeMeter, onMeter }: CircuitProps) {
       <FuseBox x={100} y={44} label="F" />
       <FuseBox x={100} y={208} label="NL" />
 
-      {/* V1 across supply */}
-      <Junction x={136} y={44} />
-      <line x1="136" y1="44" x2="136" y2="139" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="136" y1="161" x2="136" y2="208" stroke="currentColor" strokeWidth="1.5" />
-      <Junction x={136} y={208} />
+      {/* V1 across supply, tapped after A1 as in the manual */}
+      <Junction x={160} y={44} />
+      <line x1="160" y1="44" x2="160" y2="139" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="160" y1="161" x2="160" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={160} y={208} />
 
       {/* 3-point starter at rail level; A runs to the M top brush,
           F drops as one vertical branch with A2 (Ish) inline */}
@@ -175,8 +175,8 @@ export function SwinburneCircuit({ activeMeter, onMeter }: CircuitProps) {
       <line x1="304" y1="157" x2="304" y2="208" stroke="currentColor" strokeWidth="1.5" />
       <Junction x={304} y={208} />
 
-      <MeterBadge at={[152, 44]} id="A1" label="Io" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[136, 150]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="left" />
+      <MeterBadge at={[136, 44]} id="A1" label="Io" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[160, 150]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="left" />
       <MeterBadge at={[206, 194]} id="A2" label="Ish" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="right" />
     </svg>
   )
@@ -255,6 +255,37 @@ export function FieldResistanceCircuit({ activeMeter, onMeter }: CircuitProps) {
       <Junction x={300} y={208} />
 
       <MeterBadge at={[240, 44]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
+      <MeterBadge at={[300, 130]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="left" />
+    </svg>
+  )
+}
+
+/** DC-2C: Armature resistance by the V–I method at 24 V DC
+ *  (same layout as the field-resistance circuit, armature in the right branch). */
+export function ArmResistanceCircuit({ activeMeter, onMeter }: CircuitProps) {
+  return (
+    <svg viewBox="0 0 440 240" className={T} role="img" aria-label="Armature resistance measurement circuit">
+      <Lab x={16} y={30} t="24V DC" anchor="start" size={9} />
+      <line x1="24" y1="44" x2="360" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="208" x2="360" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <DpstSwitch x={56} y1={44} y2={208} id="S1" />
+      <FuseBox x={100} y={44} label="F" />
+      <FuseBox x={100} y={208} label="NL" />
+
+      {/* series rheostat → A1 (Ia) → split: V1 (center) ∥ armature (right) */}
+      <RheostatBox x={150} y={36} label="Rh" />
+      <Junction x={300} y={44} />
+      <line x1="360" y1="44" x2="360" y2="91" stroke="currentColor" strokeWidth="1.5" />
+      <Armature cx={360} cy={124} letter="G" />
+      <line x1="360" y1="157" x2="360" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={360} y={208} />
+
+      {/* V1 across the armature, centered on its branch */}
+      <line x1="300" y1="44" x2="300" y2="119" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="300" y1="141" x2="300" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={300} y={208} />
+
+      <MeterBadge at={[240, 44]} id="A1" label="Ia" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
       <MeterBadge at={[300, 130]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="left" />
     </svg>
   )
