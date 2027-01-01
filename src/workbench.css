@@ -58,11 +58,13 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-launch-in,
-  .animate-launch-out,
+  .animate-launch-out {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
   .wave-one,
   .wave-two,
   .animate-view-in {
     animation: none !important;
-    transition-duration: .01ms !important;
   }
 }
