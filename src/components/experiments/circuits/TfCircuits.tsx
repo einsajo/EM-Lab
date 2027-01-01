@@ -79,12 +79,12 @@ export function TfOcCircuit({ activeMeter, onMeter }: CircuitProps) {
             <Junction x={186} y={200} />
             <line x1="214" y1="120" x2="227" y2="120" stroke="currentColor" strokeWidth="1.5" />
             <line x1="269" y1="120" x2="334" y2="120" stroke="currentColor" strokeWidth="1.5" />
-            <CoreTransformer cx={360} cy={120} primary="LV" />
-            <line x1="334" y1="142" x2="334" y2="200" stroke="currentColor" strokeWidth="1.5" />
+            <CoreTransformer cx={360} cy={142} primary="LV" />
+            <line x1="334" y1="153" x2="334" y2="200" stroke="currentColor" strokeWidth="1.5" />
             <Junction x={334} y={200} />
-            {/* HV open stubs */}
-            <line x1="386" y1="98" x2="386" y2="84" stroke="currentColor" strokeWidth="1.5" />
-            <line x1="386" y1="142" x2="386" y2="156" stroke="currentColor" strokeWidth="1.5" />
+            {/* HV open stubs at its terminals */}
+            <line x1="386" y1="120" x2="386" y2="106" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="386" y1="175" x2="386" y2="189" stroke="currentColor" strokeWidth="1.5" />
             <Lab x={396} y={124} t="HV·OPEN" anchor="start" size={8} />
             {/* meter badges */}
             <g onClick={() => onMeter('V1')} className="cursor-pointer" role="button" aria-label="Meter V1 (Vo)">
@@ -122,11 +122,11 @@ export function TfScCircuit({ activeMeter, onMeter }: CircuitProps) {
             <Junction x={186} y={200} />
             <line x1="214" y1="120" x2="227" y2="120" stroke="currentColor" strokeWidth="1.5" />
             <line x1="269" y1="120" x2="334" y2="120" stroke="currentColor" strokeWidth="1.5" />
-            <CoreTransformer cx={360} cy={120} primary="HV" />
-            <line x1="334" y1="142" x2="334" y2="200" stroke="currentColor" strokeWidth="1.5" />
+            <CoreTransformer cx={360} cy={142} primary="HV" />
+            <line x1="334" y1="175" x2="334" y2="200" stroke="currentColor" strokeWidth="1.5" />
             <Junction x={334} y={200} />
             {/* LV dead short: thick bold bar across the LV terminals */}
-            <path d="M 386 98 L 398 98 L 398 142 L 386 142" stroke="currentColor" strokeWidth="3" fill="none" />
+            <path d="M 386 120 L 398 120 L 398 153 L 386 153" stroke="currentColor" strokeWidth="3" fill="none" />
             <Lab x={398} y={176} t="SHORT" size={8} cls="fill-trap" />
             <g onClick={() => onMeter('V2')} className="cursor-pointer" role="button" aria-label="Meter V2 (Vsc)">
               <circle cx="186" cy="161" r="11" strokeWidth="1.5" className={activeMeter === 'V2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
@@ -162,19 +162,20 @@ export function TfLoadCircuit({ activeMeter, onMeter }: CircuitProps) {
             <line x1="186" y1="172" x2="186" y2="200" stroke="currentColor" strokeWidth="1.5" />
             <Junction x={186} y={200} />
             <line x1="214" y1="120" x2="227" y2="120" stroke="currentColor" strokeWidth="1.5" />
-            <line x1="269" y1="120" x2="314" y2="120" stroke="currentColor" strokeWidth="1.5" />
-            <CoreTransformer cx={340} cy={120} primary="HV" />
-            <line x1="314" y1="142" x2="314" y2="200" stroke="currentColor" strokeWidth="1.5" />
-            <Junction x={314} y={200} />
+            <line x1="269" y1="120" x2="330" y2="120" stroke="currentColor" strokeWidth="1.5" />
+            <CoreTransformer cx={356} cy={142} primary="HV" />
+            <line x1="330" y1="175" x2="330" y2="200" stroke="currentColor" strokeWidth="1.5" />
+            <Junction x={330} y={200} />
 
-            {/* secondary loop: LV top → A2 → S2 → tank plate, LV bottom → return line */}
-            <line x1="366" y1="98" x2="419" y2="98" stroke="currentColor" strokeWidth="1.5" />
+            {/* secondary loop: LV top terminal → top line → A2 → S2 → tank plate, LV bottom → return line */}
+            <line x1="382" y1="98" x2="382" y2="120" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="382" y1="98" x2="419" y2="98" stroke="currentColor" strokeWidth="1.5" />
             <Junction x={408} y={98} />
             <line x1="408" y1="98" x2="408" y2="139" stroke="currentColor" strokeWidth="1.5" />
             <line x1="408" y1="161" x2="408" y2="190" stroke="currentColor" strokeWidth="1.5" />
             <Junction x={408} y={190} />
-            <line x1="366" y1="142" x2="366" y2="190" stroke="currentColor" strokeWidth="1.5" />
-            <line x1="366" y1="190" x2="453" y2="190" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="382" y1="153" x2="382" y2="190" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="382" y1="190" x2="453" y2="190" stroke="currentColor" strokeWidth="1.5" />
 
             {/* A2 (I2) inline, then SPST S2 to the live tank plate */}
             <line x1="441" y1="98" x2="455" y2="98" stroke="currentColor" strokeWidth="1.5" />

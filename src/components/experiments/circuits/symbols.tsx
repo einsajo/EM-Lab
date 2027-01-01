@@ -205,9 +205,12 @@ export function BrakeSet({ cx, cy }: { cx: number; cy: number }) {
 export function VariacCoil({ x, yTop, yBottom }: { x: number; yTop: number; yBottom: number }) {
   const h = yBottom - yTop
   const mid = (yTop + yBottom) / 2
+  const loops = Array.from({ length: Math.max(3, Math.round(h / 16)) }, (_, i) => `M ${x} ${yTop + i * 16} a 8 8 0 0 1 0 16`)
   return (
     <g stroke="currentColor" fill="none" strokeWidth={SW}>
-      <path d={`M ${x} ${yTop} a 7 7 0 0 1 0 14 a 7 7 0 0 1 0 14 a 7 7 0 0 1 0 14 a 7 7 0 0 1 0 14 a 7 7 0 0 1 0 ${h - 56}`} />
+      {loops.map((d, i) => (
+        <path key={i} d={d} />
+      ))}
       {/* slider E: arrow points into the coil, as in the manual */}
       <line x1={x + 24} y1={mid + 4} x2={x + 7} y2={mid} />
       <path d={`M ${x + 7} ${mid} l 7.5 -0.7 l -2.2 -6.2 Z`} fill="currentColor" stroke="none" />
@@ -240,8 +243,8 @@ export function CoreTransformer({ cx, cy, primary }: { cx: number; cy: number; p
       <line x1={cx - 6} y1={cy - 34} x2={cx - 6} y2={cy + 34} strokeWidth="1.6" />
       <line x1={cx} y1={cy - 34} x2={cx} y2={cy + 34} strokeWidth="1.6" />
       <line x1={cx + 6} y1={cy - 34} x2={cx + 6} y2={cy + 34} strokeWidth="1.6" />
-      <Lab x={cx - 40} y={cy + 44} t={leftLabel} size={8} anchor="end" />
-      <Lab x={cx + 40} y={cy + 44} t={rightLabel} size={8} anchor="start" />
+      <Lab x={cx - 40} y={cy - 28} t={leftLabel} size={8} anchor="end" />
+      <Lab x={cx + 40} y={cy - 28} t={rightLabel} size={8} anchor="start" />
     </g>
   )
 }
