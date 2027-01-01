@@ -21,16 +21,36 @@ export function CoverPage({ onEnter, leaving, onTransitionEnd }: CoverPageProps)
           B.TECH EEE · INTERACTIVE BENCH
         </div>
 
-        <div className="waveform-wrap mb-7 w-full max-w-[560px]" aria-label="Animated electrical waveform">
-          <svg viewBox="0 0 560 116" role="img" aria-hidden="true" className="h-auto w-full overflow-visible">
+        <div className="motor-visual mb-7 w-full max-w-[560px]" role="img" aria-label="Continuously rotating cutaway of a three-phase electric motor">
+          <svg viewBox="0 0 560 190" className="h-auto w-full" aria-hidden="true">
             <defs>
-              <linearGradient id="wave-cyan" x1="0" x2="1"><stop stopColor="#22d3ee"/><stop offset="1" stopColor="#10b981"/></linearGradient>
-              <linearGradient id="wave-violet" x1="0" x2="1"><stop stopColor="#10b981"/><stop offset="1" stopColor="#a855f7"/></linearGradient>
+              <radialGradient id="motor-housing"><stop offset="0" stopColor="#17212a"/><stop offset="1" stopColor="#080a0e"/></radialGradient>
+              <linearGradient id="phase-u" x1="0" x2="1"><stop stopColor="#22d3ee"/><stop offset="1" stopColor="#0e7490"/></linearGradient>
+              <linearGradient id="phase-v" x1="0" x2="1"><stop stopColor="#10b981"/><stop offset="1" stopColor="#047857"/></linearGradient>
+              <linearGradient id="phase-w" x1="0" x2="1"><stop stopColor="#a78bfa"/><stop offset="1" stopColor="#6d28d9"/></linearGradient>
             </defs>
-            <path d="M0 58 H560" stroke="#25252d" strokeWidth="1" strokeDasharray="3 8"/>
-            <path className="wave-line wave-one" d="M0 58 C35 58 35 18 70 18 S105 98 140 98 S175 18 210 18 S245 98 280 98 S315 18 350 18 S385 98 420 98 S455 18 490 18 S525 58 560 58" fill="none" stroke="url(#wave-cyan)" strokeWidth="2.2" strokeLinecap="round"/>
-            <path className="wave-line wave-two" d="M0 58 C35 58 35 28 70 28 S105 88 140 88 S175 28 210 28 S245 88 280 88 S315 28 350 28 S385 88 420 88 S455 28 490 28 S525 58 560 58" fill="none" stroke="#a855f7" strokeWidth="1.2" strokeLinecap="round" opacity=".7"/>
-            <circle cx="280" cy="98" r="3" fill="#10b981"/>
+            <g transform="translate(280 91)">
+              <circle r="77" fill="url(#motor-housing)" stroke="#475569" strokeWidth="2"/>
+              <circle r="66" fill="none" stroke="#64748b" strokeWidth="5" strokeDasharray="2 5" opacity=".65"/>
+              <circle r="53" fill="none" stroke="#334155" strokeWidth="1.5"/>
+              {Array.from({length:12},(_,i)=><g key={i} transform={`rotate(${i*30})`}><rect x="-7" y="-77" width="14" height="18" rx="3" fill={i%3===0?'url(#phase-u)':i%3===1?'url(#phase-v)':'url(#phase-w)'} opacity=".88"/><path d="M0 -57 V-49" stroke="#94a3b8" strokeWidth="2"/></g>)}
+              <circle r="43" fill="#080b10" stroke="#64748b" strokeWidth="1.5"/>
+              <g className="motor-rotor">
+                <path d="M-8 -37 A38 38 0 0 1 8 -37 L8 -12 L-8 -12 Z" fill="#22d3ee" opacity=".95"/>
+                <path d="M8 37 A38 38 0 0 1 -8 37 L-8 12 L8 12 Z" fill="#a78bfa" opacity=".95"/>
+                <circle r="28" fill="none" stroke="#64748b" strokeWidth="2"/>
+                <path d="M-21 -18 L21 18 M21 -18 L-21 18" stroke="#94a3b8" strokeWidth="2" opacity=".65"/>
+              </g>
+              <circle r="13" fill="#1e293b" stroke="#cbd5e1" strokeWidth="2"/>
+              <circle r="5" fill="#94a3b8"/>
+              <path d="M0 -13 V-5 M0 5 V13 M-13 0 H-5 M5 0 H13" stroke="#e2e8f0" strokeWidth="1.5"/>
+            </g>
+            <path d="M357 91 H440" stroke="#64748b" strokeWidth="5" strokeLinecap="round"/>
+            <path d="M440 91 H474" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round"/>
+            <path d="M78 91 H187" stroke="#334155" strokeWidth="1" strokeDasharray="3 6"/>
+            <text x="280" y="184" fill="#64748b" fontSize="9" fontFamily="monospace" textAnchor="middle" letterSpacing="2">STATOR · ROTOR · ROTATING FIELD</text>
+            <text x="86" y="82" fill="#22d3ee" fontSize="9" fontFamily="monospace">3Φ</text>
+            <text x="447" y="78" fill="#94a3b8" fontSize="9" fontFamily="monospace">SHAFT</text>
           </svg>
         </div>
 
