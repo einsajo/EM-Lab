@@ -1,7 +1,7 @@
 import type { CircuitProps } from './shared'
 import { Junction, Lab, DpstSwitch, FuseBox, VariacCoil, CoreTransformer, TankLoad, WattGauge } from './symbols'
 
-const T = 'w-full text-neutral-200'
+const T = 'mx-auto block h-auto w-full min-w-[520px] max-w-[680px] text-neutral-100 [shape-rendering:geometricPrecision]'
 
 interface WattBadgeProps {
   id: string
@@ -15,7 +15,20 @@ interface WattBadgeProps {
 /** Tappable wattmeter gauge (M–L series, C–V zigzag, M–C shorted outside). */
 function WattBadge({ id, label, cx, cy, active, onMeter }: WattBadgeProps) {
   return (
-    <g onClick={() => onMeter(id)} className="cursor-pointer" role="button" aria-label={`Meter ${id} (${label})`}>
+    <g
+      onClick={() => onMeter(id)}
+      className="group cursor-pointer outline-none focus-visible:opacity-100"
+      role="button"
+      tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          onMeter(id)
+        }
+      }}
+      aria-label={`Meter ${id} (${label})`}
+    >
+      <circle cx={cx} cy={cy} r="29" fill="transparent" stroke="none" />
       {/* M–C shorting link outside the gauge */}
       <line x1={cx - 26} y1={cy} x2={cx - 26} y2={cy + 14} stroke="currentColor" strokeWidth="1.5" />
       <line x1={cx - 26} y1={cy + 14} x2={cx - 16} y2={cy + 14} stroke="currentColor" strokeWidth="1.5" />
@@ -87,13 +100,43 @@ export function TfOcCircuit({ activeMeter, onMeter }: CircuitProps) {
             <line x1="386" y1="175" x2="386" y2="189" stroke="currentColor" strokeWidth="1.5" />
             <Lab x={396} y={124} t="HV·OPEN" anchor="start" size={8} />
             {/* meter badges */}
-            <g onClick={() => onMeter('V1')} className="cursor-pointer" role="button" aria-label="Meter V1 (Vo)">
-              <circle cx="186" cy="161" r="11" strokeWidth="1.5" className={activeMeter === 'V1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+            <g
+              onClick={() => onMeter('V1')}
+              className="group cursor-pointer outline-none focus-visible:opacity-100"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  onMeter('V1')
+                }
+              }}
+              aria-label="Meter V1 (Vo)"
+            >
+              <circle cx="186" cy="161" r="17" fill="transparent" stroke="none" />
+              <circle cx="186" cy="161" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="186" cy="161" r="17" fill="transparent" stroke="none" />
+              <circle cx="186" cy="161" r="12.5" strokeWidth="1.8" className={activeMeter === 'V1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={186} y={165} t="V" size={10} cls={activeMeter === 'V1' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={186} y={186} t="V1 (Vo)" size={9} cls={activeMeter === 'V1' ? 'fill-accent' : 'fill-neutral-400'} />
             </g>
-            <g onClick={() => onMeter('A1')} className="cursor-pointer" role="button" aria-label="Meter A1 (Io)">
-              <circle cx="200" cy="120" r="11" strokeWidth="1.5" className={activeMeter === 'A1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+            <g
+              onClick={() => onMeter('A1')}
+              className="group cursor-pointer outline-none focus-visible:opacity-100"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  onMeter('A1')
+                }
+              }}
+              aria-label="Meter A1 (Io)"
+            >
+              <circle cx="200" cy="120" r="17" fill="transparent" stroke="none" />
+              <circle cx="200" cy="120" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="200" cy="120" r="17" fill="transparent" stroke="none" />
+              <circle cx="200" cy="120" r="12.5" strokeWidth="1.8" className={activeMeter === 'A1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={200} y={124} t="A" size={10} cls={activeMeter === 'A1' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={200} y={146} t="A1 (Io)" size={9} cls={activeMeter === 'A1' ? 'fill-accent' : 'fill-neutral-400'} />
             </g>
@@ -128,13 +171,41 @@ export function TfScCircuit({ activeMeter, onMeter }: CircuitProps) {
             {/* LV dead short: thick bold bar across the LV terminals */}
             <path d="M 386 120 L 398 120 L 398 153 L 386 153" stroke="currentColor" strokeWidth="3" fill="none" />
             <Lab x={398} y={176} t="SHORT" size={8} cls="fill-trap" />
-            <g onClick={() => onMeter('V2')} className="cursor-pointer" role="button" aria-label="Meter V2 (Vsc)">
-              <circle cx="186" cy="161" r="11" strokeWidth="1.5" className={activeMeter === 'V2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+            <g
+              onClick={() => onMeter('V2')}
+              className="group cursor-pointer outline-none focus-visible:opacity-100"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  onMeter('V2')
+                }
+              }}
+              aria-label="Meter V2 (Vsc)"
+            >
+              <circle cx="186" cy="161" r="17" fill="transparent" stroke="none" />
+              <circle cx="186" cy="161" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="186" cy="161" r="12.5" strokeWidth="1.8" className={activeMeter === 'V2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={186} y={165} t="V" size={10} cls={activeMeter === 'V2' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={186} y={186} t="V2 (Vsc)" size={9} cls={activeMeter === 'V2' ? 'fill-accent' : 'fill-neutral-400'} />
             </g>
-            <g onClick={() => onMeter('A2')} className="cursor-pointer" role="button" aria-label="Meter A2 (Isc)">
-              <circle cx="200" cy="120" r="11" strokeWidth="1.5" className={activeMeter === 'A2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+            <g
+              onClick={() => onMeter('A2')}
+              className="group cursor-pointer outline-none focus-visible:opacity-100"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  onMeter('A2')
+                }
+              }}
+              aria-label="Meter A2 (Isc)"
+            >
+              <circle cx="200" cy="120" r="17" fill="transparent" stroke="none" />
+              <circle cx="200" cy="120" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="200" cy="120" r="12.5" strokeWidth="1.8" className={activeMeter === 'A2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={200} y={124} t="A" size={10} cls={activeMeter === 'A2' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={200} y={146} t="A2 (Isc)" size={9} cls={activeMeter === 'A2' ? 'fill-accent' : 'fill-neutral-400'} />
             </g>
@@ -188,23 +259,81 @@ export function TfLoadCircuit({ activeMeter, onMeter }: CircuitProps) {
             <TankLoad cx={473} cy={148} />
             <line x1="453" y1="178" x2="453" y2="190" stroke="currentColor" strokeWidth="1.5" />
 
-            <g onClick={() => onMeter('V2')} className="cursor-pointer" role="button" aria-label="Meter V2 (V2)">
-              <circle cx="408" cy="150" r="11" strokeWidth="1.5" className={activeMeter === 'V2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+            <g
+              onClick={() => onMeter('V2')}
+              className="group cursor-pointer outline-none focus-visible:opacity-100"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  onMeter('V2')
+                }
+              }}
+              aria-label="Meter V2 (V2)"
+            >
+              <circle cx="408" cy="150" r="17" fill="transparent" stroke="none" />
+              <circle cx="408" cy="150" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="408" cy="150" r="17" fill="transparent" stroke="none" />
+              <circle cx="408" cy="150" r="12.5" strokeWidth="1.8" className={activeMeter === 'V2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={408} y={154} t="V" size={10} cls={activeMeter === 'V2' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={408} y={186} t="V2 (V2)" size={9} cls={activeMeter === 'V2' ? 'fill-accent' : 'fill-neutral-400'} />
             </g>
-            <g onClick={() => onMeter('A2')} className="cursor-pointer" role="button" aria-label="Meter A2 (I2)">
-              <circle cx="430" cy="98" r="11" strokeWidth="1.5" className={activeMeter === 'A2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+            <g
+              onClick={() => onMeter('A2')}
+              className="group cursor-pointer outline-none focus-visible:opacity-100"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  onMeter('A2')
+                }
+              }}
+              aria-label="Meter A2 (I2)"
+            >
+              <circle cx="430" cy="98" r="17" fill="transparent" stroke="none" />
+              <circle cx="430" cy="98" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="430" cy="98" r="17" fill="transparent" stroke="none" />
+              <circle cx="430" cy="98" r="12.5" strokeWidth="1.8" className={activeMeter === 'A2' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={430} y={102} t="A" size={10} cls={activeMeter === 'A2' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={430} y={124} t="A2 (I2)" size={9} cls={activeMeter === 'A2' ? 'fill-accent' : 'fill-neutral-400'} />
             </g>
-            <g onClick={() => onMeter('V1')} className="cursor-pointer" role="button" aria-label="Meter V1 (V1)">
-              <circle cx="186" cy="161" r="11" strokeWidth="1.5" className={activeMeter === 'V1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+            <g
+              onClick={() => onMeter('V1')}
+              className="group cursor-pointer outline-none focus-visible:opacity-100"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  onMeter('V1')
+                }
+              }}
+              aria-label="Meter V1 (V1)"
+            >
+              <circle cx="186" cy="161" r="17" fill="transparent" stroke="none" />
+              <circle cx="186" cy="161" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="186" cy="161" r="12.5" strokeWidth="1.8" className={activeMeter === 'V1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={186} y={165} t="V" size={10} cls={activeMeter === 'V1' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={186} y={186} t="V1 (V1)" size={9} cls={activeMeter === 'V1' ? 'fill-accent' : 'fill-neutral-400'} />
             </g>
-            <g onClick={() => onMeter('A1')} className="cursor-pointer" role="button" aria-label="Meter A1 (I1)">
-              <circle cx="200" cy="120" r="11" strokeWidth="1.5" className={activeMeter === 'A1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
+            <g
+              onClick={() => onMeter('A1')}
+              className="group cursor-pointer outline-none focus-visible:opacity-100"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  onMeter('A1')
+                }
+              }}
+              aria-label="Meter A1 (I1)"
+            >
+              <circle cx="200" cy="120" r="17" fill="transparent" stroke="none" />
+              <circle cx="200" cy="120" r="15.5" className="fill-none stroke-transparent group-focus-visible:stroke-accent" strokeWidth="1.5" />
+              <circle cx="200" cy="120" r="12.5" strokeWidth="1.8" className={activeMeter === 'A1' ? 'fill-accent stroke-accent' : 'fill-bench stroke-neutral-300'} />
               <Lab x={200} y={124} t="A" size={10} cls={activeMeter === 'A1' ? 'fill-bench' : 'fill-neutral-200'} />
               <Lab x={200} y={146} t="A1 (I1)" size={9} cls={activeMeter === 'A1' ? 'fill-accent' : 'fill-neutral-400'} />
             </g>

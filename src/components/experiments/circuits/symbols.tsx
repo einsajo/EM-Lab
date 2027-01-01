@@ -4,16 +4,16 @@
  * text-neutral-200, filled junction dots, JetBrains Mono labels.
  */
 
-export const SW = 1.5
+export const SW = 1.8
 
 /** Filled dot where wires join (T-junctions). */
 export function Junction({ x, y }: { x: number; y: number }) {
-  return <circle cx={x} cy={y} r="2.4" fill="currentColor" stroke="none" />
+  return <circle cx={x} cy={y} r="3" fill="currentColor" stroke="none" />
 }
 
 /** Label helper (mono, neutral-500). stroke="none" so labels inside
  *  stroked symbol groups don't inherit a glyph outline. */
-export function Lab({ x, y, t, anchor = 'middle', size = 8, cls = 'fill-neutral-500' }: {
+export function Lab({ x, y, t, anchor = 'middle', size = 8, cls = 'fill-neutral-400' }: {
   x: number; y: number; t: string; anchor?: 'start' | 'middle' | 'end'; size?: number; cls?: string
 }) {
   return (
@@ -166,7 +166,7 @@ export function WattGauge({ cx, cy, active }: { cx: number; cy: number; active: 
       <circle cx={cx} cy={cy} r="21" strokeWidth={active ? 2 : SW} className={active ? 'fill-accent/10' : undefined} />
       {/* current coil M–L (top), letters at the circle corners like the manual */}
       <path d={`M ${cx - 16} ${cy - 8} a 5 5 0 0 1 10 0 a 5 5 0 0 1 10 0 a 5 5 0 0 1 10 0`} />
-      <Lab x={cx - 16} y={cy - 22} t="M" size={7} anchor="end" cls={active ? 'fill-accent' : 'fill-neutral-500'} />
+      <Lab x={cx - 16} y={cy - 22} t="M" size={7} anchor="end" cls={active ? 'fill-accent' : 'fill-neutral-400'} />
       <Lab x={cx + 16} y={cy - 22} t="L" size={7} anchor="start" cls={active ? 'fill-accent' : 'fill-neutral-500'} />
       {/* pressure coil C–V (bottom) */}
       <path d={`M ${cx - 12} ${cy + 10} l 4 -6 l 4 6 l 4 -6 l 4 6 l 4 -6`} />
