@@ -16,7 +16,7 @@ export const DC1: ExperimentModule = {
       specs: {
         nameplate: [{ label: 'M–G SET', value: '220 V · 3 kW · 1500 RPM' }],
         measureFirst: [
-          { label: 'Rsh (field)', value: 'V–I method → 220 Ω' },
+          { label: 'Rsh (field)', value: 'measure in Part C (V–I) first' },
           { label: 'Speed', value: 'hold rated 1500 RPM' },
         ],
         stopLimit: 'Take the curve up to 1.25 × rated voltage (~275 V) at constant rated speed',
@@ -40,24 +40,34 @@ export const DC1: ExperimentModule = {
         items: [
           { formula: 'E2 = E1 × (N2 / N1)', compute: ({ rows }) => rows.length ? `= ${round(rows[rows.length - 1].eo * 0.8)} V` : null },
           { formula: 'Critical resistance Rc = E1 / If (linear region)', compute: ({ rows }) => rows.length && rows[rows.length - 1].if > 0 ? `= ${round(rows[rows.length - 1].eo / rows[rows.length - 1].if)} Ω` : null },
-          { formula: 'Critical speed Nc = (Rsh / Rc) × N1', compute: ({ rows }) => {
+          { formula: 'Critical speed Nc = (Rsh / Rc) × N1  (Rsh from Part C)', compute: ({ rows, allRows }) => {
               if (!rows.length || rows[rows.length - 1].if <= 0) return null
               const rc = rows[rows.length - 1].eo / rows[rows.length - 1].if
-              return `= ${round((220 / rc) * 1500)} RPM`
+              const rshRows = (allRows.rsh ?? []).filter((r) => r.if > 0)
+              const rsh = rshRows.length
+                ? rshRows.reduce((s, r) => s + r.v / r.if, 0) / rshRows.length
+                : 220
+              return `= ${round((rsh / rc) * 1500)} RPM${rshRows.length ? '' : ' (Rsh assumed 220 Ω)'}`
             } },
         ],
         why: [
           'Rc is the slope of the linear part of the OCC — field resistance must stay below it to build voltage.',
           'Below the critical speed the machine will not self-excite at any field setting.',
           'The OCC is only honest at constant speed — check the tachometer before every reading.',
+          'Rsh comes from your Part C readings — without measuring it, Nc is only an estimate with an assumed 220 Ω.',
         ],
       },
       graph: {
         id: 'occ-curves',
         title: 'Eo vs If at 1500 RPM and 1200 RPM',
+        refWithLive: true,
+        refCaption: 'How to draw the Rc tangent (reference)',
         why: [
           'The 1500 RPM curve sits above the 1200 RPM curve — voltage is proportional to speed at the same field current.',
           'The knee flattens as the poles saturate — past it, more field current buys almost no voltage.',
+          'Draw the critical-resistance line from the origin as a tangent to the straight (linear) part of the OCC — its slope E/If is Rc.',
+          'Now draw the Rsh line from the origin with slope = your measured Rsh (Part C). It must stay BELOW the Rc tangent, else the machine cannot build voltage.',
+          'The two lines are how you prove self-excitation in the viva — Rsh + rheostat setting decides which side you land on.',
         ],
         live: [
           { x: 'if', xLabel: 'If (A)', series: [
@@ -149,6 +159,7 @@ export const DC1: ExperimentModule = {
         { bench: 'Cut resistance out slowly and note A1 and V1 together at each step.', why: 'Only simultaneous V–I pairs give a valid ratio.' },
         { bench: 'Take 3–4 readings up to rated field current (~1 A).', why: 'More readings spread out random meter error.' },
         { bench: 'Compute Rsh = V/If for each row and average.', why: 'Averaging cancels meter and contact errors.' },
+        { bench: 'Note the average Rsh before leaving — the OCC part uses it for Rc and critical speed.', why: 'Those calculations are only as honest as this measured value.' },
       ],
       calculations: {
         items: [

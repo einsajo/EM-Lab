@@ -233,9 +233,9 @@ export function LoadBank({ x, yFeed, yBottom }: { x: number; yFeed: number; yBot
       <line x1={x} y1={yFeed + 8} x2={x + 12} y2={yFeed - 1} />
       <Junction x={x + 16} y={yFeed} />
       {/* top bus */}
-      <line x1={x + 16} y1={yFeed} x2={x + 52} y2={yFeed} />
+      <line x1={x + 16} y1={yFeed} x2={x + 34} y2={yFeed} />
       {/* two parallel switched branches */}
-      {[x + 26, x + 48].map((bx) => (
+      {[x + 20, x + 34].map((bx) => (
         <g key={bx}>
           <line x1={bx} y1={yFeed} x2={bx} y2={yFeed + 12} />
           <line x1={bx} y1={yFeed + 12} x2={bx + 8} y2={yFeed + 6} />
@@ -243,7 +243,8 @@ export function LoadBank({ x, yFeed, yBottom }: { x: number; yFeed: number; yBot
           <Junction x={bx} y={yBottom} />
         </g>
       ))}
-      <Lab x={x + 37} y={yBottom + 14} t="LOAD BANK" size={7} />
+      <Lab x={x + 27} y={yBottom + 12} t="LOAD" size={7} />
+      <Lab x={x + 27} y={yBottom + 22} t="BANK" size={7} />
     </g>
   )
 }

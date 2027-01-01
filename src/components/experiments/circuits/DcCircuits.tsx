@@ -74,13 +74,14 @@ export function OccCircuit({ activeMeter, onMeter }: CircuitProps) {
   )
 }
 
-/** DC-1B: Load test on DC shunt generator (M–G set + resistive load bank). */
+/** DC-1B: Load test on DC shunt generator (lab-manual topology: trimmed
+ *  supply line; field branch ∥ V branch ∥ A2 → load bank from the gen bus). */
 export function DcLoadCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 0 500 240" className={T} role="img" aria-label="DC load test circuit">
+    <svg viewBox="0 0 540 240" className={T} role="img" aria-label="DC load test circuit">
       <Lab x={16} y={30} t="220V DC" anchor="start" size={9} />
-      <line x1="24" y1="44" x2="494" y2="44" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="24" y1="208" x2="494" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="44" x2="160" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="208" x2="534" y2="208" stroke="currentColor" strokeWidth="1.5" />
       <DpstSwitch x={56} y1={44} y2={208} id="S1" />
       <FuseBox x={100} y={44} label="F" />
       <FuseBox x={100} y={208} label="NL" />
@@ -110,35 +111,33 @@ export function DcLoadCircuit({ activeMeter, onMeter }: CircuitProps) {
       {/* generator output bus */}
       <line x1="330" y1="100" x2="330" y2="62" stroke="currentColor" strokeWidth="1.5" />
       <Junction x={330} y={62} />
-      <line x1="330" y1="62" x2="438" y2="62" stroke="currentColor" strokeWidth="1.5" />
-      <Junction x={438} y={62} />
+      <line x1="330" y1="62" x2="496" y2="62" stroke="currentColor" strokeWidth="1.5" />
 
-      {/* V1 (Vt) across the bus, branch left of G */}
-      <line x1="304" y1="62" x2="330" y2="62" stroke="currentColor" strokeWidth="1.5" />
-      <Junction x={304} y={62} />
-      <line x1="304" y1="62" x2="304" y2="179" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="304" y1="201" x2="304" y2="208" stroke="currentColor" strokeWidth="1.5" />
-      <Junction x={304} y={208} />
+      {/* field branch: bus tap → Rh → E1–E2 → A1 (If) → bottom rail (no S2 on load test) */}
+      <Junction x={346} y={62} />
+      <line x1="346" y1="62" x2="346" y2="88" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="346" y1="88" x2="354" y2="88" stroke="currentColor" strokeWidth="1.5" />
+      <RheostatBox x={354} y={80} label="GEN FIELD Rh" labelX={387} labelY={112} />
+      <line x1="396" y1="88" x2="402" y2="88" stroke="currentColor" strokeWidth="1.5" />
+      <FieldCoil x={402} y={88} label="E1–E2" />
+      <line x1="432" y1="88" x2="438" y2="88" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={438} y={88} />
+      <line x1="438" y1="88" x2="438" y2="149" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="438" y1="171" x2="438" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={438} y={208} />
 
-      {/* generator field shunt: taps the bus below the riser, returns via A1 (If) */}
-      <Junction x={330} y={88} />
-      <line x1="330" y1="88" x2="340" y2="88" stroke="currentColor" strokeWidth="1.5" />
-      <RheostatBox x={340} y={80} label="GEN FIELD Rh" labelX={384} labelY={112} />
-      <line x1="382" y1="88" x2="386" y2="88" stroke="currentColor" strokeWidth="1.5" />
-      <FieldCoil x={386} y={88} label="E1–E2" />
-      <line x1="416" y1="88" x2="420" y2="88" stroke="currentColor" strokeWidth="1.5" />
-      <Junction x={420} y={88} />
-      <line x1="420" y1="88" x2="420" y2="208" stroke="currentColor" strokeWidth="1.5" />
-      <Junction x={420} y={208} />
+      {/* V1 (Vt) branch between field and load */}
+      <Junction x={454} y={62} />
+      <line x1="454" y1="62" x2="454" y2="99" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="454" y1="121" x2="454" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={454} y={208} />
 
-      {/* A2 (IL) on the drop feeding the load bank */}
-      <line x1="438" y1="62" x2="438" y2="67" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="438" y1="89" x2="438" y2="95" stroke="currentColor" strokeWidth="1.5" />
-      <LoadBank x={438} yFeed={95} yBottom={208} />
+      {/* A2 (IL) in the bus before the load bank */}
+      <LoadBank x={496} yFeed={62} yBottom={208} />
 
-      <MeterBadge at={[420, 140]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="left" />
-      <MeterBadge at={[304, 190]} id="V1" label="Vt" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="top" />
-      <MeterBadge at={[438, 78]} id="A2" label="IL" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="left" />
+      <MeterBadge at={[438, 160]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="left" />
+      <MeterBadge at={[454, 110]} id="V1" label="Vt" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="right" />
+      <MeterBadge at={[476, 62]} id="A2" label="IL" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="top" />
     </svg>
   )
 }

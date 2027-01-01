@@ -13,10 +13,10 @@ export function OccCurves() {
       <line x1="36" y1="190" x2="150" y2="52" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 3" className="text-neutral-500" />
       {/* Rsh line */}
       <line x1="36" y1="190" x2="336" y2="96" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 3" className="text-neutral-500" />
-      <Mark x={292} y={78} label="build-up limit" />
+      <Mark x={292} y={78} label="build-up limit" dy={14} />
       <text x="300" y="34" className="fill-accent font-mono text-[8px]">N1 = 1500</text>
       <text x="300" y="66" className="fill-neutral-400 font-mono text-[8px]">N2 = 1200</text>
-      <text x="118" y="92" className="fill-neutral-500 font-mono text-[7px]">Rc tangent</text>
+      <text x="72" y="138" className="fill-neutral-500 font-mono text-[7px]">Rc tangent</text>
       <text x="250" y="130" className="fill-neutral-500 font-mono text-[7px]">Rsh line</text>
     </svg>
   )
