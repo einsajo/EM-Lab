@@ -52,19 +52,39 @@ export function FuseBox({ x, y, label }: { x: number; y: number; label: string }
   )
 }
 
-/** 3-Point starter block with L · F · A nodes along the bottom edge.
- *  Compact per lab-manual proportions (small box, terminals below). */
-export function StarterBlock({ x, y, w = 88, h = 34 }: { x: number; y: number; w?: number; h?: number }) {
+/**
+ * 3-Point starter: compact box at rail level, per lab manuals.
+ * Terminal dots L · F · A on the top edge at x+10 / x+28 / x+46, letters above.
+ * The supply line ends at L; A continues at rail level to the motor brush;
+ * F exits the box bottom into the vertical field branch.
+ */
+export function StarterBlock({ x, y }: { x: number; y: number }) {
+  const w = 56
+  const h = 28
   return (
     <g stroke="currentColor" fill="none" strokeWidth={SW}>
       <rect x={x} y={y} width={w} height={h} rx="2" />
-      <Lab x={x + w / 2} y={y + 13} t="3-POINT STARTER" size={7} />
-      <Junction x={x + 14} y={y + h} />
-      <Junction x={x + w / 2} y={y + h} />
-      <Junction x={x + w - 14} y={y + h} />
-      <Lab x={x + 14} y={y + h - 10} t="L" size={8} />
-      <Lab x={x + w / 2} y={y + h - 10} t="F" size={8} />
-      <Lab x={x + w - 20} y={y + h - 10} t="A" size={8} anchor="end" />
+      <Lab x={x + w / 2} y={y + 13} t="3-POINT" size={7} />
+      <Lab x={x + w / 2} y={y + 23} t="STARTER" size={7} />
+      <Junction x={x + 10} y={y} />
+      <Junction x={x + 28} y={y} />
+      <Junction x={x + 46} y={y} />
+      <Lab x={x + 10} y={y - 4} t="L" size={7} />
+      <Lab x={x + 28} y={y - 4} t="F" size={7} />
+      <Lab x={x + 46} y={y - 4} t="A" size={7} />
+    </g>
+  )
+}
+
+/** Vertical rheostat on a vertical run: tall box + diagonal variable arrow. */
+export function RheostatBoxV({ x, y, h = 42, label }: { x: number; y: number; h?: number; label: string }) {
+  return (
+    <g stroke="currentColor" fill="none" strokeWidth={SW}>
+      <Erase x={x - 7.5} y={y} w={15} h={h} />
+      <rect x={x - 7.5} y={y} width="15" height={h} />
+      <line x1={x - 3} y1={y + h - 6} x2={x + 3} y2={y + 6} />
+      <path d={`M ${x + 3} ${y + 6} l -6.5 -0.5 l 1.8 5.8 Z`} fill="currentColor" stroke="none" />
+      <Lab x={x - 12} y={y + h / 2 + 3} t={label} size={7} anchor="end" />
     </g>
   )
 }
