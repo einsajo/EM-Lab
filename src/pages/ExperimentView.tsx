@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Experiment, ExperimentContent, MachineGroupId, ObsRow } from '../data/types'
+import type { Experiment, ExperimentContent, ObsRow } from '../data/types'
 import { EXPERIMENT_CONTENT } from '../data/experimentContent'
 import { MACHINE_GROUPS } from '../data/groups'
 import { GROUPED_EXPERIMENTS } from '../data/experiments'
@@ -16,7 +16,7 @@ interface ExperimentViewProps {
   /** Active experiments in the same machine group (for prev/next). */
   siblings: Experiment[]
   onBack: () => void
-  onSelect: (id: string, groupId?: MachineGroupId) => void
+  onSelect: (id: string) => void
 }
 
 /** One experiment's 5-slot spread with live observation tables. */
@@ -77,7 +77,7 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
               <button
                 type="button"
                 aria-label={`Previous experiment: ${prev.title}`}
-                onClick={() => onSelect(prev.id, prev.machineGroup)}
+                onClick={() => onSelect(prev.id)}
                 className={navChip}
               >
                 ‹ {prev.sNo}
@@ -87,7 +87,7 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
               <button
                 type="button"
                 aria-label={`Next experiment: ${next.title}`}
-                onClick={() => onSelect(next.id, next.machineGroup)}
+                onClick={() => onSelect(next.id)}
                 className={navChip}
               >
                 {next.sNo} ›
@@ -285,7 +285,7 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
                       <button
                         key={item.id}
                         type="button"
-                        onClick={() => { onSelect(item.id, family.groupId); setSwitcherOpen(false) }}
+                        onClick={() => { onSelect(item.id); setSwitcherOpen(false) }}
                         className={`flex items-start gap-3 rounded-lg border px-3 py-2.5 text-left text-xs transition-colors ${item.id === experiment.id ? 'border-cyan-400/35 bg-cyan-400/[0.06] text-neutral-100' : 'border-transparent text-neutral-400 hover:border-white/10 hover:bg-white/[0.035] hover:text-neutral-100'}`}
                       >
                         <span className="mt-0.5 font-mono text-[10px] text-cyan-300">{item.sNo}</span>
