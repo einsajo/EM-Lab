@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Experiment, ExperimentContent, ObsRow } from '../data/types'
 import { EXPERIMENT_CONTENT } from '../data/experimentContent'
 import { MACHINE_GROUPS } from '../data/groups'
+import { GROUPED_EXPERIMENTS } from '../data/experiments'
 import { SubTabRail } from '../components/layout/SubTabRail'
 import { SpecsCard } from '../components/experiments/SpecsCard'
 import { CircuitTable } from '../components/experiments/CircuitTable'
@@ -15,7 +16,7 @@ interface ExperimentViewProps {
   /** Active experiments in the same machine group (for prev/next). */
   siblings: Experiment[]
   onBack: () => void
-  onSelect: (id: string) => void
+  onSelect: (id: string, groupId?: string) => void
 }
 
 /** One experiment's 5-slot spread with live observation tables. */
@@ -23,6 +24,7 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
   const module = EXPERIMENT_CONTENT[experiment.id]
   const partIds = experiment.parts?.map((p) => p.id) ?? ['main']
   const [partId, setPartId] = useState(partIds[0])
+  const [switcherOpen, setSwitcherOpen] = useState(false)
 
   // Fresh mount per experiment (panel keys by id) → start at the top
   useEffect(() => {
@@ -69,12 +71,13 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
           <button type="button" onClick={onBack} className={navChip}>
             ‹ ALL EXPERIMENTS
           </button>
-          <div className="flex gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <button type="button" onClick={() => setSwitcherOpen(true)} className={navChip} aria-label="Open experiment switcher">SWITCH EXPERIMENT⌄</button>
             {prev && (
               <button
                 type="button"
                 aria-label={`Previous experiment: ${prev.title}`}
-                onClick={() => onSelect(prev.id)}
+                onClick={() => onSelect(prev.id, prev.machineGroup)}
                 className={navChip}
               >
                 ‹ {prev.sNo}
@@ -84,7 +87,7 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
               <button
                 type="button"
                 aria-label={`Next experiment: ${next.title}`}
-                onClick={() => onSelect(next.id)}
+                onClick={() => onSelect(next.id, next.machineGroup)}
                 className={navChip}
               >
                 {next.sNo} ›
@@ -256,6 +259,46 @@ export function ExperimentView({ experiment, siblings, onBack, onSelect }: Exper
           </button>
         )}
       </div>
+
+      {switcherOpen && (
+        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-5" role="presentation" onClick={() => setSwitcherOpen(false)}>
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-label="Switch experiment"
+            className="max-h-[82vh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-white/10 bg-[#0b0b0e] p-4 shadow-2xl sm:rounded-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.18em] text-neutral-500">EXPERIMENT INDEX</p>
+                <h3 className="mt-1 text-base font-semibold text-neutral-100">Switch experiment</h3>
+              </div>
+              <button type="button" onClick={() => setSwitcherOpen(false)} className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-neutral-400 hover:text-white">Close</button>
+            </div>
+            <div className="space-y-4">
+              {GROUPED_EXPERIMENTS.map((family) => (
+                <div key={family.groupId}>
+                  <p className="mb-2 font-mono text-[10px] tracking-[0.16em] text-neutral-500">{family.title.toUpperCase()}</p>
+                  <div className="grid gap-1">
+                    {family.experiments.filter((item) => item.status === 'active').map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => { onSelect(item.id, family.groupId); setSwitcherOpen(false) }}
+                        className={`flex items-start gap-3 rounded-lg border px-3 py-2.5 text-left text-xs transition-colors ${item.id === experiment.id ? 'border-cyan-400/35 bg-cyan-400/[0.06] text-neutral-100' : 'border-transparent text-neutral-400 hover:border-white/10 hover:bg-white/[0.035] hover:text-neutral-100'}`}
+                      >
+                        <span className="mt-0.5 font-mono text-[10px] text-cyan-300">{item.sNo}</span>
+                        <span>{item.title}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   )
 }
