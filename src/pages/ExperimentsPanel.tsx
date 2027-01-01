@@ -17,7 +17,15 @@ export function ExperimentsPanel() {
     group.experiments.find((e) => e.id === selectedId && e.status === 'active') ?? null
 
   if (selected) {
-    return <ExperimentView experiment={selected} onBack={() => setSelectedId(null)} />
+    return (
+      <ExperimentView
+        key={selected.id}
+        experiment={selected}
+        siblings={group.experiments.filter((e) => e.status === 'active')}
+        onBack={() => setSelectedId(null)}
+        onSelect={(id) => setSelectedId(id)}
+      />
+    )
   }
 
   return (
