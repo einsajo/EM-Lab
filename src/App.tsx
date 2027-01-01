@@ -34,7 +34,7 @@ export default function App() {
   }
 
   return (
-    <div className="animate-launch-in">
+    <div className={leaving ? 'animate-launch-out' : 'animate-launch-in'} onAnimationEnd={transitionEnd}>
       <WorkbenchShell tab={tab} onTab={setTab} onBack={() => setLeaving(true)}>
         <div key={tab} className="animate-view-in">
           {tab === 'experiments' && <ExperimentsPanel />}
