@@ -130,16 +130,16 @@ export function FieldCoil({ x, y, label, labelY }: { x: number; y: number; label
   )
 }
 
-/** Vertical field coil (E1 top terminal label, E2 bottom), loops bulge right. */
-export function FieldCoilV({ x, y }: { x: number; y: number }) {
+/** Vertical field coil (loops bulge right); terminal labels default E1/E2. */
+export function FieldCoilV({ x, y, top = 'E1', bottom = 'E2' }: { x: number; y: number; top?: string; bottom?: string }) {
   const loops = [0, 1, 2].map((i) => `M ${x} ${y + i * 10} a 5 5 0 0 1 0 10`)
   return (
     <g stroke="currentColor" fill="none" strokeWidth={SW}>
       {loops.map((d, i) => (
         <path key={i} d={d} />
       ))}
-      <Lab x={x + 10} y={y + 4} t="E1" size={7} anchor="start" />
-      <Lab x={x + 10} y={y + 32} t="E2" size={7} anchor="start" />
+      <Lab x={x + 10} y={y + 4} t={top} size={7} anchor="start" />
+      <Lab x={x + 10} y={y + 32} t={bottom} size={7} anchor="start" />
     </g>
   )
 }

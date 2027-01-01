@@ -123,6 +123,7 @@ export const DC2: ExperimentModule = {
       procedure: [
         { bench: 'Belt fully loose, water in the brake drum; start and set rated speed.', why: 'Zero load at start; the water carries away the friction heat.' },
         { bench: 'Tighten the belt in steps to rated current; record V, I, speed, S1, S2.', why: 'Stepped loading traces the full performance curve.' },
+        { bench: 'Note S1 and S2 from the two spring balances at each load step.', why: 'The belt tightens one side (S1) and slackens the other (S2); their difference × drum radius × 9.81 is the braking torque.' },
         { bench: 'Slacken the belt fully before stopping.', why: 'A loaded restart would trip the starter on torque overload.' },
       ],
       calculations: {
@@ -157,7 +158,8 @@ export const DC2: ExperimentModule = {
         id: 'brake-shunt-curves',
         title: 'Performance · Electrical · Mechanical characteristics',
         why: [
-          'Performance: %η vs Pout — one point per table row, plotted as you tighten the belt; efficiency climbs then flattens as constant loss matters less.',
+          'What they mean: Performance = efficiency vs output (how well input becomes output); Electrical = torque vs current; Mechanical = speed vs torque.',
+          'How to plot: every table row gives one point per panel — Pout on X for performance, I on X for electrical, T on X for mechanical.',
           'Electrical: T vs I — a straight line through the origin, because shunt flux is constant (T ∝ Ia).',
           'Mechanical: N vs T — nearly flat with a slight droop; the shunt motor is a constant-speed machine.',
         ],
