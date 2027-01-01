@@ -47,8 +47,8 @@ export const DC1: ExperimentModule = {
       table: {
         rowCount: 6,
         columns: [
-          { key: 'if', header: 'A1 (If) [A]', meterId: 'A1', input: true },
-          { key: 'eo', header: 'V1 (Eo) [V]', meterId: 'V1', input: true },
+          { key: 'if', header: 'A1 (If) [A]', meterId: 'A1', input: true, max: 1.25 }
+          { key: 'eo', header: 'V1 (Eo) [V]', meterId: 'V1', input: true, max: 275 }
           { key: 'e2', header: 'E2 at 1200 RPM [V]', compute: (r) => r.eo * (1200 / 1500), fmt: 1 },
         ],
       },
@@ -118,9 +118,9 @@ export const DC1: ExperimentModule = {
         rowCount: 5,
         columns: [
           { key: 'if', header: 'A1 (If) [A]', meterId: 'A1', input: true },
-          { key: 'il', header: 'A2 (IL) [A]', meterId: 'A2', input: true },
+          { key: 'il', header: 'A2 (IL) [A]', meterId: 'A2', input: true, max: 13.6 }
           { key: 'ia', header: 'Ia = IL+If [A]', compute: (r) => r.il + r.if, fmt: 2 },
-          { key: 'vt', header: 'V1 (Vt) [V]', meterId: 'V1', input: true },
+          { key: 'vt', header: 'V1 (Vt) [V]', meterId: 'V1', input: true, max: 275 }
           { key: 'eg', header: 'Eg [V]', compute: (r) => r.vt + (r.il + r.if) * 0.8, fmt: 1 },
         ],
       },
@@ -177,7 +177,7 @@ export const DC1: ExperimentModule = {
         rowCount: 4,
         columns: [
           { key: 'if', header: 'A1 (If) [A]', meterId: 'A1', input: true },
-          { key: 'v', header: 'V1 (V) [V]', meterId: 'V1', input: true },
+          { key: 'v', header: 'V1 (V) [V]', meterId: 'V1', input: true, max: 220 }
           { key: 'rsh', header: 'Rsh = V/If [Ω]', compute: (r) => (r.if === 0 ? null : r.v / r.if), fmt: 1 },
         ],
       },
