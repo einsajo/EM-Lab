@@ -9,6 +9,28 @@ const avgRsh = (rows: ObsRow[]): number | null => {
   return ok.reduce((s, r) => s + r.v / r.if, 0) / ok.length
 }
 
+/** Rsh from the Part C readings, when entered. */
+const partCRsh = (allRows: Record<string, ObsRow[]>): number | null =>
+  allRows.rsh ? avgRsh(allRows.rsh) : null
+
+/**
+ * Build-up voltage: where the OCC crosses the Rsh line (Eo = If·Rsh).
+ * Interpolates inside the crossing segment; null when the OCC stays
+ * above the Rsh line everywhere (builds past the last reading).
+ */
+const buildupVoltage = (rows: ObsRow[], rsh: number): number | null => {
+  const pts = [...rows].sort((a, b) => a.if - b.if)
+  for (let i = 1; i < pts.length; i++) {
+    const d0 = pts[i - 1].eo - pts[i - 1].if * rsh
+    const d1 = pts[i].eo - pts[i].if * rsh
+    if (d0 * d1 <= 0) {
+      const t = d0 === d1 ? 0 : d0 / (d0 - d1)
+      return (pts[i - 1].if + t * (pts[i].if - pts[i - 1].if)) * rsh
+    }
+  }
+  return null
+}
+
 /** DC-1: OCC and Load Test on Self-Excited DC Shunt Generator. */
 export const DC1: ExperimentModule = {
   parts: {
@@ -40,28 +62,33 @@ export const DC1: ExperimentModule = {
         items: [
           { formula: 'E2 = E1 × (N2 / N1)', compute: ({ rows }) => rows.length ? `= ${round(rows[rows.length - 1].eo * 0.8)} V` : null },
           { formula: 'Critical resistance Rc = E1 / If (linear region)', compute: ({ rows }) => rows.length && rows[rows.length - 1].if > 0 ? `= ${round(rows[rows.length - 1].eo / rows[rows.length - 1].if)} Ω` : null },
+          { formula: 'Max built-up voltage where OCC meets the Rsh line (Rsh from Part C)', compute: ({ rows, allRows }) => {
+              const rsh = partCRsh(allRows)
+              if (rsh === null || rows.length < 2) return null
+              const v = buildupVoltage(rows, rsh)
+              return v !== null
+                ? `≈ ${round(v)} V`
+                : `> ${round(Math.max(...rows.map((r) => r.eo)))} V (builds past your last reading)`
+            } },
           { formula: 'Critical speed Nc = (Rsh / Rc) × N1  (Rsh from Part C)', compute: ({ rows, allRows }) => {
               if (!rows.length || rows[rows.length - 1].if <= 0) return null
               const rc = rows[rows.length - 1].eo / rows[rows.length - 1].if
-              const rshRows = (allRows.rsh ?? []).filter((r) => r.if > 0)
-              const rsh = rshRows.length
-                ? rshRows.reduce((s, r) => s + r.v / r.if, 0) / rshRows.length
-                : 220
-              return `= ${round((rsh / rc) * 1500)} RPM${rshRows.length ? '' : ' (Rsh assumed 220 Ω)'}`
+              const measured = partCRsh(allRows)
+              const rsh = measured ?? 220
+              return `= ${round((rsh / rc) * 1500)} RPM${measured !== null ? '' : ' (Rsh assumed 220 Ω)'}`
             } },
         ],
         why: [
           'Rc is the slope of the linear part of the OCC — field resistance must stay below it to build voltage.',
           'Below the critical speed the machine will not self-excite at any field setting.',
           'The OCC is only honest at constant speed — check the tachometer before every reading.',
-          'Rsh comes from your Part C readings — without measuring it, Nc is only an estimate with an assumed 220 Ω.',
+          'Rsh comes from your Part C readings — without measuring it, Nc and the built-up voltage are only estimates with an assumed 220 Ω.',
+          'The built-up voltage is where self-excitation settles: the OCC and the Rsh line meet there — steeper Rsh line, lower ceiling.',
         ],
       },
       graph: {
         id: 'occ-curves',
         title: 'Eo vs If at 1500 RPM and 1200 RPM',
-        refWithLive: true,
-        refCaption: 'How to draw the Rc tangent (reference)',
         why: [
           'The 1500 RPM curve sits above the 1200 RPM curve — voltage is proportional to speed at the same field current.',
           'The knee flattens as the poles saturate — past it, more field current buys almost no voltage.',
@@ -111,8 +138,8 @@ export const DC1: ExperimentModule = {
               const r = rows[rows.length - 1]
               return `= ${round(r.vt + (r.il + r.if) * 0.8)} V`
             } },
-          { formula: 'Ia·Ra drop', compute: ({ rows }) => rows.length ? `= ${round((rows[rows.length - 1].il + rows[rows.length - 1].if) * 0.8)} V` : null },
-          { formula: 'Armature reaction drop = E0 − Eg (E0 = no-load row)', compute: ({ rows }) => {
+          { formula: 'Armature resistance drop (Ia·Ra) at full load', compute: ({ rows }) => rows.length ? `= ${round((rows[rows.length - 1].il + rows[rows.length - 1].if) * 0.8)} V` : null },
+          { formula: 'Armature reaction drop at full load = E0 − Eg (E0 = no-load row)', compute: ({ rows }) => {
               if (rows.length < 2) return null
               const r = rows[rows.length - 1]
               return `= ${round(rows[0].vt - (r.vt + (r.il + r.if) * 0.8))} V`
