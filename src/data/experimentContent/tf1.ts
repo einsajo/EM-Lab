@@ -98,6 +98,13 @@ export const TF1: ExperimentModule = {
             const z = scZ(allRows.sc ?? [])
             return z ? `= ${round(z.r02 / 4, 1000)} Ω · ${round(z.x02 / 4, 1000)} Ω` : null
           } },
+        { formula: 'R0(HV) = R0·K² · X0(HV) = X0·K² (K = 2)', compute: ({ allRows }) => {
+            const r = allRows.oc?.[0]
+            if (!r) return null
+            const cos = r.wo / (r.vo * r.io)
+            const sin = Math.sqrt(Math.max(1 - cos * cos, 0))
+            return `= ${round((r.vo / (r.io * cos)) * 4)} Ω · ${round((r.vo / (r.io * sin)) * 4)} Ω`
+          } },
         { formula: '%η (x = 1, 0.8 PF) = 3000·0.8 / (3000·0.8 + Wo + Wsc) × 100', compute: ({ allRows }) => {
             const o = allRows.oc?.[0]
             const s = allRows.sc?.[0]
@@ -105,7 +112,24 @@ export const TF1: ExperimentModule = {
             return `= ${round((2400 / (2400 + o.wo + s.wsc)) * 100)}%`
           } },
         { formula: '%Reg = I1(R01·cosφ ± X01·sinφ) / V1 × 100 (+ lag · − lead)' },
-        { formula: 'Zero-reg PF: tan φ = R01 / X01 (leading)' },
+        { formula: 'Zero-reg PF = X01 / Z01 (leading)', compute: ({ allRows }) => {
+            const z = scZ(allRows.sc ?? [])
+            return z ? `= ${round(z.x02 / z.z02, 1000)} leading` : null
+          } },
+        { formula: 'Max-η load from x² = Wo / Wsc', compute: ({ allRows }) => {
+            const o = allRows.oc?.[0]
+            const s = allRows.sc?.[0]
+            if (!o || !s || s.wsc <= 0) return null
+            const x = Math.sqrt(o.wo / s.wsc)
+            return `x = ${round(x, 1000)} · output ${round(x * 3000)} W`
+          } },
+        { formula: 'ηmax = x·2400 / (x·2400 + 2·Wo) × 100', compute: ({ allRows }) => {
+            const o = allRows.oc?.[0]
+            const s = allRows.sc?.[0]
+            if (!o || !s || s.wsc <= 0) return null
+            const x = Math.sqrt(o.wo / s.wsc)
+            return `= ${round(((x * 2400) / (x * 2400 + 2 * o.wo)) * 100)}%`
+          } },
       ],
       why: [
         'Wo ≈ pure iron loss (rated flux, negligible copper loss at Io).',
@@ -116,17 +140,13 @@ export const TF1: ExperimentModule = {
     },
     graph: {
       id: 'tf-combined-curves',
-      title: '%η vs Output (0.8 PF) · %Reg vs PF',
+      title: '%Reg vs PF (full load) · %η vs Output (0.8 PF)',
+      paramId: 'tf-predetermined',
       why: [
+        'Both curves are predetermined from your two readings: R01 and X01 (from SC) feed the regulation curve at full load; Wo (OC) and Wsc (SC) feed the efficiency curve — no actual loading needed.',
         'The η peak sits where iron loss equals copper loss — your OC and SC numbers locate it.',
         'Regulation crosses zero on the leading-PF side — a capacitive load can over-volt the secondary.',
       ],
-      liveNote: (allRows) => {
-        const o = allRows.oc?.[0]
-        const s = allRows.sc?.[0]
-        if (!o || !s) return null
-        return `Your readings → cos φ0 = ${round(o.wo / (o.vo * o.io), 1000)} · R02 = ${round(s.wsc / (s.isc * s.isc))} Ω · η at full load 0.8 PF = ${round((2400 / (2400 + o.wo + s.wsc)) * 100)}%`
-      },
     },
   },
 }
