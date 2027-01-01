@@ -80,8 +80,12 @@ function MachineView({ group }: { group: MachineModule }) {
           {isInduction ? (
             <InductionPrinciple variantNote={circuit.note} />
           ) : (
-            <div className="rounded-lg border border-line bg-panel p-4">
-              <Circuit variant={circuitId} mode={mode} />
+            <div className="rounded-lg border border-line bg-panel p-3 sm:p-4">
+              <div className="overflow-x-auto overscroll-x-contain rounded-md border border-line/70 bg-bench/35 px-2 py-3 sm:px-4">
+                <div className="mx-auto w-full min-w-[520px] max-w-[680px]">
+                  <Circuit variant={circuitId} mode={mode} />
+                </div>
+              </div>
             </div>
           )}
         </div>

@@ -1,6 +1,6 @@
 import { SubTabRail } from '../components/layout/SubTabRail'
 import { MACHINE_GROUPS } from '../data/groups'
-import { GROUPED_EXPERIMENTS } from '../data/experiments'
+import { EXPERIMENTS, GROUPED_EXPERIMENTS } from '../data/experiments'
 import type { Experiment, MachineGroupId } from '../data/types'
 import { ExperimentView } from './ExperimentView'
 import { usePersistentState } from '../lib/persist'
@@ -23,9 +23,11 @@ export function ExperimentsPanel() {
         experiment={selected}
         siblings={group.experiments.filter((e) => e.status === 'active')}
         onBack={() => setSelectedId(null)}
-        onSelect={(id, groupId) => {
-          if (groupId) setCat(groupId)
-          setSelectedId(id)
+        onSelect={(id) => {
+          const target = EXPERIMENTS.find((item) => item.id === id && item.status === 'active')
+          if (!target) return
+          setCat(target.machineGroup)
+          setSelectedId(target.id)
         }}
       />
     )

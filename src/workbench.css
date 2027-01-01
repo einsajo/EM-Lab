@@ -23,13 +23,14 @@
   background-size: 22px 22px;
   mask-image: radial-gradient(ellipse at center, black 10%, transparent 78%);
 }
-.wave-line { stroke-dasharray: 900; stroke-dashoffset: 0; }
-.wave-one { animation: electrical-trace 7s linear infinite; }
-.wave-two { animation: electrical-trace 9s linear infinite reverse; }
-@keyframes electrical-trace {
-  0% { stroke-dashoffset: 900; opacity: .35; }
-  45%, 75% { opacity: .95; }
-  100% { stroke-dashoffset: 0; opacity: .35; }
+.motor-rotor {
+  transform-box: view-box;
+  transform-origin: 280px 91px;
+  animation: rotor-turn 9s linear infinite;
+}
+@keyframes rotor-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 @keyframes launch-in {
   from { opacity: 0; transform: translateY(10px) scale(.985); }
@@ -56,14 +57,23 @@
   outline: 2px solid rgb(34 211 238 / .8);
   outline-offset: 3px;
 }
+.subtab-rail {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 #111318;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+.subtab-rail::-webkit-scrollbar { height: 4px; }
+.subtab-rail::-webkit-scrollbar-track { background: #111318; border-radius: 8px; }
+.subtab-rail::-webkit-scrollbar-thumb { background: #475569; border-radius: 8px; }
+.subtab-rail > button { scroll-snap-align: start; }
 @media (prefers-reduced-motion: reduce) {
   .animate-launch-in,
   .animate-launch-out {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
-  .wave-one,
-  .wave-two,
+  .motor-rotor,
   .animate-view-in {
     animation: none !important;
   }
