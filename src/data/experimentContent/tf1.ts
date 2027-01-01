@@ -27,9 +27,9 @@ export const TF1: ExperimentModule = {
       table: {
         rowCount: 1,
         columns: [
-          { key: 'vo', header: 'V1 (Vo) [V]', meterId: 'V1', input: true, max: 126.5 }
-          { key: 'io', header: 'A1 (Io) [A]', meterId: 'A1', input: true, max: 26.1 }
-          { key: 'wo', header: 'W1 (Wo × MF) [W]', meterId: 'W1', input: true, max: 3000 }
+          { key: 'vo', header: 'V1 (Vo) [V]', meterId: 'V1', input: true, max: 126.5 },
+          { key: 'io', header: 'A1 (Io) [A]', meterId: 'A1', input: true, max: 26.1 },
+          { key: 'wo', header: 'W1 (Wo × MF) [W]', meterId: 'W1', input: true, max: 3000 },
         ],
       },
       procedure: [
@@ -50,9 +50,9 @@ export const TF1: ExperimentModule = {
       table: {
         rowCount: 1,
         columns: [
-          { key: 'vsc', header: 'V2 (Vsc) [V]', meterId: 'V2', input: true, max: 23 }
-          { key: 'isc', header: 'A2 (Isc) [A]', meterId: 'A2', input: true, max: 13 }
-          { key: 'wsc', header: 'W2 (Wsc × MF) [W]', meterId: 'W2', input: true, max: 3000 }
+          { key: 'vsc', header: 'V2 (Vsc) [V]', meterId: 'V2', input: true, max: 23 },
+          { key: 'isc', header: 'A2 (Isc) [A]', meterId: 'A2', input: true, max: 13 },
+          { key: 'wsc', header: 'W2 (Wsc × MF) [W]', meterId: 'W2', input: true, max: 3000 },
         ],
       },
       procedure: [
