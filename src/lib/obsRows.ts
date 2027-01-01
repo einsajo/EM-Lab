@@ -46,47 +46,58 @@ export function useObservationRows(
   const addRow = useCallback(() => setRows((cur) => [...cur, emptyRow()]), [])
   const reset = useCallback(() => setRows(Array.from({ length: rowCount }, emptyRow)), [rowCount])
 
-  /** Numeric view of complete raw rows (inputs only), for cross-row compute. */
+  /** Validate numeric entries before allowing them into calculations or plots. */
+  const validationByIndex: Array<Record<string, string>> = rows.map((raw) => {
+    const errors: Record<string, string> = {}
+    for (const col of columns) {
+      if (!col.input) continue
+      const text = (raw[col.key] ?? '').trim()
+      if (text === '') continue
+      const value = Number(text)
+      if (!Number.isFinite(value)) errors[col.key] = 'Enter a valid number.'
+      else if (value < (col.min ?? 0)) errors[col.key] = `Must be at least ${col.min ?? 0}.`
+      else if (col.max !== undefined && value > col.max) errors[col.key] = `Above the experiment limit (${col.max}). Check the reading and units.`
+    }
+    return errors
+  })
+
+  const hasInvalidRows = validationByIndex.some((errors) => Object.keys(errors).length > 0)
+
+  /** Only complete, in-range rows are exposed to formulas and plots. */
   const completeSnapshot: ObsRow[] = rows
-    .map((raw) => {
+    .map((raw, ri) => {
       const row: ObsRow = {}
-      let ok = true
+      let complete = true
       for (const col of columns) {
         if (!col.input) continue
-        const v = parseFloat(raw[col.key] ?? '')
-        if (raw[col.key] === undefined || raw[col.key] === '' || !Number.isFinite(v)) {
-          ok = false
-          break
-        }
-        row[col.key] = v
+        const text = (raw[col.key] ?? '').trim()
+        if (text === '' || validationByIndex[ri][col.key]) { complete = false; break }
+        row[col.key] = Number(text)
       }
-      return ok ? row : null
+      return complete ? row : null
     })
     .filter((r): r is ObsRow => r !== null)
 
-  /** Per-raw-row computed values, aligned to `rows` (undefined until complete). */
-  const computedByIndex: Array<ObsRow | undefined> = rows.map((raw) => {
+  /** Per-row derived values; invalid or incomplete rows never reach compute functions. */
+  const computedByIndex: Array<ObsRow | undefined> = rows.map((raw, ri) => {
     const row: ObsRow = {}
     for (const col of columns) {
       if (!col.input) continue
-      const v = parseFloat(raw[col.key] ?? '')
-      if (raw[col.key] === undefined || raw[col.key] === '' || !Number.isFinite(v)) {
-        return undefined
-      }
-      row[col.key] = v
+      const text = (raw[col.key] ?? '').trim()
+      if (text === '' || validationByIndex[ri][col.key]) return undefined
+      row[col.key] = Number(text)
     }
     for (const col of columns) {
       if (col.input || !col.compute) continue
-      const v = col.compute(row, completeSnapshot, crossRows)
-      if (v !== null) row[col.key] = v
+      const value = col.compute(row, completeSnapshot, crossRows)
+      if (value !== null && Number.isFinite(value)) row[col.key] = value
     }
     return row
   })
 
-  /** Rows where every input column holds a finite number, as numbers. */
   const completeRows = computedByIndex.filter((r): r is ObsRow => r !== undefined)
 
-  return { rows, setCell, addRow, reset, completeRows, computedByIndex }
+  return { rows, setCell, addRow, reset, completeRows, computedByIndex, validationByIndex, hasInvalidRows }
 }
 
 /** Display value for a cell: raw input text, or computed formatted. */
