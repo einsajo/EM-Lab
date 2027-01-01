@@ -7,13 +7,14 @@ import {
 
 const T = 'w-full text-neutral-200'
 
-/** DC-1A: OCC of self-excited DC shunt generator (full lab-manual topology). */
+/** DC-1A: OCC of self-excited DC shunt generator (lab-manual topology:
+ *  supply line ends at the starter; gen bus feeds field branch ∥ V leg). */
 export function OccCircuit({ activeMeter, onMeter }: CircuitProps) {
   return (
-    <svg viewBox="0 0 460 240" className={T} role="img" aria-label="OCC circuit">
+    <svg viewBox="0 0 466 240" className={T} role="img" aria-label="OCC circuit">
       <Lab x={16} y={30} t="220V DC" anchor="start" size={9} />
-      <line x1="24" y1="44" x2="446" y2="44" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="24" y1="208" x2="446" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="44" x2="160" y2="44" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="208" x2="452" y2="208" stroke="currentColor" strokeWidth="1.5" />
       <DpstSwitch x={56} y1={44} y2={208} id="S1" />
       <FuseBox x={100} y={44} label="F" />
       <FuseBox x={100} y={208} label="NL" />
@@ -41,27 +42,34 @@ export function OccCircuit({ activeMeter, onMeter }: CircuitProps) {
       <line x1="330" y1="157" x2="330" y2="208" stroke="currentColor" strokeWidth="1.5" />
       <Junction x={330} y={208} />
 
-      {/* generator field shunt: A1 up → bus */}
+      {/* generator top wire: clean bus from G A1 to the far-right V leg */}
       <line x1="330" y1="100" x2="330" y2="62" stroke="currentColor" strokeWidth="1.5" />
       <Junction x={330} y={62} />
-      <line x1="304" y1="62" x2="346" y2="62" stroke="currentColor" strokeWidth="1.5" />
-      <RheostatBox x={346} y={54} label="GEN FIELD Rh" labelY={86} />
-      <FieldCoil x={390} y={62} label="E1–E2" />
-      {/* S2 in the field branch */}
-      <line x1="422" y1="62" x2="431" y2="54" stroke="currentColor" strokeWidth="1.5" />
-      <Lab x={427} y={40} t="S2" size={8} />
+      <line x1="330" y1="62" x2="452" y2="62" stroke="currentColor" strokeWidth="1.5" />
 
-      {/* V1 across the armature bus to L2 */}
-      <Junction x={304} y={62} />
-      <line x1="304" y1="62" x2="304" y2="179" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="304" y1="201" x2="304" y2="208" stroke="currentColor" strokeWidth="1.5" />
-      <Junction x={304} y={208} />
+      {/* field branch: taps the bus → Rh → E1–E2 → A1 (If) → S2 → bottom rail */}
+      <Junction x={346} y={62} />
+      <line x1="346" y1="62" x2="346" y2="75" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="346" y1="75" x2="354" y2="75" stroke="currentColor" strokeWidth="1.5" />
+      <RheostatBox x={354} y={72} label="GEN FIELD Rh" labelX={387} labelY={116} />
+      <FieldCoil x={396} y={75} label="E1–E2" />
+      <line x1="426" y1="75" x2="430" y2="75" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={430} y={75} />
+      <line x1="430" y1="75" x2="430" y2="149" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="430" y1="171" x2="430" y2="196" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={430} y={196} />
+      <line x1="430" y1="196" x2="439" y2="187" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={430} y={208} />
+      <Lab x={416} y={204} t="S2" size={8} anchor="end" />
 
-      <line x1="431" y1="62" x2="447" y2="62" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="447" y1="62" x2="447" y2="208" stroke="currentColor" strokeWidth="1.5" />
-      <Junction x={447} y={208} />
-      <MeterBadge at={[447, 120]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="left" />
-      <MeterBadge at={[304, 190]} id="V1" label="Eo" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="top" />
+      {/* V1 (Eo) leg at the far right, across the generator */}
+      <Junction x={452} y={62} />
+      <line x1="452" y1="62" x2="452" y2="169" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="452" y1="191" x2="452" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={452} y={208} />
+
+      <MeterBadge at={[430, 160]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="left" />
+      <MeterBadge at={[452, 180]} id="V1" label="Eo" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="left" />
     </svg>
   )
 }
