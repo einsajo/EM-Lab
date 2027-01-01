@@ -77,14 +77,16 @@ export function StarterBlock({ x, y }: { x: number; y: number }) {
 }
 
 /** Vertical rheostat on a vertical run: tall box + diagonal variable arrow. */
-export function RheostatBoxV({ x, y, h = 42, label }: { x: number; y: number; h?: number; label: string }) {
+export function RheostatBoxV({ x, y, h = 42, label, labelSide = 'left' }: {
+  x: number; y: number; h?: number; label: string; labelSide?: 'left' | 'right'
+}) {
   return (
     <g stroke="currentColor" fill="none" strokeWidth={SW}>
       <Erase x={x - 7.5} y={y} w={15} h={h} />
       <rect x={x - 7.5} y={y} width="15" height={h} />
       <line x1={x - 3} y1={y + h - 6} x2={x + 3} y2={y + 6} />
       <path d={`M ${x + 3} ${y + 6} l -6.5 -0.5 l 1.8 5.8 Z`} fill="currentColor" stroke="none" />
-      <Lab x={x - 12} y={y + h / 2 + 3} t={label} size={7} anchor="end" />
+      <Lab x={labelSide === 'left' ? x - 12 : x + 12} y={y + h / 2 + 3} t={label} size={7} anchor={labelSide === 'left' ? 'end' : 'start'} />
     </g>
   )
 }
@@ -128,16 +130,16 @@ export function FieldCoil({ x, y, label, labelY }: { x: number; y: number; label
   )
 }
 
-/** Vertical field coil (E1 top terminal label, E2 bottom), loops bulge right. */
-export function FieldCoilV({ x, y }: { x: number; y: number }) {
+/** Vertical field coil (loops bulge right); terminal labels default E1/E2. */
+export function FieldCoilV({ x, y, top = 'E1', bottom = 'E2' }: { x: number; y: number; top?: string; bottom?: string }) {
   const loops = [0, 1, 2].map((i) => `M ${x} ${y + i * 10} a 5 5 0 0 1 0 10`)
   return (
     <g stroke="currentColor" fill="none" strokeWidth={SW}>
       {loops.map((d, i) => (
         <path key={i} d={d} />
       ))}
-      <Lab x={x + 10} y={y + 4} t="E1" size={7} anchor="start" />
-      <Lab x={x + 10} y={y + 32} t="E2" size={7} anchor="start" />
+      <Lab x={x + 10} y={y + 4} t={top} size={7} anchor="start" />
+      <Lab x={x + 10} y={y + 32} t={bottom} size={7} anchor="start" />
     </g>
   )
 }

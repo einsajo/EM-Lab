@@ -199,16 +199,15 @@ export function BrakeShuntCircuit({ activeMeter, onMeter }: CircuitProps) {
       <line x1="120" y1="201" x2="120" y2="208" stroke="currentColor" strokeWidth="1.5" />
       <Junction x={120} y={208} />
 
-      {/* split: field branch taps before starting Rh, returns left of M */}
+      {/* split: field branch taps before starting Rh; vertical Rh → E1–E2 → A1 (If) */}
       <Junction x={150} y={44} />
-      <line x1="150" y1="44" x2="150" y2="80" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="150" y1="80" x2="168" y2="80" stroke="currentColor" strokeWidth="1.5" />
-      <RheostatBox x={168} y={72} label="FIELD Rh" labelY={102} />
-      <line x1="210" y1="80" x2="216" y2="80" stroke="currentColor" strokeWidth="1.5" />
-      <FieldCoil x={216} y={80} label="E1–E2" />
-      <line x1="246" y1="80" x2="252" y2="80" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="252" y1="80" x2="252" y2="208" stroke="currentColor" strokeWidth="1.5" />
-      <Junction x={252} y={208} />
+      <line x1="150" y1="44" x2="150" y2="60" stroke="currentColor" strokeWidth="1.5" />
+      <RheostatBoxV x={150} y={60} label="FIELD Rh" labelSide="right" />
+      <line x1="150" y1="102" x2="150" y2="120" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="150" y1="120" x2="216" y2="120" stroke="currentColor" strokeWidth="1.5" />
+      <FieldCoil x={216} y={120} label="E1–E2" />
+      <line x1="246" y1="120" x2="246" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={246} y={208} />
 
       {/* armature line: starting Rh → A2(I) → motor */}
       <RheostatBox x={164} y={36} label="START Rh" labelY={68} />
@@ -225,7 +224,7 @@ export function BrakeShuntCircuit({ activeMeter, onMeter }: CircuitProps) {
 
       <MeterBadge at={[228, 44]} id="A2" label="I" active={activeMeter === 'A2'} onMeter={onMeter} labelSide="bottom" />
       <MeterBadge at={[120, 190]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="right" />
-      <MeterBadge at={[252, 140]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="left" />
+      <MeterBadge at={[246, 160]} id="A1" label="If" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="left" />
     </svg>
   )
 }
@@ -304,19 +303,18 @@ export function BrakeSeriesCircuit({ activeMeter, onMeter }: CircuitProps) {
 
       {/* series starting rheostat */}
       <RheostatBox x={128} y={36} w={56} label="START Rh (MAX)" labelY={68} />
-      <Junction x={210} y={44} />
 
-      {/* V1 across the motor branch */}
-      <line x1="210" y1="44" x2="210" y2="179" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="210" y1="201" x2="210" y2="208" stroke="currentColor" strokeWidth="1.5" />
-      <Junction x={210} y={208} />
+      {/* V1 across the motor, tapped just before the field-coil drop */}
+      <Junction x={290} y={44} />
+      <line x1="290" y1="44" x2="290" y2="179" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="290" y1="201" x2="290" y2="208" stroke="currentColor" strokeWidth="1.5" />
+      <Junction x={290} y={208} />
 
-      {/* A1(I) → series field D2–D1 → motor */}
-      <line x1="254" y1="44" x2="272" y2="44" stroke="currentColor" strokeWidth="1.5" />
-      <FieldCoil x={272} y={44} label="D2–D1" labelY={66} />
-      <line x1="302" y1="44" x2="330" y2="44" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="330" y1="44" x2="330" y2="116" stroke="currentColor" strokeWidth="1.5" />
-      <Armature cx={330} cy={140} letter="M" />
+      {/* right leg: down through the series field D2–D1 into the top brush */}
+      <line x1="330" y1="44" x2="330" y2="72" stroke="currentColor" strokeWidth="1.5" />
+      <FieldCoilV x={330} y={72} top="D2" bottom="D1" />
+      <line x1="330" y1="102" x2="330" y2="107" stroke="currentColor" strokeWidth="1.5" />
+      <Armature cx={330} cy={140} letter="G" />
       <line x1="330" y1="173" x2="330" y2="208" stroke="currentColor" strokeWidth="1.5" />
       <Junction x={330} y={208} />
 
@@ -324,7 +322,7 @@ export function BrakeSeriesCircuit({ activeMeter, onMeter }: CircuitProps) {
       <BrakeSet cx={386} cy={140} />
 
       <MeterBadge at={[240, 44]} id="A1" label="I" active={activeMeter === 'A1'} onMeter={onMeter} labelSide="bottom" />
-      <MeterBadge at={[210, 190]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="left" />
+      <MeterBadge at={[290, 190]} id="V1" label="V" active={activeMeter === 'V1'} onMeter={onMeter} labelSide="left" />
     </svg>
   )
 }

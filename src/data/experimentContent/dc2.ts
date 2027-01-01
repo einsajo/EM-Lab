@@ -104,8 +104,8 @@ export const DC2: ExperimentModule = {
       table: {
         rowCount: 6,
         columns: [
-          { key: 'v', header: 'V1 (V)', meterId: 'V1', input: true },
           { key: 'i', header: 'A2 (I)', meterId: 'A2', input: true },
+          { key: 'v', header: 'V1 (V)', meterId: 'V1', input: true },
           { key: 'n', header: 'N (RPM)', input: true },
           { key: 's1', header: 'S1 (kg)', input: true },
           { key: 's2', header: 'S2 (kg)', input: true },
@@ -123,6 +123,7 @@ export const DC2: ExperimentModule = {
       procedure: [
         { bench: 'Belt fully loose, water in the brake drum; start and set rated speed.', why: 'Zero load at start; the water carries away the friction heat.' },
         { bench: 'Tighten the belt in steps to rated current; record V, I, speed, S1, S2.', why: 'Stepped loading traces the full performance curve.' },
+        { bench: 'Note S1 and S2 from the two spring balances at each load step.', why: 'The belt tightens one side (S1) and slackens the other (S2); their difference × drum radius × 9.81 is the braking torque.' },
         { bench: 'Slacken the belt fully before stopping.', why: 'A loaded restart would trip the starter on torque overload.' },
       ],
       calculations: {
@@ -155,14 +156,17 @@ export const DC2: ExperimentModule = {
       },
       graph: {
         id: 'brake-shunt-curves',
-        title: '%η vs Output Power',
+        title: 'Performance · Electrical · Mechanical characteristics',
         why: [
-          'How to plot: every table row gives one point — Pout on X, %η on Y — the curve is drawn point by point as you tighten the belt in steps.',
-          'Efficiency climbs with load then flattens — constant loss matters less as output grows.',
-          'T vs Ia stays linear through the origin because flux is constant in a shunt motor.',
+          'What they mean: Performance = efficiency vs output (how well input becomes output); Electrical = torque vs current; Mechanical = speed vs torque.',
+          'How to plot: every table row gives one point per panel — Pout on X for performance, I on X for electrical, T on X for mechanical.',
+          'Electrical: T vs I — a straight line through the origin, because shunt flux is constant (T ∝ Ia).',
+          'Mechanical: N vs T — nearly flat with a slight droop; the shunt motor is a constant-speed machine.',
         ],
         live: [
-          { x: 'pout', xLabel: 'Pout (W)', series: [{ key: 'eta', label: '%η' }] },
+          { x: 'pout', xLabel: 'Pout (W)', series: [{ key: 'eta', label: '%η vs Pout' }] },
+          { x: 'i', xLabel: 'I (A)', series: [{ key: 't', label: 'T vs I' }] },
+          { x: 't', xLabel: 'T (N·m)', series: [{ key: 'n', label: 'N vs T' }] },
         ],
       },
     },
